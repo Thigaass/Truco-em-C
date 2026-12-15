@@ -51,4 +51,11 @@ int stack_top(Stack s, void **element);
  */
 int stack_is_empty(Stack s);
 
+/**
+ * @brief Retorna a quantidade de elementos atualmente na pilha.
+ * @param s Pilha.
+ * @return Número de elementos, ou 0 se s for NULL.
+ */
+unsigned stack_size(Stack s);
+
 #endif
