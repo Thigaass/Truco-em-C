@@ -1,0 +1,112 @@
+# Documentação Técnica — Truco em C
+
+Documentação técnica do projeto prático de Estruturas de Dados. Este documento concentra as decisões de arquitetura, gerenciamento de memória, análise de complexidade e registro de alterações para avaliação.
+
+## 1. Visão Geral e Regras (Truco Mineiro)
+
+Aplicação de **Truco Mineiro** em C desenvolvida para demonstrar a implementação, o encapsulamento e a utilização prática de Tipos Abstratos de Dados (TADs) lineares construídos pelo grupo:
+
+- **Pilha (`Stack`)**: utilizada para o baralho (compra/topo) e para o histórico de rodadas/mãos.
+- **Lista (`List` + `ListIter`)**: utilizada para a mão dos jogadores (remoção de cartas em posições intermediárias via iterador) e para as cartas jogadas na mesa.
+
+### Regras adotadas
+- **Baralho:** 40 cartas (`4, 5, 6, 7, Q, J, K, A, 2, 3` nos quatro naipes).
+- **Manilhas fixas (ordem decrescente de força):** `4♣` (Zap) > `7♥` (Copas) > `A♠` (Espadilha) > `7♦` (Ouros).
+- **Pontuação:** partida até 12 pontos; cada mão inicia valendo 2 pontos (`2 → 4 → 6 → 10 → 12`), com mão de 10 quando um dos lados atinge 10 pontos.
+
+---
+
+## 2. Decisões de Implementação e Encapsulamento
+
+- **Ponteiros opacos:** as interfaces públicas expõem apenas ponteiros para structs incompletas (`typedef struct stack *Stack;`, `typedef struct list *List;`, `typedef struct list_iter *ListIter;`).
+- **Ocultação de representação:** os campos internos das estruturas (`struct stack`, `Node`, `struct list`, `struct list_iter`) ficam exclusivamente nos arquivos `.c` correspondentes.
+- **Uso exclusivo da API pública:** os módulos da aplicação (`deck`, `player`, `game`, `ui`) não acessam nós, índices ou ponteiros internos das estruturas, interagindo apenas pelas funções declaradas em `stack.h` e `list.h`.
+- **Nó sentinela e encadeamento duplo circular (`List`):** o nó sentinela elimina casos especiais para lista vazia, inserção/remoção nas extremidades e percurso circular.
+- **Iterador (`ListIter`):** inserções e remoções em posições intermediárias são feitas exclusivamente por meio do iterador opaco, preservando o encapsulamento da lista.
+
+---
+
+## 3. Gerenciamento de Memória
+
+- **Alocação dinâmica:** todos os nós da lista, iteradores e a estrutura/vetor da pilha são alocados dinamicamente no *heap* (`malloc`/`realloc`) com verificação de falha de alocação (`NULL` / retorno `0`).
+- **Política de capacidade da pilha (`Stack`):**
+  - Capacidade inicial mínima `MIN_CAPACITY = 8`.
+  - Ao atingir a capacidade máxima em `stack_push`, o vetor dobra de tamanho (`2 * capacity`).
+  - Ao reduzir a ocupação para `size <= capacity / 4` em `stack_pop` (acima de `MIN_CAPACITY`), o vetor é reduzido pela metade (`capacity / 2`), evitando desperdício de memória e oscilações (*thrashing*).
+- **Propriedade dos dados armazenados:** `stack_destroy` e `list_destroy` liberam apenas a infraestrutura dos TADs (vetor/nós/sentinela/struct), não liberando os ponteiros `void *` armazenados. A liberação dos elementos de domínio (como `Card *`) é responsabilidade do módulo proprietário, evitando *double free* e vazamentos de memória.
+
+---
+
+## 4. Arquitetura e Estado dos Módulos
+
+| Módulo | Arquivos | Responsabilidade | Status |
+| :--- | :--- | :--- | :--- |
+| **Pilha (TAD)** | `stack.h`, `stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | `stack.h` completo; `stack_size` pendente em `stack.c`. |
+| **Lista (TAD)** | `list.h`, `list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | `list.h` completo; remoções nas extremidades, consultas e `ListIter` pendentes em `list.c`. |
+| **Cartas** | `include/card.h` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas do Truco Mineiro, força e comparação de cartas. | Interface (`include/card.h`) pronta; `src/card.c` pendente. |
+| **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Planejado |
+| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Planejado |
+| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco Mineiro, mesa (`List`), histórico (`Stack`), placar e vazas. | Planejado |
+| **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal e leitura segura de entrada. | Planejado |
+| **Entrada Principal** | `src/main.c` | Loop principal da partida. | Planejado |
+| **Testes Unitários** | `tests/` | Testes automatizados (Check) para `Stack`, `List` e casos de borda. | Planejado |
+
+---
+
+## 5. Complexidade das Operações
+
+### Pilha (`Stack` — vetor dinâmico)
+
+| Operação | Complexidade | Observação |
+| :--- | :--- | :--- |
+| `stack_create` | `O(1)` | Aloca struct e vetor inicial (`MIN_CAPACITY = 8`). |
+| `stack_destroy` | `O(1)` | Libera o vetor e a struct da pilha. |
+| `stack_push` | `O(1)` amortizado | `O(n)` no pior caso quando dobra a capacidade via `realloc`. |
+| `stack_pop` | `O(1)` amortizado | `O(n)` no pior caso quando reduz a capacidade pela metade (`size <= capacity / 4`). |
+| `stack_top` | `O(1)` | Acesso direto ao topo (`items[size - 1]`). |
+| `stack_is_empty` | `O(1)` | Verifica `s == NULL \|\| s->size == 0`. |
+| `stack_size` | `O(1)` | Retorna o campo `size`. |
+
+### Lista (`List` e `ListIter` — duplamente encadeada circular com sentinela)
+
+| Operação | Complexidade | Observação |
+| :--- | :--- | :--- |
+| `list_create` | `O(1)` | Aloca lista e nó sentinela apontando para si mesmo. |
+| `list_destroy` | `O(n)` | Percorre e libera todos os nós da lista. |
+| `list_insert_begin` / `list_insert_end` | `O(1)` | Inserção direta pelas referências do sentinela. |
+| `list_remove_begin` / `list_remove_end` | `O(1)` | Remoção direta pelas referências do sentinela. |
+| `list_front` / `list_back` | `O(1)` | Leitura direta via `sentinel->next` / `sentinel->back`. |
+| `list_is_empty` / `list_size` | `O(1)` | Leitura direta do estado/tamanho. |
+| `list_iter_begin` / `list_iter_end` | `O(1)` | Aloca iterador posicionado no primeiro/último elemento. |
+| `list_iter_destroy` | `O(1)` | Libera a struct do iterador. |
+| `list_iter_is_valid` / `list_iter_get` | `O(1)` | Verifica se não aponta para o sentinela e lê o valor. |
+| `list_iter_next` / `list_iter_prev` | `O(1)` | Avança/recua um nó via ponteiros `next`/`back`. |
+| `list_iter_insert_before` / `list_iter_insert_after` | `O(1)` | Ajusta ponteiros ao redor da posição atual do iterador. |
+| `list_iter_remove` | `O(1)` | Remove o nó atual e avança o iterador para o próximo. |
+
+---
+
+## 6. Documentação Automática (Doxygen)
+
+A documentação HTML das interfaces e implementações é gerada a partir de `docs/Doxyfile`:
+
+```bash
+doxygen docs/Doxyfile
+```
+
+O resultado é gerado em `docs/html/` (ponto de entrada: `docs/html/index.html`), devendo acompanhar o pacote de entrega final quando gerado.
+
+---
+
+## 7. Histórico de Alterações (Changelog)
+
+- **Adequação da documentação para entrega**
+  - Ajustado `docs/Doxyfile` para gerar HTML em `docs/html/` com `README.md` como página inicial e árvore de navegação.
+  - Estruturado `docs/README.md` cobrindo decisões de implementação, encapsulamento, gerenciamento de memória, módulos, complexidades e instruções do Doxygen.
+- **Truco Mineiro em `card.h` e documentação**
+  - Definida a variante **Truco Mineiro** (manilhas fixas `4♣ > 7♥ > A♠ > 7♦` e pontuação `2 → 4 → 6 → 10 → 12`).
+  - Simplificada a API de `include/card.h`, removendo `card_manilha_rank` e o parâmetro `manilha_rank` de `card_is_manilha`, `card_strength` e `card_compare`.
+- **Inicial**
+  - Definida a API pública completa de `stack.h` (com `stack_size`) e `list.h` (com remoções nas extremidades, consultas e `ListIter`).
+  - Criada a interface inicial de cartas em `include/card.h`.
+  - Criados `docs/Doxyfile` e `docs/README.md`.
