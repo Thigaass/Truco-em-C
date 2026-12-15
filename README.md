@@ -1,12 +1,14 @@
 # Truco em C
 
-Projeto prático de Estruturas de Dados: implementação de um jogo de **Truco Mineiro** em C utilizando Tipos Abstratos de Dados (TADs) próprios — **Pilha** em vetor dinâmico e **Lista** duplamente encadeada circular com nó sentinela e iterador.
+Projeto prático de Estruturas de Dados: implementação de um jogo de **Truco** em C utilizando Tipos Abstratos de Dados (TADs) próprios — **Pilha** em vetor dinâmico e **Lista** duplamente encadeada circular com nó sentinela e iterador.
 
 ## Estrutura atual
 
 - `stack.h` / `stack.c` — TAD Pilha genérica com redimensionamento dinâmico.
 - `list.h` / `list.c` — TAD Lista duplamente encadeada circular com sentinela e `ListIter`.
 - `include/card.h` — Interface de cartas, naipes, manilhas fixas e comparação de força.
+- `include/deck.h` / `src/deck.c` — TAD Baralho de 40 cartas usando exclusivamente `Stack`.
+- `include/player.h` — Base inicial da interface do TAD Jogador (`Player`).
 - `docs/` — Documentação técnica ([`docs/README.md`](docs/README.md)) e configuração do Doxygen (`docs/Doxyfile`).
 
 ## Documentação

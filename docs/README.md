@@ -2,9 +2,9 @@
 
 Documentação técnica do projeto prático de Estruturas de Dados. Este documento concentra as decisões de arquitetura, gerenciamento de memória, análise de complexidade e registro de alterações para avaliação.
 
-## 1. Visão Geral e Regras (Truco Mineiro)
+## 1. Visão Geral e Regras
 
-Aplicação de **Truco Mineiro** em C desenvolvida para demonstrar a implementação, o encapsulamento e a utilização prática de Tipos Abstratos de Dados (TADs) lineares construídos pelo grupo:
+Aplicação de **Truco** em C desenvolvida para demonstrar a implementação, o encapsulamento e a utilização prática de Tipos Abstratos de Dados (TADs) lineares construídos pelo grupo:
 
 - **Pilha (`Stack`)**: utilizada para o baralho (compra/topo) e para o histórico de rodadas/mãos.
 - **Lista (`List` + `ListIter`)**: utilizada para a mão dos jogadores (remoção de cartas em posições intermediárias via iterador) e para as cartas jogadas na mesa.
@@ -12,7 +12,7 @@ Aplicação de **Truco Mineiro** em C desenvolvida para demonstrar a implementa�
 ### Regras adotadas
 - **Baralho:** 40 cartas (`4, 5, 6, 7, Q, J, K, A, 2, 3` nos quatro naipes).
 - **Manilhas fixas (ordem decrescente de força):** `4♣` (Zap) > `7♥` (Copas) > `A♠` (Espadilha) > `7♦` (Ouros).
-- **Pontuação:** partida até 12 pontos; cada mão inicia valendo 2 pontos (`2 → 4 → 6 → 10 → 12`), com mão de 10 quando um dos lados atinge 10 pontos.
+- **Pontuação:** partida até 12 pontos; cada mão inicia valendo 1 ponto (`1 → 3 → 6 → 9 → 12`), com mão de 11 quando um dos lados atinge 11 pontos.
 
 ---
 
@@ -43,10 +43,10 @@ Aplicação de **Truco Mineiro** em C desenvolvida para demonstrar a implementa�
 | :--- | :--- | :--- | :--- |
 | **Pilha (TAD)** | `stack.h`, `stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | `stack.h` completo; `stack_size` pendente em `stack.c`. |
 | **Lista (TAD)** | `list.h`, `list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | `list.h` completo; remoções nas extremidades, consultas e `ListIter` pendentes em `list.c`. |
-| **Cartas** | `include/card.h` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas do Truco Mineiro, força e comparação de cartas. | Interface (`include/card.h`) pronta; `src/card.c` pendente. |
-| **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Planejado |
-| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Planejado |
-| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco Mineiro, mesa (`List`), histórico (`Stack`), placar e vazas. | Planejado |
+| **Cartas** | `include/card.h` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas, força e comparação de cartas. | Interface (`include/card.h`) pronta; `src/card.c` pendente. |
+| **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Implementado (`deck_create`, `deck_destroy`, `deck_reset`, `deck_shuffle`, `deck_draw`, `deck_remaining`, `deck_is_empty`). |
+| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Base inicial de `include/player.h` criada (incompleta); `src/player.c` pendente. |
+| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco, mesa (`List`), histórico (`Stack`), placar e vazas. | Planejado |
 | **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal e leitura segura de entrada. | Planejado |
 | **Entrada Principal** | `src/main.c` | Loop principal da partida. | Planejado |
 | **Testes Unitários** | `tests/` | Testes automatizados (Check) para `Stack`, `List` e casos de borda. | Planejado |
@@ -100,13 +100,10 @@ O resultado é gerado em `docs/html/` (ponto de entrada: `docs/html/index.html`)
 
 ## 7. Histórico de Alterações (Changelog)
 
-- **Adequação da documentação para entrega**
-  - Ajustado `docs/Doxyfile` para gerar HTML em `docs/html/` com `README.md` como página inicial e árvore de navegação.
-  - Estruturado `docs/README.md` cobrindo decisões de implementação, encapsulamento, gerenciamento de memória, módulos, complexidades e instruções do Doxygen.
-- **Truco Mineiro em `card.h` e documentação**
-  - Definida a variante **Truco Mineiro** (manilhas fixas `4♣ > 7♥ > A♠ > 7♦` e pontuação `2 → 4 → 6 → 10 → 12`).
-  - Simplificada a API de `include/card.h`, removendo `card_manilha_rank` e o parâmetro `manilha_rank` de `card_is_manilha`, `card_strength` e `card_compare`.
+- **Baralho (40 cartas) e base de `player.h`**
+  - Criados `include/deck.h` e `src/deck.c` inicializando as 40 cartas do Truco exclusivamente por meio da API de `stack.h` e `card.h`.
+  - Criada a base inicial (incompleta) de `include/player.h` com `Player`, `PlayerType`, criação/destruição e manipulação inicial da mão.
 - **Inicial**
   - Definida a API pública completa de `stack.h` (com `stack_size`) e `list.h` (com remoções nas extremidades, consultas e `ListIter`).
-  - Criada a interface inicial de cartas em `include/card.h`.
-  - Criados `docs/Doxyfile` e `docs/README.md`.
+  - Criada a interface inicial de cartas em `include/card.h` (naipes, valores, manilhas fixas e comparação de força).
+  - Configurados `docs/Doxyfile` (saída em `docs/html/`) e esta documentação técnica em `docs/README.md`.

@@ -1,0 +1,334 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência do Arquivo src/deck.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('deck_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo deck.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="deck_8h_source.html">deck.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="stack_8h_source.html">stack.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:deck" id="r_deck"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdeck.html">deck</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:ab85005861a260967a3b1890d18ab0cd6" id="r_ab85005861a260967a3b1890d18ab0cd6"><td class="memItemLeft"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab85005861a260967a3b1890d18ab0cd6">deck_create</a> (void)</td></tr>
+<tr class="memdesc:ab85005861a260967a3b1890d18ab0cd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria e inicializa um baralho com as 40 cartas do Truco.  <br /></td></tr>
+<tr class="memitem:aae2235a41daf978ae7d12768e81767fd" id="r_aae2235a41daf978ae7d12768e81767fd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aae2235a41daf978ae7d12768e81767fd">deck_destroy</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:aae2235a41daf978ae7d12768e81767fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera o baralho e todas as cartas ainda contidas nele.  <br /></td></tr>
+<tr class="memitem:a90f9e8e66ecb51dc8e2ba76b4fc06c4a" id="r_a90f9e8e66ecb51dc8e2ba76b4fc06c4a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a90f9e8e66ecb51dc8e2ba76b4fc06c4a">deck_reset</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:a90f9e8e66ecb51dc8e2ba76b4fc06c4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarta eventuais cartas restantes e repopula o baralho com as 40 cartas.  <br /></td></tr>
+<tr class="memitem:ab38c76402141add22fe23a162f9c000e" id="r_ab38c76402141add22fe23a162f9c000e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab38c76402141add22fe23a162f9c000e">deck_shuffle</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:ab38c76402141add22fe23a162f9c000e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Embaralha as cartas atualmente presentes no baralho.  <br /></td></tr>
+<tr class="memitem:a11403243cfae7fe5c7f7d685a57e71f4" id="r_a11403243cfae7fe5c7f7d685a57e71f4"><td class="memItemLeft"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a11403243cfae7fe5c7f7d685a57e71f4">deck_draw</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:a11403243cfae7fe5c7f7d685a57e71f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compra (remove e retorna) a carta do topo do baralho.  <br /></td></tr>
+<tr class="memitem:a92e533aaa6d69957c2c67fa9d607ae32" id="r_a92e533aaa6d69957c2c67fa9d607ae32"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a92e533aaa6d69957c2c67fa9d607ae32">deck_remaining</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:a92e533aaa6d69957c2c67fa9d607ae32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de cartas restantes no baralho.  <br /></td></tr>
+<tr class="memitem:a857576edb15fd04860767a161402ca9b" id="r_a857576edb15fd04860767a161402ca9b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a857576edb15fd04860767a161402ca9b">deck_is_empty</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:a857576edb15fd04860767a161402ca9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se o baralho está vazio.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ab85005861a260967a3b1890d18ab0cd6" name="ab85005861a260967a3b1890d18ab0cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab85005861a260967a3b1890d18ab0cd6">&#9670;&#160;</a></span>deck_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> deck_create </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria e inicializa um baralho com as 40 cartas do Truco. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Novo baralho, ou NULL em caso de falha de alocação. </dd></dl>
+
+</div>
+</div>
+<a id="aae2235a41daf978ae7d12768e81767fd" name="aae2235a41daf978ae7d12768e81767fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae2235a41daf978ae7d12768e81767fd">&#9670;&#160;</a></span>deck_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void deck_destroy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera o baralho e todas as cartas ainda contidas nele. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho a destruir (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a11403243cfae7fe5c7f7d685a57e71f4" name="a11403243cfae7fe5c7f7d685a57e71f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11403243cfae7fe5c7f7d685a57e71f4">&#9670;&#160;</a></span>deck_draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> * deck_draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compra (remove e retorna) a carta do topo do baralho. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro para a carta comprada (propriedade transferida ao chamador), ou NULL se vazio/inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a857576edb15fd04860767a161402ca9b" name="a857576edb15fd04860767a161402ca9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a857576edb15fd04860767a161402ca9b">&#9670;&#160;</a></span>deck_is_empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int deck_is_empty </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se o baralho está vazio. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se estiver vazio ou for NULL, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a92e533aaa6d69957c2c67fa9d607ae32" name="a92e533aaa6d69957c2c67fa9d607ae32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92e533aaa6d69957c2c67fa9d607ae32">&#9670;&#160;</a></span>deck_remaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned deck_remaining </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de cartas restantes no baralho. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Número de cartas no baralho, ou 0 se d for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a90f9e8e66ecb51dc8e2ba76b4fc06c4a" name="a90f9e8e66ecb51dc8e2ba76b4fc06c4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90f9e8e66ecb51dc8e2ba76b4fc06c4a">&#9670;&#160;</a></span>deck_reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int deck_reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Descarta eventuais cartas restantes e repopula o baralho com as 40 cartas. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou d NULL. </dd></dl>
+
+</div>
+</div>
+<a id="ab38c76402141add22fe23a162f9c000e" name="ab38c76402141add22fe23a162f9c000e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab38c76402141add22fe23a162f9c000e">&#9670;&#160;</a></span>deck_shuffle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int deck_shuffle </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Embaralha as cartas atualmente presentes no baralho. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou d NULL. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="deck_8c.html">deck.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

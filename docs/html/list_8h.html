@@ -1,0 +1,783 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência do Arquivo list.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('list_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo list.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>TAD lista duplamente encadeada circular com sentinela e iterador.  
+<a href="#details">Mais...</a></p>
+
+<p><a href="list_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a2f83d70457d96c5f0328f29529375850" id="r_a2f83d70457d96c5f0328f29529375850"><td class="memItemLeft">typedef struct <a class="el" href="structlist.html">list</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td></tr>
+<tr class="memitem:ad00a686254dae2d06dbf706eac544878" id="r_ad00a686254dae2d06dbf706eac544878"><td class="memItemLeft">typedef struct list_iter *&#160;</td><td class="memItemRight"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a92bbfe84653d1fedb6e463414d7bb109" id="r_a92bbfe84653d1fedb6e463414d7bb109"><td class="memItemLeft"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a>&#160;</td><td class="memItemRight"><a class="el" href="#a92bbfe84653d1fedb6e463414d7bb109">list_create</a> (void)</td></tr>
+<tr class="memdesc:a92bbfe84653d1fedb6e463414d7bb109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma lista vazia, inicializando o sentinela.  <br /></td></tr>
+<tr class="memitem:afb09d6d07cbb6e7ae2318a0aa4f6e875" id="r_afb09d6d07cbb6e7ae2318a0aa4f6e875"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afb09d6d07cbb6e7ae2318a0aa4f6e875">list_destroy</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l)</td></tr>
+<tr class="memdesc:afb09d6d07cbb6e7ae2318a0aa4f6e875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera a lista, mas não os elementos guardados nela.  <br /></td></tr>
+<tr class="memitem:a05843a448edf2c8454dfdeda9542b847" id="r_a05843a448edf2c8454dfdeda9542b847"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a05843a448edf2c8454dfdeda9542b847">list_insert_begin</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l, void *element)</td></tr>
+<tr class="memdesc:a05843a448edf2c8454dfdeda9542b847"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere um novo elemento no inicio da lista.  <br /></td></tr>
+<tr class="memitem:a619923419ab426db37055e6105899eec" id="r_a619923419ab426db37055e6105899eec"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a619923419ab426db37055e6105899eec">list_insert_end</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l, void *element)</td></tr>
+<tr class="memdesc:a619923419ab426db37055e6105899eec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere um novo elemento no fim da lista.  <br /></td></tr>
+<tr class="memitem:a9d5189b7de702d4b939030d391e27879" id="r_a9d5189b7de702d4b939030d391e27879"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9d5189b7de702d4b939030d391e27879">list_remove_begin</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l, void **element)</td></tr>
+<tr class="memdesc:a9d5189b7de702d4b939030d391e27879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove e retorna o primeiro elemento da lista.  <br /></td></tr>
+<tr class="memitem:a13f69d79db32fc3f67cc8e105fb5e88a" id="r_a13f69d79db32fc3f67cc8e105fb5e88a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a13f69d79db32fc3f67cc8e105fb5e88a">list_remove_end</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l, void **element)</td></tr>
+<tr class="memdesc:a13f69d79db32fc3f67cc8e105fb5e88a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove e retorna o último elemento da lista.  <br /></td></tr>
+<tr class="memitem:ae2300f3f009c841522aa8ab44e98c573" id="r_ae2300f3f009c841522aa8ab44e98c573"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae2300f3f009c841522aa8ab44e98c573">list_front</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l, void **element)</td></tr>
+<tr class="memdesc:ae2300f3f009c841522aa8ab44e98c573"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta o primeiro elemento sem removê-lo.  <br /></td></tr>
+<tr class="memitem:a6b31c21c4c82fc02dec33002d0dc64fc" id="r_a6b31c21c4c82fc02dec33002d0dc64fc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6b31c21c4c82fc02dec33002d0dc64fc">list_back</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l, void **element)</td></tr>
+<tr class="memdesc:a6b31c21c4c82fc02dec33002d0dc64fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta o último elemento sem removê-lo.  <br /></td></tr>
+<tr class="memitem:a55c813ad270868da20c87d04e245d060" id="r_a55c813ad270868da20c87d04e245d060"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a55c813ad270868da20c87d04e245d060">list_is_empty</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l)</td></tr>
+<tr class="memdesc:a55c813ad270868da20c87d04e245d060"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se a lista está vazia.  <br /></td></tr>
+<tr class="memitem:acdc34d765f6aea486f2a81a314e640d8" id="r_acdc34d765f6aea486f2a81a314e640d8"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#acdc34d765f6aea486f2a81a314e640d8">list_size</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l)</td></tr>
+<tr class="memdesc:acdc34d765f6aea486f2a81a314e640d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de elementos atualmente na lista.  <br /></td></tr>
+<tr class="memitem:a27b93c3178b7db90a5c247efe1d555c1" id="r_a27b93c3178b7db90a5c247efe1d555c1"><td class="memItemLeft"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a27b93c3178b7db90a5c247efe1d555c1">list_iter_begin</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l)</td></tr>
+<tr class="memdesc:a27b93c3178b7db90a5c247efe1d555c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um iterador posicionado no primeiro elemento da lista.  <br /></td></tr>
+<tr class="memitem:adb51cb3be91e7a707a110e7b31e3b5e7" id="r_adb51cb3be91e7a707a110e7b31e3b5e7"><td class="memItemLeft"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a>&#160;</td><td class="memItemRight"><a class="el" href="#adb51cb3be91e7a707a110e7b31e3b5e7">list_iter_end</a> (<a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> l)</td></tr>
+<tr class="memdesc:adb51cb3be91e7a707a110e7b31e3b5e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um iterador posicionado no último elemento da lista.  <br /></td></tr>
+<tr class="memitem:a652389f19bd182025555c4bb4b0f2c4a" id="r_a652389f19bd182025555c4bb4b0f2c4a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a652389f19bd182025555c4bb4b0f2c4a">list_iter_destroy</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it)</td></tr>
+<tr class="memdesc:a652389f19bd182025555c4bb4b0f2c4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera o iterador.  <br /></td></tr>
+<tr class="memitem:a0dd4f28be14f04d1802af5846cc5469b" id="r_a0dd4f28be14f04d1802af5846cc5469b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0dd4f28be14f04d1802af5846cc5469b">list_iter_is_valid</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it)</td></tr>
+<tr class="memdesc:a0dd4f28be14f04d1802af5846cc5469b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se o iterador aponta para um elemento válido da lista.  <br /></td></tr>
+<tr class="memitem:a4be97ce576e6ef9d89fc6b41a5e324f9" id="r_a4be97ce576e6ef9d89fc6b41a5e324f9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4be97ce576e6ef9d89fc6b41a5e324f9">list_iter_next</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it)</td></tr>
+<tr class="memdesc:a4be97ce576e6ef9d89fc6b41a5e324f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avança o iterador para o próximo elemento.  <br /></td></tr>
+<tr class="memitem:af4c2a8e73c31e610bd91f894c760f05d" id="r_af4c2a8e73c31e610bd91f894c760f05d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af4c2a8e73c31e610bd91f894c760f05d">list_iter_prev</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it)</td></tr>
+<tr class="memdesc:af4c2a8e73c31e610bd91f894c760f05d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recua o iterador para o elemento anterior.  <br /></td></tr>
+<tr class="memitem:a9719fdae027381bf99ac9c7835ce8104" id="r_a9719fdae027381bf99ac9c7835ce8104"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9719fdae027381bf99ac9c7835ce8104">list_iter_get</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it, void **element)</td></tr>
+<tr class="memdesc:a9719fdae027381bf99ac9c7835ce8104"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê o elemento na posição atual do iterador sem removê-lo.  <br /></td></tr>
+<tr class="memitem:abeed873fd07265800d8aa965365e7986" id="r_abeed873fd07265800d8aa965365e7986"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abeed873fd07265800d8aa965365e7986">list_iter_insert_before</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it, void *element)</td></tr>
+<tr class="memdesc:abeed873fd07265800d8aa965365e7986"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere um novo elemento imediatamente antes da posição atual do iterador.  <br /></td></tr>
+<tr class="memitem:aec2312907de9587903a456978cf959e0" id="r_aec2312907de9587903a456978cf959e0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aec2312907de9587903a456978cf959e0">list_iter_insert_after</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it, void *element)</td></tr>
+<tr class="memdesc:aec2312907de9587903a456978cf959e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere um novo elemento imediatamente após a posição atual do iterador.  <br /></td></tr>
+<tr class="memitem:ac5184da61a29ab6645d7551d864a2e70" id="r_ac5184da61a29ab6645d7551d864a2e70"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac5184da61a29ab6645d7551d864a2e70">list_iter_remove</a> (<a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> it, void **element)</td></tr>
+<tr class="memdesc:ac5184da61a29ab6645d7551d864a2e70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove o elemento atual do iterador e avança para o próximo elemento.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>TAD lista duplamente encadeada circular com sentinela e iterador. </p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Definições dos tipos</h2>
+<a id="a2f83d70457d96c5f0328f29529375850" name="a2f83d70457d96c5f0328f29529375850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f83d70457d96c5f0328f29529375850">&#9670;&#160;</a></span>List</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structlist.html">list</a>* <a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tipo opaco da lista. </p>
+
+</div>
+</div>
+<a id="ad00a686254dae2d06dbf706eac544878" name="ad00a686254dae2d06dbf706eac544878"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad00a686254dae2d06dbf706eac544878">&#9670;&#160;</a></span>ListIter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct list_iter* <a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tipo opaco do iterador da lista. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="a6b31c21c4c82fc02dec33002d0dc64fc" name="a6b31c21c4c82fc02dec33002d0dc64fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b31c21c4c82fc02dec33002d0dc64fc">&#9670;&#160;</a></span>list_back()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_back </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta o último elemento sem removê-lo. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+    <tr><td class="paramname">element</td><td>Recebe o último elemento. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se a lista for NULL/vazia ou element for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a92bbfe84653d1fedb6e463414d7bb109" name="a92bbfe84653d1fedb6e463414d7bb109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92bbfe84653d1fedb6e463414d7bb109">&#9670;&#160;</a></span>list_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a> list_create </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria uma lista vazia, inicializando o sentinela. </p>
+<dl class="section return"><dt>Retorna</dt><dd>A nova lista, ou NULL se malloc falhar. </dd></dl>
+
+</div>
+</div>
+<a id="afb09d6d07cbb6e7ae2318a0aa4f6e875" name="afb09d6d07cbb6e7ae2318a0aa4f6e875"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb09d6d07cbb6e7ae2318a0aa4f6e875">&#9670;&#160;</a></span>list_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void list_destroy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera a lista, mas não os elementos guardados nela. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae2300f3f009c841522aa8ab44e98c573" name="ae2300f3f009c841522aa8ab44e98c573"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2300f3f009c841522aa8ab44e98c573">&#9670;&#160;</a></span>list_front()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_front </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta o primeiro elemento sem removê-lo. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+    <tr><td class="paramname">element</td><td>Recebe o primeiro elemento. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se a lista for NULL/vazia ou element for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a05843a448edf2c8454dfdeda9542b847" name="a05843a448edf2c8454dfdeda9542b847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05843a448edf2c8454dfdeda9542b847">&#9670;&#160;</a></span>list_insert_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_insert_begin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insere um novo elemento no inicio da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+    <tr><td class="paramname">element</td><td>Ponteiro a guardar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha. </dd></dl>
+
+</div>
+</div>
+<a id="a619923419ab426db37055e6105899eec" name="a619923419ab426db37055e6105899eec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a619923419ab426db37055e6105899eec">&#9670;&#160;</a></span>list_insert_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_insert_end </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insere um novo elemento no fim da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+    <tr><td class="paramname">element</td><td>Ponteiro a guardar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha. </dd></dl>
+
+</div>
+</div>
+<a id="a55c813ad270868da20c87d04e245d060" name="a55c813ad270868da20c87d04e245d060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55c813ad270868da20c87d04e245d060">&#9670;&#160;</a></span>list_is_empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_is_empty </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se a lista está vazia. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se estiver vazia ou for NULL, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a27b93c3178b7db90a5c247efe1d555c1" name="a27b93c3178b7db90a5c247efe1d555c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27b93c3178b7db90a5c247efe1d555c1">&#9670;&#160;</a></span>list_iter_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> list_iter_begin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria um iterador posicionado no primeiro elemento da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Novo iterador (inválido se a lista estiver vazia), ou NULL se l for NULL ou faltar memória. </dd></dl>
+
+</div>
+</div>
+<a id="a652389f19bd182025555c4bb4b0f2c4a" name="a652389f19bd182025555c4bb4b0f2c4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a652389f19bd182025555c4bb4b0f2c4a">&#9670;&#160;</a></span>list_iter_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void list_iter_destroy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera o iterador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adb51cb3be91e7a707a110e7b31e3b5e7" name="adb51cb3be91e7a707a110e7b31e3b5e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb51cb3be91e7a707a110e7b31e3b5e7">&#9670;&#160;</a></span>list_iter_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a> list_iter_end </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria um iterador posicionado no último elemento da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Novo iterador (inválido se a lista estiver vazia), ou NULL se l for NULL ou faltar memória. </dd></dl>
+
+</div>
+</div>
+<a id="a9719fdae027381bf99ac9c7835ce8104" name="a9719fdae027381bf99ac9c7835ce8104"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9719fdae027381bf99ac9c7835ce8104">&#9670;&#160;</a></span>list_iter_get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_get </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lê o elemento na posição atual do iterador sem removê-lo. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador. </td></tr>
+    <tr><td class="paramname">element</td><td>Recebe o elemento atual. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se o iterador for inválido ou element for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="aec2312907de9587903a456978cf959e0" name="aec2312907de9587903a456978cf959e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec2312907de9587903a456978cf959e0">&#9670;&#160;</a></span>list_iter_insert_after()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_insert_after </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insere um novo elemento imediatamente após a posição atual do iterador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador. </td></tr>
+    <tr><td class="paramname">element</td><td>Ponteiro a guardar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou iterador inválido. </dd></dl>
+
+</div>
+</div>
+<a id="abeed873fd07265800d8aa965365e7986" name="abeed873fd07265800d8aa965365e7986"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeed873fd07265800d8aa965365e7986">&#9670;&#160;</a></span>list_iter_insert_before()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_insert_before </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insere um novo elemento imediatamente antes da posição atual do iterador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador. </td></tr>
+    <tr><td class="paramname">element</td><td>Ponteiro a guardar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou iterador inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a0dd4f28be14f04d1802af5846cc5469b" name="a0dd4f28be14f04d1802af5846cc5469b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dd4f28be14f04d1802af5846cc5469b">&#9670;&#160;</a></span>list_iter_is_valid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_is_valid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se o iterador aponta para um elemento válido da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se válido, 0 caso contrário ou se it for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a4be97ce576e6ef9d89fc6b41a5e324f9" name="a4be97ce576e6ef9d89fc6b41a5e324f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4be97ce576e6ef9d89fc6b41a5e324f9">&#9670;&#160;</a></span>list_iter_next()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_next </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Avança o iterador para o próximo elemento. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o iterador continuar em um elemento válido, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="af4c2a8e73c31e610bd91f894c760f05d" name="af4c2a8e73c31e610bd91f894c760f05d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4c2a8e73c31e610bd91f894c760f05d">&#9670;&#160;</a></span>list_iter_prev()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_prev </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recua o iterador para o elemento anterior. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o iterador continuar em um elemento válido, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="ac5184da61a29ab6645d7551d864a2e70" name="ac5184da61a29ab6645d7551d864a2e70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5184da61a29ab6645d7551d864a2e70">&#9670;&#160;</a></span>list_iter_remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_iter_remove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad00a686254dae2d06dbf706eac544878">ListIter</a></td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove o elemento atual do iterador e avança para o próximo elemento. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterador (fica inválido se o elemento removido era o último). </td></tr>
+    <tr><td class="paramname">element</td><td>Recebe o elemento removido (se não for NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se o iterador for inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a9d5189b7de702d4b939030d391e27879" name="a9d5189b7de702d4b939030d391e27879"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d5189b7de702d4b939030d391e27879">&#9670;&#160;</a></span>list_remove_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_remove_begin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove e retorna o primeiro elemento da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+    <tr><td class="paramname">element</td><td>Recebe o elemento removido (se não for NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se a lista for NULL ou estiver vazia. </dd></dl>
+
+</div>
+</div>
+<a id="a13f69d79db32fc3f67cc8e105fb5e88a" name="a13f69d79db32fc3f67cc8e105fb5e88a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13f69d79db32fc3f67cc8e105fb5e88a">&#9670;&#160;</a></span>list_remove_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int list_remove_end </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>element</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove e retorna o último elemento da lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+    <tr><td class="paramname">element</td><td>Recebe o elemento removido (se não for NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se a lista for NULL ou estiver vazia. </dd></dl>
+
+</div>
+</div>
+<a id="acdc34d765f6aea486f2a81a314e640d8" name="acdc34d765f6aea486f2a81a314e640d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc34d765f6aea486f2a81a314e640d8">&#9670;&#160;</a></span>list_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned list_size </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2f83d70457d96c5f0328f29529375850">List</a></td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de elementos atualmente na lista. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">l</td><td>Lista. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Número de elementos, ou 0 se l for NULL. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="list_8h.html">list.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
