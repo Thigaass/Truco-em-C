@@ -1,7 +1,7 @@
 # Doxyfile para o projeto Truco em C
 
 PROJECT_NAME           = "Truco em C"
-PROJECT_BRIEF          = "Jogo de Truco Mineiro usando TADs Pilha e Lista Circular com Sentinela"
+PROJECT_BRIEF          = "Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela"
 OUTPUT_LANGUAGE        = Brazilian
 OUTPUT_DIRECTORY       = docs
 HTML_OUTPUT            = html

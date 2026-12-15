@@ -1,0 +1,15 @@
+var searchData=
+[
+  ['deck_0',['Deck',['../deck_8h.html#a2838a308a1b183525d3457e133c9de34',1,'deck.h']]],
+  ['deck_1',['deck',['../structdeck.html',1,'']]],
+  ['deck_2ec_2',['deck.c',['../deck_8c.html',1,'']]],
+  ['deck_2eh_3',['deck.h',['../deck_8h.html',1,'']]],
+  ['deck_5fcreate_4',['deck_create',['../deck_8h.html#ab85005861a260967a3b1890d18ab0cd6',1,'deck_create(void):&#160;deck.c'],['../deck_8c.html#ab85005861a260967a3b1890d18ab0cd6',1,'deck_create(void):&#160;deck.c']]],
+  ['deck_5fdestroy_5',['deck_destroy',['../deck_8h.html#aae2235a41daf978ae7d12768e81767fd',1,'deck_destroy(Deck d):&#160;deck.c'],['../deck_8c.html#aae2235a41daf978ae7d12768e81767fd',1,'deck_destroy(Deck d):&#160;deck.c']]],
+  ['deck_5fdraw_6',['deck_draw',['../deck_8h.html#a11403243cfae7fe5c7f7d685a57e71f4',1,'deck_draw(Deck d):&#160;deck.c'],['../deck_8c.html#a11403243cfae7fe5c7f7d685a57e71f4',1,'deck_draw(Deck d):&#160;deck.c']]],
+  ['deck_5fis_5fempty_7',['deck_is_empty',['../deck_8h.html#a857576edb15fd04860767a161402ca9b',1,'deck_is_empty(Deck d):&#160;deck.c'],['../deck_8c.html#a857576edb15fd04860767a161402ca9b',1,'deck_is_empty(Deck d):&#160;deck.c']]],
+  ['deck_5fremaining_8',['deck_remaining',['../deck_8h.html#a92e533aaa6d69957c2c67fa9d607ae32',1,'deck_remaining(Deck d):&#160;deck.c'],['../deck_8c.html#a92e533aaa6d69957c2c67fa9d607ae32',1,'deck_remaining(Deck d):&#160;deck.c']]],
+  ['deck_5freset_9',['deck_reset',['../deck_8h.html#a90f9e8e66ecb51dc8e2ba76b4fc06c4a',1,'deck_reset(Deck d):&#160;deck.c'],['../deck_8c.html#a90f9e8e66ecb51dc8e2ba76b4fc06c4a',1,'deck_reset(Deck d):&#160;deck.c']]],
+  ['deck_5fshuffle_10',['deck_shuffle',['../deck_8h.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c'],['../deck_8c.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c']]],
+  ['documentação_11',['Documentação',['../index.html#autotoc_md2',1,'']]]
+];
