@@ -6,9 +6,9 @@ var indexSectionsWithContent =
   3: "cdlps",
   4: "bcinrsv",
   5: "cdlnps",
-  6: "prs",
-  7: "prs",
-  8: "m",
+  6: "prst",
+  7: "prst",
+  8: "dm",
   9: "acdeit"
 };
 

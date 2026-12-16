@@ -7,6 +7,9 @@
 
 #include "card.h"
 
+/** Quantidade total de cartas no baralho de Truco (40 cartas). */
+#define DECK_FULL_SIZE (SUIT_COUNT * RANK_COUNT)
+
 /** Tipo opaco do baralho. */
 typedef struct deck *Deck;
 
@@ -42,6 +45,21 @@ int deck_shuffle(Deck d);
  * @return Ponteiro para a carta comprada (propriedade transferida ao chamador), ou NULL se vazio/inválido.
  */
 Card *deck_draw(Deck d);
+
+/**
+ * @brief Consulta a carta no topo do baralho sem removê-la.
+ * @param d Baralho.
+ * @return Ponteiro somente leitura para a carta do topo, ou NULL se vazio/inválido.
+ */
+const Card *deck_peek(Deck d);
+
+/**
+ * @brief Devolve uma carta ao topo do baralho.
+ * @param d Baralho.
+ * @param card Carta a devolver (não pode ser NULL).
+ * @return 1 em caso de sucesso, 0 em caso de falha ou parâmetros inválidos.
+ */
+int deck_return_card(Deck d, Card *card);
 
 /**
  * @brief Retorna a quantidade de cartas restantes no baralho.

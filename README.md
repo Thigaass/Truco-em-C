@@ -8,7 +8,7 @@ Projeto prático de Estruturas de Dados: implementação de um jogo de **Truco**
 - `list.h` / `list.c` — TAD Lista duplamente encadeada circular com sentinela e `ListIter`.
 - `include/card.h` — Interface de cartas, naipes, manilhas fixas e comparação de força.
 - `include/deck.h` / `src/deck.c` — TAD Baralho de 40 cartas usando exclusivamente `Stack`.
-- `include/player.h` — Base inicial da interface do TAD Jogador (`Player`).
+- `include/player.h` — Interface pública completa do TAD Jogador (`Player`: mão, pontuação e IA do bot).
 - `docs/` — Documentação técnica ([`docs/README.md`](docs/README.md)) e configuração do Doxygen (`docs/Doxyfile`).
 
 ## Documentação
@@ -22,4 +22,4 @@ doxygen docs/Doxyfile
 
 ## Integrantes
 
-- *(Preencher com os nomes dos integrantes do grupo)*
+- Thiago Santos de Andrade - 860127

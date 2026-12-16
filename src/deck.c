@@ -106,6 +106,19 @@ Card *deck_draw(Deck d) {
     return (Card *)elem;
 }
 
+const Card *deck_peek(Deck d) {
+    void *elem = NULL;
+    if (d == NULL || !stack_top(d->cards, &elem)) {
+        return NULL;
+    }
+    return (const Card *)elem;
+}
+
+int deck_return_card(Deck d, Card *card) {
+    if (d == NULL || card == NULL) return 0;
+    return stack_push(d->cards, card);
+}
+
 unsigned deck_remaining(Deck d) {
     if (d == NULL) return 0;
     return stack_size(d->cards);
