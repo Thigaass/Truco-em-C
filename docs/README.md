@@ -44,8 +44,8 @@ Aplicação de **Truco** em C desenvolvida para demonstrar a implementação, o 
 | **Pilha (TAD)** | `stack.h`, `stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | `stack.h` completo; `stack_size` pendente em `stack.c`. |
 | **Lista (TAD)** | `list.h`, `list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | `list.h` completo; remoções nas extremidades, consultas e `ListIter` pendentes em `list.c`. |
 | **Cartas** | `include/card.h` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas, força e comparação de cartas. | Interface (`include/card.h`) pronta; `src/card.c` pendente. |
-| **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Implementado (`deck_create`, `deck_destroy`, `deck_reset`, `deck_shuffle`, `deck_draw`, `deck_remaining`, `deck_is_empty`). |
-| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Base inicial de `include/player.h` criada (incompleta); `src/player.c` pendente. |
+| **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Finalizado (`DECK_FULL_SIZE`, `deck_create`, `deck_destroy`, `deck_reset`, `deck_shuffle`, `deck_draw`, `deck_peek`, `deck_return_card`, `deck_remaining`, `deck_is_empty`). |
+| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Interface (`include/player.h`) finalizada; `src/player.c` pendente. |
 | **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco, mesa (`List`), histórico (`Stack`), placar e vazas. | Planejado |
 | **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal e leitura segura de entrada. | Planejado |
 | **Entrada Principal** | `src/main.c` | Loop principal da partida. | Planejado |
@@ -100,6 +100,9 @@ O resultado é gerado em `docs/html/` (ponto de entrada: `docs/html/index.html`)
 
 ## 7. Histórico de Alterações (Changelog)
 
+- **Finalização de `deck.h` e `player.h`**
+  - Finalizada a API de `include/deck.h` com `DECK_FULL_SIZE`, `deck_peek` e `deck_return_card`, mantendo `src/deck.c` sincronizado.
+  - Finalizada a interface pública de `include/player.h` com manipulação da mão (`ListIter`), pontuação e decisões do bot (`TrucoDecision`).
 - **Baralho (40 cartas) e base de `player.h`**
   - Criados `include/deck.h` e `src/deck.c` inicializando as 40 cartas do Truco exclusivamente por meio da API de `stack.h` e `card.h`.
   - Criada a base inicial (incompleta) de `include/player.h` com `Player`, `PlayerType`, criação/destruição e manipulação inicial da mão.

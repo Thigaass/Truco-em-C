@@ -1,9 +1,19 @@
 var searchData=
 [
-  ['player_5fcreate_0',['player_create',['../player_8h.html#a3553b7276dc36b46144e65286c451bb3',1,'player.h']]],
-  ['player_5fdestroy_1',['player_destroy',['../player_8h.html#a362805ca5fd645f7dbff62f5e9387c12',1,'player.h']]],
-  ['player_5fhand_5fsize_2',['player_hand_size',['../player_8h.html#ae1ebf4de96b1301d0d07a4d591a72576',1,'player.h']]],
-  ['player_5fname_3',['player_name',['../player_8h.html#a60c58efc1e67958fd416c0962f39313f',1,'player.h']]],
-  ['player_5freceive_5fcard_4',['player_receive_card',['../player_8h.html#a713f5a0c474e2e6608468bf58b506b93',1,'player.h']]],
-  ['player_5ftype_5',['player_type',['../player_8h.html#a829c4d4dc502f429586d8fa7e532c444',1,'player.h']]]
+  ['player_5fadd_5fscore_0',['player_add_score',['../player_8h.html#ac3efc30f60b383fb8851f64361b2214b',1,'player.h']]],
+  ['player_5fbot_5fchoose_5fcard_1',['player_bot_choose_card',['../player_8h.html#ae4a0e00c2ba5d10986e6807e1f90ffbd',1,'player.h']]],
+  ['player_5fbot_5frespond_5ftruco_2',['player_bot_respond_truco',['../player_8h.html#af4f8bc1fc1fc3a1612cbb29e597f79ad',1,'player.h']]],
+  ['player_5fbot_5fwants_5ftruco_3',['player_bot_wants_truco',['../player_8h.html#a0a263939ae7277375d9914c99281741b',1,'player.h']]],
+  ['player_5fclear_5fhand_4',['player_clear_hand',['../player_8h.html#a78074bbcc6feb52d76b4e1619ef47826',1,'player.h']]],
+  ['player_5fcreate_5',['player_create',['../player_8h.html#a3553b7276dc36b46144e65286c451bb3',1,'player.h']]],
+  ['player_5fdestroy_6',['player_destroy',['../player_8h.html#a362805ca5fd645f7dbff62f5e9387c12',1,'player.h']]],
+  ['player_5fget_5fcard_7',['player_get_card',['../player_8h.html#a71ebe9292f994de8b59669bcef4aa897',1,'player.h']]],
+  ['player_5fhand_5fsize_8',['player_hand_size',['../player_8h.html#ae1ebf4de96b1301d0d07a4d591a72576',1,'player.h']]],
+  ['player_5fhas_5fcards_9',['player_has_cards',['../player_8h.html#aa52d4c7c2ef465d4e5497c5a67cd26eb',1,'player.h']]],
+  ['player_5fname_10',['player_name',['../player_8h.html#a60c58efc1e67958fd416c0962f39313f',1,'player.h']]],
+  ['player_5fplay_5fcard_11',['player_play_card',['../player_8h.html#a20726660c8c08fc0bf68bb3c7f94b1d3',1,'player.h']]],
+  ['player_5freceive_5fcard_12',['player_receive_card',['../player_8h.html#a713f5a0c474e2e6608468bf58b506b93',1,'player.h']]],
+  ['player_5freset_5fscore_13',['player_reset_score',['../player_8h.html#aac009eb54fef1c431296890fa25d0b7c',1,'player.h']]],
+  ['player_5fscore_14',['player_score',['../player_8h.html#a89c2e6753de106f41d19ded79392918d',1,'player.h']]],
+  ['player_5ftype_15',['player_type',['../player_8h.html#a829c4d4dc502f429586d8fa7e532c444',1,'player.h']]]
 ];

@@ -132,6 +132,10 @@ Funções</h2></td></tr>
 <tr class="memdesc:ab38c76402141add22fe23a162f9c000e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Embaralha as cartas atualmente presentes no baralho.  <br /></td></tr>
 <tr class="memitem:a11403243cfae7fe5c7f7d685a57e71f4" id="r_a11403243cfae7fe5c7f7d685a57e71f4"><td class="memItemLeft"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a11403243cfae7fe5c7f7d685a57e71f4">deck_draw</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
 <tr class="memdesc:a11403243cfae7fe5c7f7d685a57e71f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compra (remove e retorna) a carta do topo do baralho.  <br /></td></tr>
+<tr class="memitem:abff49d8af0e4c1766a9212c7e1a1f90d" id="r_abff49d8af0e4c1766a9212c7e1a1f90d"><td class="memItemLeft">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *&#160;</td><td class="memItemRight"><a class="el" href="#abff49d8af0e4c1766a9212c7e1a1f90d">deck_peek</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
+<tr class="memdesc:abff49d8af0e4c1766a9212c7e1a1f90d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a carta no topo do baralho sem removê-la.  <br /></td></tr>
+<tr class="memitem:ab3544cf5eac24f6a06754e802a452954" id="r_ab3544cf5eac24f6a06754e802a452954"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab3544cf5eac24f6a06754e802a452954">deck_return_card</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d, <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *card)</td></tr>
+<tr class="memdesc:ab3544cf5eac24f6a06754e802a452954"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve uma carta ao topo do baralho.  <br /></td></tr>
 <tr class="memitem:a92e533aaa6d69957c2c67fa9d607ae32" id="r_a92e533aaa6d69957c2c67fa9d607ae32"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a92e533aaa6d69957c2c67fa9d607ae32">deck_remaining</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
 <tr class="memdesc:a92e533aaa6d69957c2c67fa9d607ae32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de cartas restantes no baralho.  <br /></td></tr>
 <tr class="memitem:a857576edb15fd04860767a161402ca9b" id="r_a857576edb15fd04860767a161402ca9b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a857576edb15fd04860767a161402ca9b">deck_is_empty</a> (<a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a> d)</td></tr>
@@ -235,6 +239,32 @@ Funções</h2></td></tr>
 
 </div>
 </div>
+<a id="abff49d8af0e4c1766a9212c7e1a1f90d" name="abff49d8af0e4c1766a9212c7e1a1f90d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abff49d8af0e4c1766a9212c7e1a1f90d">&#9670;&#160;</a></span>deck_peek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> * deck_peek </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a carta no topo do baralho sem removê-la. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro somente leitura para a carta do topo, ou NULL se vazio/inválido. </dd></dl>
+
+</div>
+</div>
 <a id="a92e533aaa6d69957c2c67fa9d607ae32" name="a92e533aaa6d69957c2c67fa9d607ae32"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a92e533aaa6d69957c2c67fa9d607ae32">&#9670;&#160;</a></span>deck_remaining()</h2>
 
@@ -284,6 +314,37 @@ Funções</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou d NULL. </dd></dl>
+
+</div>
+</div>
+<a id="ab3544cf5eac24f6a06754e802a452954" name="ab3544cf5eac24f6a06754e802a452954"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3544cf5eac24f6a06754e802a452954">&#9670;&#160;</a></span>deck_return_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int deck_return_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="deck_8h.html#a2838a308a1b183525d3457e133c9de34">Deck</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *</td>          <td class="paramname"><span class="paramname"><em>card</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devolve uma carta ao topo do baralho. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Baralho. </td></tr>
+    <tr><td class="paramname">card</td><td>Carta a devolver (não pode ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou parâmetros inválidos. </dd></dl>
 
 </div>
 </div>

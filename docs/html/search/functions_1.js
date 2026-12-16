@@ -4,7 +4,9 @@ var searchData=
   ['deck_5fdestroy_1',['deck_destroy',['../deck_8h.html#aae2235a41daf978ae7d12768e81767fd',1,'deck_destroy(Deck d):&#160;deck.c'],['../deck_8c.html#aae2235a41daf978ae7d12768e81767fd',1,'deck_destroy(Deck d):&#160;deck.c']]],
   ['deck_5fdraw_2',['deck_draw',['../deck_8h.html#a11403243cfae7fe5c7f7d685a57e71f4',1,'deck_draw(Deck d):&#160;deck.c'],['../deck_8c.html#a11403243cfae7fe5c7f7d685a57e71f4',1,'deck_draw(Deck d):&#160;deck.c']]],
   ['deck_5fis_5fempty_3',['deck_is_empty',['../deck_8h.html#a857576edb15fd04860767a161402ca9b',1,'deck_is_empty(Deck d):&#160;deck.c'],['../deck_8c.html#a857576edb15fd04860767a161402ca9b',1,'deck_is_empty(Deck d):&#160;deck.c']]],
-  ['deck_5fremaining_4',['deck_remaining',['../deck_8h.html#a92e533aaa6d69957c2c67fa9d607ae32',1,'deck_remaining(Deck d):&#160;deck.c'],['../deck_8c.html#a92e533aaa6d69957c2c67fa9d607ae32',1,'deck_remaining(Deck d):&#160;deck.c']]],
-  ['deck_5freset_5',['deck_reset',['../deck_8h.html#a90f9e8e66ecb51dc8e2ba76b4fc06c4a',1,'deck_reset(Deck d):&#160;deck.c'],['../deck_8c.html#a90f9e8e66ecb51dc8e2ba76b4fc06c4a',1,'deck_reset(Deck d):&#160;deck.c']]],
-  ['deck_5fshuffle_6',['deck_shuffle',['../deck_8h.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c'],['../deck_8c.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c']]]
+  ['deck_5fpeek_4',['deck_peek',['../deck_8h.html#abff49d8af0e4c1766a9212c7e1a1f90d',1,'deck_peek(Deck d):&#160;deck.c'],['../deck_8c.html#abff49d8af0e4c1766a9212c7e1a1f90d',1,'deck_peek(Deck d):&#160;deck.c']]],
+  ['deck_5fremaining_5',['deck_remaining',['../deck_8h.html#a92e533aaa6d69957c2c67fa9d607ae32',1,'deck_remaining(Deck d):&#160;deck.c'],['../deck_8c.html#a92e533aaa6d69957c2c67fa9d607ae32',1,'deck_remaining(Deck d):&#160;deck.c']]],
+  ['deck_5freset_6',['deck_reset',['../deck_8h.html#a90f9e8e66ecb51dc8e2ba76b4fc06c4a',1,'deck_reset(Deck d):&#160;deck.c'],['../deck_8c.html#a90f9e8e66ecb51dc8e2ba76b4fc06c4a',1,'deck_reset(Deck d):&#160;deck.c']]],
+  ['deck_5freturn_5fcard_7',['deck_return_card',['../deck_8h.html#ab3544cf5eac24f6a06754e802a452954',1,'deck_return_card(Deck d, Card *card):&#160;deck.c'],['../deck_8c.html#ab3544cf5eac24f6a06754e802a452954',1,'deck_return_card(Deck d, Card *card):&#160;deck.c']]],
+  ['deck_5fshuffle_8',['deck_shuffle',['../deck_8h.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c'],['../deck_8c.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c']]]
 ];
