@@ -60,7 +60,7 @@ int card_strength(const Card *card)
     if (card->rank == RANK_7 && card->suit == SUIT_DIAMONDS)
         return 10; /* 7 de Ouros */
 
-    return (int)card->rank; /* 0 (4) a 9 (3) */
+    return (int)card->rank;
 }
 
 int card_compare(const Card *a, const Card *b)

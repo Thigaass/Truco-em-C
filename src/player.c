@@ -11,7 +11,6 @@ struct player
     unsigned score;
 };
 
-/* Posiciona um iterador no índice desejado (chamador deve destruir o iterador). */
 static ListIter iter_at_index(List hand, unsigned index)
 {
     if (hand == NULL || index >= list_size(hand))
@@ -33,7 +32,6 @@ static ListIter iter_at_index(List hand, unsigned index)
     return it;
 }
 
-/* Avalia a mão do bot em uma única passagem usando ListIter. */
 static void evaluate_hand(Player bot, unsigned *manilhas, unsigned *strong,
                           int *max_strength, double *avg_strength)
 {
@@ -68,7 +66,7 @@ static void evaluate_hand(Player bot, unsigned *manilhas, unsigned *strong,
                 if (card_is_manilha(c))
                     (*manilhas)++;
                 if (s >= 8)
-                    (*strong)++; /* 2, 3 ou manilha */
+                    (*strong)++;
             }
         }
         list_iter_next(it);
@@ -261,7 +259,6 @@ unsigned player_bot_choose_card(Player bot, const Card *opponent_card)
 
             if (opponent_card == NULL)
             {
-                /* Abrindo a vaza: joga a carta mais forte para pressionar. */
                 if (s > strongest_strength)
                 {
                     strongest_strength = s;
@@ -273,7 +270,6 @@ unsigned player_bot_choose_card(Player bot, const Card *opponent_card)
                 int cmp = card_compare(c, opponent_card);
                 if (cmp > 0 && s < best_win_strength)
                 {
-                    /* Respondendo: menor carta suficiente para vencer. */
                     best_win_strength = s;
                     best_idx = idx;
                     found_win = 1;
