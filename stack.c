@@ -70,3 +70,10 @@ int stack_top(Stack s, void **element) {
 int stack_is_empty(Stack s) {
     return s == NULL || s->size == 0;
 }
+
+unsigned stack_size(Stack s)
+{
+    if (s == NULL)
+        return 0;
+    return s->size;
+}
