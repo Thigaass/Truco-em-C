@@ -22,7 +22,7 @@ doxygen docs/Doxyfile
 
 ## Integrantes
 
-- Andre
+- Andre Teixeira Fernandes dos Santos - 858481
 - Davi
 - Diogo
 - Lucas Hideki de Freitas Suzuki - 859789

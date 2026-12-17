@@ -20,7 +20,6 @@ struct list_iter
     Node *current;
 };
 
-/* Insere um novo nó imediatamente antes de 'target'. */
 static int insert_before_node(List l, Node *target, void *element)
 {
     Node *n = malloc(sizeof *n);
@@ -37,7 +36,6 @@ static int insert_before_node(List l, Node *target, void *element)
     return 1;
 }
 
-/* Remove 'target' da lista (nunca deve ser chamada com o sentinela). */
 static void remove_node(List l, Node *target, void **element)
 {
     if (element != NULL)
