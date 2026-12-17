@@ -41,11 +41,11 @@ Aplicação de **Truco** em C desenvolvida para demonstrar a implementação, o 
 
 | Módulo | Arquivos | Responsabilidade | Status |
 | :--- | :--- | :--- | :--- |
-| **Pilha (TAD)** | `stack.h`, `stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | `stack.h` completo; `stack_size` pendente em `stack.c`. |
-| **Lista (TAD)** | `list.h`, `list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | `list.h` completo; remoções nas extremidades, consultas e `ListIter` pendentes em `list.c`. |
-| **Cartas** | `include/card.h` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas, força e comparação de cartas. | Interface (`include/card.h`) pronta; `src/card.c` pendente. |
+| **Pilha (TAD)** | `stack.h`, `stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | Finalizado (`stack_create`, `stack_destroy`, `stack_push`, `stack_pop`, `stack_top`, `stack_is_empty`, `stack_size`). |
+| **Lista (TAD)** | `list.h`, `list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | Finalizado (operações de extremidade, consultas e API completa de `ListIter`). |
+| **Cartas** | `include/card.h`, `src/card.c` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas, força e comparação de cartas. | Finalizado (`card_create`, `card_destroy`, `card_is_manilha`, `card_strength`, `card_compare`, `card_rank_name`, `card_suit_name`, `card_to_string`). |
 | **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Finalizado (`DECK_FULL_SIZE`, `deck_create`, `deck_destroy`, `deck_reset`, `deck_shuffle`, `deck_draw`, `deck_peek`, `deck_return_card`, `deck_remaining`, `deck_is_empty`). |
-| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Interface (`include/player.h`) finalizada; `src/player.c` pendente. |
+| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Finalizado (manipulação da mão via `ListIter`, pontuação e heurísticas de decisão do bot). |
 | **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco, mesa (`List`), histórico (`Stack`), placar e vazas. | Planejado |
 | **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal e leitura segura de entrada. | Planejado |
 | **Entrada Principal** | `src/main.c` | Loop principal da partida. | Planejado |
@@ -100,6 +100,11 @@ O resultado é gerado em `docs/html/` (ponto de entrada: `docs/html/index.html`)
 
 ## 7. Histórico de Alterações (Changelog)
 
+- **Conclusão dos TADs base (`stack.c`, `list.c`) e camada de domínio (`card.c`, `player.c`)**
+  - Implementada `stack_size` em `stack.c`, concluindo a API pública de `stack.h`.
+  - Concluída a implementação de `list.c` com remoções nas extremidades, consultas (`list_front`, `list_back`, `list_is_empty`, `list_size`) e todas as operações do iterador opaco `ListIter`.
+  - Implementado `src/card.c` com criação/destruição de cartas, manilhas fixas do Truco Mineiro, cálculo/comparação de força e formatação textual.
+  - Implementado `src/player.c` com gerenciamento da mão exclusivamente via `List` e `ListIter`, controle de placar e heurísticas de jogada e truco do bot.
 - **Finalização de `deck.h` e `player.h`**
   - Finalizada a API de `include/deck.h` com `DECK_FULL_SIZE`, `deck_peek` e `deck_return_card`, mantendo `src/deck.c` sincronizado.
   - Finalizada a interface pública de `include/player.h` com manipulação da mão (`ListIter`), pontuação e decisões do bot (`TrucoDecision`).

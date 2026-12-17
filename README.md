@@ -4,11 +4,11 @@ Projeto prático de Estruturas de Dados: implementação de um jogo de **Truco**
 
 ## Estrutura atual
 
-- `stack.h` / `stack.c` — TAD Pilha genérica com redimensionamento dinâmico.
-- `list.h` / `list.c` — TAD Lista duplamente encadeada circular com sentinela e `ListIter`.
-- `include/card.h` — Interface de cartas, naipes, manilhas fixas e comparação de força.
-- `include/deck.h` / `src/deck.c` — TAD Baralho de 40 cartas usando exclusivamente `Stack`.
-- `include/player.h` — Interface pública completa do TAD Jogador (`Player`: mão, pontuação e IA do bot).
+- `stack.h` / `stack.c` — TAD Pilha genérica com redimensionamento dinâmico (finalizado).
+- `list.h` / `list.c` — TAD Lista duplamente encadeada circular com sentinela e `ListIter` (finalizado).
+- `include/card.h` / `src/card.c` — Cartas, naipes, manilhas fixas e comparação de força (finalizado).
+- `include/deck.h` / `src/deck.c` — TAD Baralho de 40 cartas usando exclusivamente `Stack` (finalizado).
+- `include/player.h` / `src/player.c` — TAD Jogador (`Player`: mão via `ListIter`, pontuação e IA do bot) (finalizado).
 - `docs/` — Documentação técnica ([`docs/README.md`](docs/README.md)) e configuração do Doxygen (`docs/Doxyfile`).
 
 ## Documentação
@@ -22,4 +22,8 @@ doxygen docs/Doxyfile
 
 ## Integrantes
 
+- Andre
+- Davi
+- Diogo
+- Lucas Hideki de Freitas Suzuki - 859789
 - Thiago Santos de Andrade - 860127
