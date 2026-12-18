@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['min_5fcapacity_0',['MIN_CAPACITY',['../stack_8c.html#a770d308c31934341c11fa05f4549e1ce',1,'stack.c']]]
+  ['game_5fhand_5fsize_0',['GAME_HAND_SIZE',['../game_8h.html#a4eacd92024fd2cd9aff4bec4d10616c4',1,'game.h']]],
+  ['game_5fwinning_5fscore_1',['GAME_WINNING_SCORE',['../game_8h.html#ada86c854d45a377cc782fe796401e4db',1,'game.h']]]
 ];

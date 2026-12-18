@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['c_0',['Truco em C',['../index.html',1,'']]]
+  ['do_20projeto_0',['Estrutura do projeto',['../index.html#autotoc_md1',1,'']]],
+  ['documentação_1',['Documentação',['../index.html#autotoc_md3',1,'']]]
 ];

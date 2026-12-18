@@ -41,15 +41,16 @@ Aplicação de **Truco** em C desenvolvida para demonstrar a implementação, o 
 
 | Módulo | Arquivos | Responsabilidade | Status |
 | :--- | :--- | :--- | :--- |
-| **Pilha (TAD)** | `stack.h`, `stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | Finalizado (`stack_create`, `stack_destroy`, `stack_push`, `stack_pop`, `stack_top`, `stack_is_empty`, `stack_size`). |
-| **Lista (TAD)** | `list.h`, `list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | Finalizado (operações de extremidade, consultas e API completa de `ListIter`). |
+| **Pilha (TAD)** | `include/stack.h`, `src/stack.c` | Pilha genérica com vetor dinâmico e redimensionamento automático. | Finalizado (`stack_create`, `stack_destroy`, `stack_push`, `stack_pop`, `stack_top`, `stack_is_empty`, `stack_size`). |
+| **Lista (TAD)** | `include/list.h`, `src/list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | Finalizado (operações de extremidade, consultas e API completa de `ListIter`). |
 | **Cartas** | `include/card.h`, `src/card.c` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas, força e comparação de cartas. | Finalizado (`card_create`, `card_destroy`, `card_is_manilha`, `card_strength`, `card_compare`, `card_rank_name`, `card_suit_name`, `card_to_string`). |
 | **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Finalizado (`DECK_FULL_SIZE`, `deck_create`, `deck_destroy`, `deck_reset`, `deck_shuffle`, `deck_draw`, `deck_peek`, `deck_return_card`, `deck_remaining`, `deck_is_empty`). |
-| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`) e lógica simples do bot. | Finalizado (manipulação da mão via `ListIter`, pontuação e heurísticas de decisão do bot). |
-| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco, mesa (`List`), histórico (`Stack`), placar e vazas. | Planejado |
-| **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal e leitura segura de entrada. | Planejado |
-| **Entrada Principal** | `src/main.c` | Loop principal da partida. | Planejado |
-| **Testes Unitários** | `tests/` | Testes automatizados (Check) para `Stack`, `List` e casos de borda. | Planejado |
+| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`), pontuação e heurísticas básicas. | Finalizado (manipulação da mão via `ListIter` e pontuação). |
+| **IA Adaptativa (`BotAI`)** | `include/bot_ai.h`, `src/bot_ai.c` | IA do bot traduzida de `BotAI.gd` (estilos por mão, contagem de manilhas vistas, memória de blefe e decisões de jogada/Truco/mão de 11). | Finalizado (integrado em `Game` e `main.c`). |
+| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco, mesa (`List`), histórico (`Stack`), placar, vazas, apostas (`1→3→6→9→12`), mão de 11 e mão de ferro. | Finalizado (`Game` opaco com consultas de estado, negociação de Truco, integração `BotAI` e alternância de quem abre a mão). |
+| **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal, ocultação em mão de ferro e leitura segura de entrada. | Finalizado (`ui_prompt_menu`, `ui_print_hand_state`, prompts de jogada/Truco/mão de 11 e histórico). |
+| **Entrada Principal** | `src/main.c` | Loop principal da partida e negociação de Truco entre humano e bot. | Finalizado (`run_match` integrado a `game.h` e `ui.h`). |
+| **Build & Testes** | `Makefile`, `tests/test_adts.c`, `tests/test_game.c` | Automação de build e suítes unitárias em C11 (zero dependências externas, compatível com ASan/UBSan; substituível por `check` se `libcheck` for instalado). | Finalizado (`make`, `make test`, `make test-asan`, `make docs`). |
 
 ---
 
@@ -100,6 +101,17 @@ O resultado é gerado em `docs/html/` (ponto de entrada: `docs/html/index.html`)
 
 ## 7. Histórico de Alterações (Changelog)
 
+- **Tradução da IA (`BotAI.gd` → `bot_ai.c`) e correções de fluxo/UX**
+  - Criado o módulo `include/bot_ai.h` / `src/bot_ai.c` traduzindo fielmente a lógica de `BotAI.gd` (estilos `EQUILIBRADO`/`AGRESSIVO`/`CAUTELOSO`/`MALANDRO`, memória de blefes entre mãos, contagem de manilhas vistas e avaliação de vitória garantida).
+  - Corrigida a exibição da mão/mesa antes de responder a pedidos de Truco do bot (`ui_prompt_truco_response`), adicionado limite de pontuação em `GAME_WINNING_SCORE` (12), jogada cega do bot em mão de ferro e saída segura em EOF durante negociações de Truco.
+- **Conclusão do motor `Game`, interface `UI`, `main.c`, `Makefile` e testes unitários**
+  - Expandido o TAD `Game` (`include/game.h`, `src/game.c`) com consultas de estado, apostas de Truco (`1 → 3 → 6 → 9 → 12`), mão de 11, mão de ferro, alternância de quem abre a mão, jogada do bot e leitura não destrutiva do histórico (`Stack`).
+  - Criado o módulo de interface em terminal (`include/ui.h`, `src/ui.c`) e integrado o loop completo da partida em `src/main.c`.
+  - Adicionados `Makefile`, `.gitignore` e testes unitários em C11 (`tests/test_adts.c` e `tests/test_game.c`) com suporte a ASan/UBSan (`make test-asan`).
+- **PRs #7, #8 e #9 (reorganização, base de `main.c` e motor inicial `Game`)**
+  - Movidos `stack.h`/`list.h` para `include/` e `stack.c`/`list.c` para `src/` (PR #7).
+  - Adicionada a base inicial de `src/main.c` (PR #8).
+  - Adicionada a primeira versão de `include/game.h` e `src/game.c` com controle básico de vazas, mesa (`List`) e histórico (`Stack`) (PR #9).
 - **Conclusão dos TADs base (`stack.c`, `list.c`) e camada de domínio (`card.c`, `player.c`)**
   - Implementada `stack_size` em `stack.c`, concluindo a API pública de `stack.h`.
   - Concluída a implementação de `list.c` com remoções nas extremidades, consultas (`list_front`, `list_back`, `list_is_empty`, `list_size`) e todas as operações do iterador opaco `ListIter`.

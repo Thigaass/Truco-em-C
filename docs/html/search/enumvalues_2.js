@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['suit_5fclubs_0',['SUIT_CLUBS',['../card_8h.html#af78e1c8ea5e6837b6ab9452a1e435e4eacb01b67514ed1bee4d14b49441ebba04',1,'card.h']]],
-  ['suit_5fcount_1',['SUIT_COUNT',['../card_8h.html#af78e1c8ea5e6837b6ab9452a1e435e4ea796f276d88e913a74be827c810ab9813',1,'card.h']]],
-  ['suit_5fdiamonds_2',['SUIT_DIAMONDS',['../card_8h.html#af78e1c8ea5e6837b6ab9452a1e435e4ea61fa6ade8c0e7811e5787232daf4f52e',1,'card.h']]],
-  ['suit_5fhearts_3',['SUIT_HEARTS',['../card_8h.html#af78e1c8ea5e6837b6ab9452a1e435e4eab69a3256f0602ff2113885e5e23d8e98',1,'card.h']]],
-  ['suit_5fspades_4',['SUIT_SPADES',['../card_8h.html#af78e1c8ea5e6837b6ab9452a1e435e4ea47fcf2e718a5b57c3212ed30b862c10e',1,'card.h']]]
+  ['hand_5fmao_5fde_5f11_0',['HAND_MAO_DE_11',['../game_8h.html#ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63',1,'game.h']]],
+  ['hand_5fmao_5fde_5fferro_1',['HAND_MAO_DE_FERRO',['../game_8h.html#ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b',1,'game.h']]],
+  ['hand_5fnormal_2',['HAND_NORMAL',['../game_8h.html#ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1',1,'game.h']]]
 ];

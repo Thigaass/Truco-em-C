@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['capacity_0',['capacity',['../structstack.html#a48461a8eff472a9ff6938e70e17deb99',1,'stack']]],
-  ['cards_1',['cards',['../structdeck.html#acc9b4501424e5592d808c0a29232cc7b',1,'deck']]]
+  ['back_0',['back',['../structnode.html#ac75f6629476bcf8426a502f79d913ef0',1,'node']]],
+  ['baralho_1',['baralho',['../structgame.html#a8e055b8bb9ca7ae7f5c2f9981fc93029',1,'game']]],
+  ['bot_5fblefando_5fnesta_5fmao_2',['bot_blefando_nesta_mao',['../structbot__ai.html#ae6b059e819b5de1cf62b7f2a03e37682',1,'bot_ai']]],
+  ['bot_5fscore_3',['bot_score',['../structbot__ai__state.html#ad8e2a5fda6e496e9095683630a2f6e6f',1,'bot_ai_state']]],
+  ['bot_5ftable_5fcard_5fvalue_4',['bot_table_card_value',['../structbot__ai__state.html#a46a3b20855e230c7808b1263351670af',1,'bot_ai_state']]],
+  ['bot_5ftricks_5',['bot_tricks',['../structbot__ai__state.html#ab76bc13b6388b12235987c51561f0080',1,'bot_ai_state']]]
 ];

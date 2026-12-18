@@ -1,14 +1,8 @@
 var searchData=
 [
-  ['rank_5f2_0',['RANK_2',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbedafac1da38d3a685e993af9bc06ad3eb47',1,'card.h']]],
-  ['rank_5f3_1',['RANK_3',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbedad9c6891c3ffa2e4de9890e9688a321c4',1,'card.h']]],
-  ['rank_5f4_2',['RANK_4',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbedae6a00b32d7446fc0a7f7f1de073b8b1b',1,'card.h']]],
-  ['rank_5f5_3',['RANK_5',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbedab58c407bee534d52e99180c8e28ee37c',1,'card.h']]],
-  ['rank_5f6_4',['RANK_6',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbeda8cc5a365a816b623f04d6e5eca5625fa',1,'card.h']]],
-  ['rank_5f7_5',['RANK_7',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbeda6e9203f5745477ae24bca70468cf4ba6',1,'card.h']]],
-  ['rank_5fa_6',['RANK_A',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbeda4009e5c103aa93f58b74cfaf28613d6e',1,'card.h']]],
-  ['rank_5fcount_7',['RANK_COUNT',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbeda035c77741aa6a54401f9abeaa466abdb',1,'card.h']]],
-  ['rank_5fj_8',['RANK_J',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbedac14ea8ea12150c39f8539ce37bd75192',1,'card.h']]],
-  ['rank_5fk_9',['RANK_K',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbeda6ee04ca4e1170af0bb25b6391a46d7a9',1,'card.h']]],
-  ['rank_5fq_10',['RANK_Q',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbedab16d08c764ae1f0ac1c6b3791f5595b6',1,'card.h']]]
+  ['game_5fbot_5fwin_0',['GAME_BOT_WIN',['../game_8h.html#a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd',1,'game.h']]],
+  ['game_5fdraw_1',['GAME_DRAW',['../game_8h.html#a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac',1,'game.h']]],
+  ['game_5ferror_2',['GAME_ERROR',['../game_8h.html#a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3',1,'game.h']]],
+  ['game_5fhuman_5fwin_3',['GAME_HUMAN_WIN',['../game_8h.html#a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4',1,'game.h']]],
+  ['game_5fpending_4',['GAME_PENDING',['../game_8h.html#a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c',1,'game.h']]]
 ];

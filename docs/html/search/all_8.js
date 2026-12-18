@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['next_0',['next',['../structnode.html#aa3e8aa83f864292b5a01210f4453fcc0',1,'node']]],
-  ['node_1',['Node',['../list_8c.html#ac09cf950484bd9550d14d602b0e5e7fb',1,'list.c']]],
-  ['node_2',['node',['../structnode.html',1,'']]]
+  ['ia_5fbot_0',['ia_bot',['../structgame.html#a76c1081f51880e0b124b8099d61acb7d',1,'game']]],
+  ['integrantes_1',['Integrantes',['../index.html#autotoc_md4',1,'']]],
+  ['items_2',['items',['../structstack.html#a30e99f241e868b992b8e8f3626b02b30',1,'stack']]]
 ];

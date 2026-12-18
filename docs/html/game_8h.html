@@ -1,0 +1,1330 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência do Arquivo include/game.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('game_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo game.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interface pública do TAD motor de jogo do Truco Mineiro.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="card_8h_source.html">card.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="player_8h_source.html">player.h</a>&quot;</code><br />
+</div>
+<p><a href="game_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:game_5Fhistory_5Fentry" id="r_game_5Fhistory_5Fentry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structgame__history__entry.html">game_history_entry</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:ada86c854d45a377cc782fe796401e4db" id="r_ada86c854d45a377cc782fe796401e4db"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ada86c854d45a377cc782fe796401e4db">GAME_WINNING_SCORE</a>&#160;&#160;&#160;12</td></tr>
+<tr class="memitem:a4eacd92024fd2cd9aff4bec4d10616c4" id="r_a4eacd92024fd2cd9aff4bec4d10616c4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4eacd92024fd2cd9aff4bec4d10616c4">GAME_HAND_SIZE</a>&#160;&#160;&#160;3</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:ab8d6f9144e43d806b3c4ed0404a7db93" id="r_ab8d6f9144e43d806b3c4ed0404a7db93"><td class="memItemLeft">typedef struct <a class="el" href="structgame.html">game</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td></tr>
+<tr class="memitem:a0941298bd0c9661bc53660cb5614c3f0" id="r_a0941298bd0c9661bc53660cb5614c3f0"><td class="memItemLeft">typedef struct <a class="el" href="structgame__history__entry.html">game_history_entry</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a41741953d704b743544ce6383c27c7c6" id="r_a41741953d704b743544ce6383c27c7c6"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a> { <br />
+&#160;&#160;<a class="el" href="#a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3">GAME_ERROR</a> = -1
+, <a class="el" href="#a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac">GAME_DRAW</a>
+, <a class="el" href="#a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4">GAME_HUMAN_WIN</a>
+, <a class="el" href="#a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd">GAME_BOT_WIN</a>
+, <br />
+&#160;&#160;<a class="el" href="#a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c">GAME_PENDING</a>
+<br />
+ }</td></tr>
+<tr class="memitem:ad199ca302dbaf44158839b49d693d52c" id="r_ad199ca302dbaf44158839b49d693d52c"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a> { <a class="el" href="#ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1">HAND_NORMAL</a> = 0
+, <a class="el" href="#ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63">HAND_MAO_DE_11</a>
+, <a class="el" href="#ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b">HAND_MAO_DE_FERRO</a>
+ }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a4abcfc0d4b5fdd07ebd80659cbc202df" id="r_a4abcfc0d4b5fdd07ebd80659cbc202df"><td class="memItemLeft"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4abcfc0d4b5fdd07ebd80659cbc202df">game_create</a> (const char *human_name)</td></tr>
+<tr class="memdesc:a4abcfc0d4b5fdd07ebd80659cbc202df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma nova instância de jogo com baralho, jogadores, mesa e histórico.  <br /></td></tr>
+<tr class="memitem:a9ddbd3a986ee176d8feed4610b72f552" id="r_a9ddbd3a986ee176d8feed4610b72f552"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9ddbd3a986ee176d8feed4610b72f552">game_destroy</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a9ddbd3a986ee176d8feed4610b72f552"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera todos os recursos associados ao jogo.  <br /></td></tr>
+<tr class="memitem:ad3b4707dc7d2fe188adf92789533becf" id="r_ad3b4707dc7d2fe188adf92789533becf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3b4707dc7d2fe188adf92789533becf">game_reset</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:ad3b4707dc7d2fe188adf92789533becf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reinicia placares, mãos, mesa e histórico para iniciar uma nova partida.  <br /></td></tr>
+<tr class="memitem:a1d72f6b666ca8830edcaa4e13bdca7f6" id="r_a1d72f6b666ca8830edcaa4e13bdca7f6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1d72f6b666ca8830edcaa4e13bdca7f6">game_deal_cards</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a1d72f6b666ca8830edcaa4e13bdca7f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Embaralha e distribui 3 cartas para cada jogador para iniciar uma nova mão.  <br /></td></tr>
+<tr class="memitem:a839e327f0fc4c1cb556cdac179fae109" id="r_a839e327f0fc4c1cb556cdac179fae109"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a839e327f0fc4c1cb556cdac179fae109">game_play_card</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, unsigned index)</td></tr>
+<tr class="memdesc:a839e327f0fc4c1cb556cdac179fae109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joga a carta no índice informado da mão do jogador da vez para a mesa.  <br /></td></tr>
+<tr class="memitem:a44a95490e34c1d71c4669cb3cb9a7bef" id="r_a44a95490e34c1d71c4669cb3cb9a7bef"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a44a95490e34c1d71c4669cb3cb9a7bef">game_play_bot_card</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *played_out)</td></tr>
+<tr class="memdesc:a44a95490e34c1d71c4669cb3cb9a7bef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa a jogada do bot usando sua heurística e o estado atual da mesa.  <br /></td></tr>
+<tr class="memitem:a715b097a5317d13665ac3ac5216893f2" id="r_a715b097a5317d13665ac3ac5216893f2"><td class="memItemLeft"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a715b097a5317d13665ac3ac5216893f2">game_resolve_round</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a715b097a5317d13665ac3ac5216893f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a vaza atual quando ambos os jogadores colocaram uma carta na mesa.  <br /></td></tr>
+<tr class="memitem:ac92fb248acd6fcb3118396dfc8c2b8ae" id="r_ac92fb248acd6fcb3118396dfc8c2b8ae"><td class="memItemLeft"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac92fb248acd6fcb3118396dfc8c2b8ae">game_resolve_hand</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:ac92fb248acd6fcb3118396dfc8c2b8ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avalia se a mão atual terminou e contabiliza os pontos em disputa ao vencedor.  <br /></td></tr>
+<tr class="memitem:a1d4e128f77158aa4d56d97c38fb26a97" id="r_a1d4e128f77158aa4d56d97c38fb26a97"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1d4e128f77158aa4d56d97c38fb26a97">game_is_over</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a1d4e128f77158aa4d56d97c38fb26a97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se algum jogador atingiu a pontuação vencedora (GAME_WINNING_SCORE).  <br /></td></tr>
+<tr class="memitem:aa63a7e0dac3a12218cdbf382d365f14d" id="r_aa63a7e0dac3a12218cdbf382d365f14d"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#aa63a7e0dac3a12218cdbf382d365f14d">game_next_stake</a> (unsigned current_stake)</td></tr>
+<tr class="memdesc:aa63a7e0dac3a12218cdbf382d365f14d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula o próximo valor na escada de apostas do Truco (1 -&gt; 3 -&gt; 6 -&gt; 9 -&gt; 12).  <br /></td></tr>
+<tr class="memitem:a72203cd391a2fe64988ed304be36571d" id="r_a72203cd391a2fe64988ed304be36571d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a72203cd391a2fe64988ed304be36571d">game_can_request_truco</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> requester)</td></tr>
+<tr class="memdesc:a72203cd391a2fe64988ed304be36571d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se o jogador informado pode pedir Truco ou aumento no estado atual.  <br /></td></tr>
+<tr class="memitem:a64e611a31dcc7aef5575579d9d19456f" id="r_a64e611a31dcc7aef5575579d9d19456f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a64e611a31dcc7aef5575579d9d19456f">game_request_truco</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> requester)</td></tr>
+<tr class="memdesc:a64e611a31dcc7aef5575579d9d19456f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia um pedido de Truco ou aumento da aposta atual.  <br /></td></tr>
+<tr class="memitem:a295ac6e1eae583a2229569a77f0728f9" id="r_a295ac6e1eae583a2229569a77f0728f9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a295ac6e1eae583a2229569a77f0728f9">game_respond_truco</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> decision)</td></tr>
+<tr class="memdesc:a295ac6e1eae583a2229569a77f0728f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra a resposta ao pedido de Truco pendente.  <br /></td></tr>
+<tr class="memitem:ab3d581174ee090b21a99bda9dfd5bca4" id="r_ab3d581174ee090b21a99bda9dfd5bca4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab3d581174ee090b21a99bda9dfd5bca4">game_has_pending_truco</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:ab3d581174ee090b21a99bda9dfd5bca4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se há um pedido de Truco aguardando resposta.  <br /></td></tr>
+<tr class="memitem:af132cdd5a72f760145b1a2bff4d0037d" id="r_af132cdd5a72f760145b1a2bff4d0037d"><td class="memItemLeft"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a>&#160;</td><td class="memItemRight"><a class="el" href="#af132cdd5a72f760145b1a2bff4d0037d">game_truco_requester</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:af132cdd5a72f760145b1a2bff4d0037d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o autor do pedido de Truco atualmente pendente.  <br /></td></tr>
+<tr class="memitem:a8e06464339e01a85883d4213526a3c64" id="r_a8e06464339e01a85883d4213526a3c64"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a8e06464339e01a85883d4213526a3c64">game_pending_stake</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a8e06464339e01a85883d4213526a3c64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o valor proposto pelo pedido de Truco atualmente pendente.  <br /></td></tr>
+<tr class="memitem:a6b1a27a8ec1cb150408653a8b326a97b" id="r_a6b1a27a8ec1cb150408653a8b326a97b"><td class="memItemLeft"><a class="el" href="#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6b1a27a8ec1cb150408653a8b326a97b">game_hand_mode</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a6b1a27a8ec1cb150408653a8b326a97b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a modalidade da mão atual (normal, mão de 11 ou mão de ferro).  <br /></td></tr>
+<tr class="memitem:a20918058f49107fb9755f5a4a89fb47e" id="r_a20918058f49107fb9755f5a4a89fb47e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a20918058f49107fb9755f5a4a89fb47e">game_is_mao_de_11_pending</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a20918058f49107fb9755f5a4a89fb47e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a mão de 11 aguarda decisão do jogador com 11 pontos.  <br /></td></tr>
+<tr class="memitem:a1c7c8ad324f67f509cfd6bc157604f1d" id="r_a1c7c8ad324f67f509cfd6bc157604f1d"><td class="memItemLeft"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1c7c8ad324f67f509cfd6bc157604f1d">game_mao_de_11_player</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a1c7c8ad324f67f509cfd6bc157604f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna qual jogador está na mão de 11 (com 11 pontos).  <br /></td></tr>
+<tr class="memitem:ac3914a417bb131bdfee4eb3e1a9102c8" id="r_ac3914a417bb131bdfee4eb3e1a9102c8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac3914a417bb131bdfee4eb3e1a9102c8">game_respond_mao_de_11</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, int accept)</td></tr>
+<tr class="memdesc:ac3914a417bb131bdfee4eb3e1a9102c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra a decisão na mão de 11 (jogar valendo 3 pontos ou correr).  <br /></td></tr>
+<tr class="memitem:a4ef317423cad1aea75ed754d4ddbb674" id="r_a4ef317423cad1aea75ed754d4ddbb674"><td class="memItemLeft"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4ef317423cad1aea75ed754d4ddbb674">game_player</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> type)</td></tr>
+<tr class="memdesc:a4ef317423cad1aea75ed754d4ddbb674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o objeto <a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> correspondente ao perfil informado.  <br /></td></tr>
+<tr class="memitem:a2ee37d3990c5976792ed2ad2f4461e75" id="r_a2ee37d3990c5976792ed2ad2f4461e75"><td class="memItemLeft"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2ee37d3990c5976792ed2ad2f4461e75">game_current_turn</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a2ee37d3990c5976792ed2ad2f4461e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna quem deve agir na jogada atual.  <br /></td></tr>
+<tr class="memitem:a6a328868e844616a2d3ef0ca207e3564" id="r_a6a328868e844616a2d3ef0ca207e3564"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a6a328868e844616a2d3ef0ca207e3564">game_current_trick</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a6a328868e844616a2d3ef0ca207e3564"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o número da vaza atual (1 a 3).  <br /></td></tr>
+<tr class="memitem:a657ab542fa56248ee3f3bbc334d218c2" id="r_a657ab542fa56248ee3f3bbc334d218c2"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a657ab542fa56248ee3f3bbc334d218c2">game_stake</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a657ab542fa56248ee3f3bbc334d218c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o valor atualmente aceito em disputa na mão (1, 3, 6, 9 ou 12).  <br /></td></tr>
+<tr class="memitem:a9f8035d54359195309c125ddda232d1f" id="r_a9f8035d54359195309c125ddda232d1f"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a9f8035d54359195309c125ddda232d1f">game_tricks_won</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> type)</td></tr>
+<tr class="memdesc:a9f8035d54359195309c125ddda232d1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna quantas vazas o jogador especificado venceu na mão atual.  <br /></td></tr>
+<tr class="memitem:a4adf65a5fcb4155c7b04453af950be12" id="r_a4adf65a5fcb4155c7b04453af950be12"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4adf65a5fcb4155c7b04453af950be12">game_is_hand_over</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a4adf65a5fcb4155c7b04453af950be12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a mão atual já foi encerrada.  <br /></td></tr>
+<tr class="memitem:a851ad817fedf8752df71f7e586e7ebb6" id="r_a851ad817fedf8752df71f7e586e7ebb6"><td class="memItemLeft"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a851ad817fedf8752df71f7e586e7ebb6">game_hand_winner</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a851ad817fedf8752df71f7e586e7ebb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o resultado final da última/atual mão.  <br /></td></tr>
+<tr class="memitem:a31ceec8681b625bff2b50ed4317503e0" id="r_a31ceec8681b625bff2b50ed4317503e0"><td class="memItemLeft"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a31ceec8681b625bff2b50ed4317503e0">game_match_winner</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a31ceec8681b625bff2b50ed4317503e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o vencedor da partida completa, caso já tenha terminado.  <br /></td></tr>
+<tr class="memitem:abf56424fe2272b96d7ddb215004b39b3" id="r_abf56424fe2272b96d7ddb215004b39b3"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#abf56424fe2272b96d7ddb215004b39b3">game_table_size</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:abf56424fe2272b96d7ddb215004b39b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de cartas atualmente sobre a mesa (0, 1 ou 2).  <br /></td></tr>
+<tr class="memitem:aacd5a02e77014826f6330c775cb951ad" id="r_aacd5a02e77014826f6330c775cb951ad"><td class="memItemLeft">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aacd5a02e77014826f6330c775cb951ad">game_table_card</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, unsigned index, <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> *owner_out)</td></tr>
+<tr class="memdesc:aacd5a02e77014826f6330c775cb951ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta uma carta atualmente na mesa pelo índice (0 = primeira, 1 = segunda).  <br /></td></tr>
+<tr class="memitem:aa55d8cfe7df3fb1bc7080fa351aa9021" id="r_aa55d8cfe7df3fb1bc7080fa351aa9021"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#aa55d8cfe7df3fb1bc7080fa351aa9021">game_history_size</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:aa55d8cfe7df3fb1bc7080fa351aa9021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de jogadas registradas na pilha de histórico da partida.  <br /></td></tr>
+<tr class="memitem:a1491b68364f9701cfa4f6cb02fd11ca3" id="r_a1491b68364f9701cfa4f6cb02fd11ca3"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a1491b68364f9701cfa4f6cb02fd11ca3">game_get_recent_history</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a> *out, unsigned max_entries)</td></tr>
+<tr class="memdesc:a1491b68364f9701cfa4f6cb02fd11ca3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia até max_entries jogadas mais recentes do histórico sem alterar a pilha.  <br /></td></tr>
+<tr class="memitem:ad01c59e3bf8e0bc3d01f8dba4eda7240" id="r_ad01c59e3bf8e0bc3d01f8dba4eda7240"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad01c59e3bf8e0bc3d01f8dba4eda7240">game_bot_wants_truco</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:ad01c59e3bf8e0bc3d01f8dba4eda7240"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a IA adaptativa do bot para saber se deseja pedir Truco ou aumento.  <br /></td></tr>
+<tr class="memitem:a1b9ab3ebe556039dd26483240b0b2028" id="r_a1b9ab3ebe556039dd26483240b0b2028"><td class="memItemLeft"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1b9ab3ebe556039dd26483240b0b2028">game_bot_respond_truco</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a1b9ab3ebe556039dd26483240b0b2028"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a IA adaptativa do bot para responder a um pedido de Truco pendente.  <br /></td></tr>
+<tr class="memitem:a8a0b491c3968f429d05fa13c4259c58b" id="r_a8a0b491c3968f429d05fa13c4259c58b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8a0b491c3968f429d05fa13c4259c58b">game_bot_accepts_mao_de_11</a> (<a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a8a0b491c3968f429d05fa13c4259c58b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a IA adaptativa do bot para decidir se aceita jogar a mão de 11.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Interface pública do TAD motor de jogo do Truco Mineiro. </p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a4eacd92024fd2cd9aff4bec4d10616c4" name="a4eacd92024fd2cd9aff4bec4d10616c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eacd92024fd2cd9aff4bec4d10616c4">&#9670;&#160;</a></span>GAME_HAND_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_HAND_SIZE&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Quantidade de cartas distribuídas para cada jogador em uma mão. </p>
+
+</div>
+</div>
+<a id="ada86c854d45a377cc782fe796401e4db" name="ada86c854d45a377cc782fe796401e4db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada86c854d45a377cc782fe796401e4db">&#9670;&#160;</a></span>GAME_WINNING_SCORE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_WINNING_SCORE&#160;&#160;&#160;12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pontuação necessária para vencer uma partida de Truco. </p>
+
+</div>
+</div>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Definições dos tipos</h2>
+<a id="ab8d6f9144e43d806b3c4ed0404a7db93" name="ab8d6f9144e43d806b3c4ed0404a7db93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8d6f9144e43d806b3c4ed0404a7db93">&#9670;&#160;</a></span>Game</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structgame.html">game</a>* <a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tipo opaco do controlador de partida. </p>
+
+</div>
+</div>
+<a id="a0941298bd0c9661bc53660cb5614c3f0" name="a0941298bd0c9661bc53660cb5614c3f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0941298bd0c9661bc53660cb5614c3f0">&#9670;&#160;</a></span>GameHistoryEntry</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structgame__history__entry.html">game_history_entry</a> <a class="el" href="#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Registro de uma jogada armazenada na pilha de histórico. </p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumerações</h2>
+<a id="ad199ca302dbaf44158839b49d693d52c" name="ad199ca302dbaf44158839b49d693d52c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad199ca302dbaf44158839b49d693d52c">&#9670;&#160;</a></span>GameHandMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Modalidade especial da mão atual conforme o placar. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1" name="ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1"></a>HAND_NORMAL&#160;</td><td class="fielddoc"><p>Mão comum, iniciando em 1 ponto e permitindo Truco </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63" name="ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63"></a>HAND_MAO_DE_11&#160;</td><td class="fielddoc"><p>Um jogador está com 11 pontos (decide se joga valendo 3) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b" name="ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b"></a>HAND_MAO_DE_FERRO&#160;</td><td class="fielddoc"><p>Ambos estão com 11 pontos (mão às escuras valendo 1) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a41741953d704b743544ce6383c27c7c6" name="a41741953d704b743544ce6383c27c7c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41741953d704b743544ce6383c27c7c6">&#9670;&#160;</a></span>GameResult</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Resultado de uma vaza, mão ou partida. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3" name="a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3"></a>GAME_ERROR&#160;</td><td class="fielddoc"><p>Erro de estado ou parâmetro inválido </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac" name="a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac"></a>GAME_DRAW&#160;</td><td class="fielddoc"><p>Empate (cangou) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4" name="a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4"></a>GAME_HUMAN_WIN&#160;</td><td class="fielddoc"><p>Vitória do jogador humano </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd" name="a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd"></a>GAME_BOT_WIN&#160;</td><td class="fielddoc"><p>Vitória do bot </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c" name="a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c"></a>GAME_PENDING&#160;</td><td class="fielddoc"><p>Disputa ainda em andamento </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="a8a0b491c3968f429d05fa13c4259c58b" name="a8a0b491c3968f429d05fa13c4259c58b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a0b491c3968f429d05fa13c4259c58b">&#9670;&#160;</a></span>game_bot_accepts_mao_de_11()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_bot_accepts_mao_de_11 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a IA adaptativa do bot para decidir se aceita jogar a mão de 11. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o bot decidir jogar valendo 3 pontos, 0 se correr ou estado inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a1b9ab3ebe556039dd26483240b0b2028" name="a1b9ab3ebe556039dd26483240b0b2028"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b9ab3ebe556039dd26483240b0b2028">&#9670;&#160;</a></span>game_bot_respond_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> game_bot_respond_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a IA adaptativa do bot para responder a um pedido de Truco pendente. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>TRUCO_FOLD, TRUCO_ACCEPT ou TRUCO_RAISE (TRUCO_FOLD se inválido/sem pedido). </dd></dl>
+
+</div>
+</div>
+<a id="ad01c59e3bf8e0bc3d01f8dba4eda7240" name="ad01c59e3bf8e0bc3d01f8dba4eda7240"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad01c59e3bf8e0bc3d01f8dba4eda7240">&#9670;&#160;</a></span>game_bot_wants_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_bot_wants_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a IA adaptativa do bot para saber se deseja pedir Truco ou aumento. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o bot decidir pedir Truco/aumento no estado atual, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a72203cd391a2fe64988ed304be36571d" name="a72203cd391a2fe64988ed304be36571d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72203cd391a2fe64988ed304be36571d">&#9670;&#160;</a></span>game_can_request_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_can_request_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a></td>          <td class="paramname"><span class="paramname"><em>requester</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se o jogador informado pode pedir Truco ou aumento no estado atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">requester</td><td>Jogador solicitante. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se permitido, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a4abcfc0d4b5fdd07ebd80659cbc202df" name="a4abcfc0d4b5fdd07ebd80659cbc202df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4abcfc0d4b5fdd07ebd80659cbc202df">&#9670;&#160;</a></span>game_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> game_create </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>human_name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria uma nova instância de jogo com baralho, jogadores, mesa e histórico. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">human_name</td><td>Nome do jogador humano. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Novo objeto <a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a>, ou NULL em caso de falha de alocação ou nome inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a6a328868e844616a2d3ef0ca207e3564" name="a6a328868e844616a2d3ef0ca207e3564"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a328868e844616a2d3ef0ca207e3564">&#9670;&#160;</a></span>game_current_trick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_current_trick </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o número da vaza atual (1 a 3). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Número da vaza, ou 0 se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a2ee37d3990c5976792ed2ad2f4461e75" name="a2ee37d3990c5976792ed2ad2f4461e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ee37d3990c5976792ed2ad2f4461e75">&#9670;&#160;</a></span>game_current_turn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> game_current_turn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna quem deve agir na jogada atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>PLAYER_HUMAN ou PLAYER_BOT (PLAYER_HUMAN por padrão se g for NULL). </dd></dl>
+
+</div>
+</div>
+<a id="a1d72f6b666ca8830edcaa4e13bdca7f6" name="a1d72f6b666ca8830edcaa4e13bdca7f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d72f6b666ca8830edcaa4e13bdca7f6">&#9670;&#160;</a></span>game_deal_cards()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_deal_cards </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Embaralha e distribui 3 cartas para cada jogador para iniciar uma nova mão. </p>
+<p>Alterna automaticamente o jogador que abre a mão e detecta mão de 11 / mão de ferro. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se inválido, partida encerrada ou mão anterior em aberto. </dd></dl>
+
+</div>
+</div>
+<a id="a9ddbd3a986ee176d8feed4610b72f552" name="a9ddbd3a986ee176d8feed4610b72f552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ddbd3a986ee176d8feed4610b72f552">&#9670;&#160;</a></span>game_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_destroy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera todos os recursos associados ao jogo. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo a destruir (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1491b68364f9701cfa4f6cb02fd11ca3" name="a1491b68364f9701cfa4f6cb02fd11ca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1491b68364f9701cfa4f6cb02fd11ca3">&#9670;&#160;</a></span>game_get_recent_history()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_get_recent_history </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>max_entries</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copia até max_entries jogadas mais recentes do histórico sem alterar a pilha. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">out</td><td>Vetor de destino (ordem da mais recente para a mais antiga). </td></tr>
+    <tr><td class="paramname">max_entries</td><td>Capacidade máxima de entradas em out. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de entradas copiadas para out. </dd></dl>
+
+</div>
+</div>
+<a id="a6b1a27a8ec1cb150408653a8b326a97b" name="a6b1a27a8ec1cb150408653a8b326a97b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b1a27a8ec1cb150408653a8b326a97b">&#9670;&#160;</a></span>game_hand_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a> game_hand_mode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a modalidade da mão atual (normal, mão de 11 ou mão de ferro). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Valor de <a class="el" href="#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a> (HAND_NORMAL por padrão se g for NULL). </dd></dl>
+
+</div>
+</div>
+<a id="a851ad817fedf8752df71f7e586e7ebb6" name="a851ad817fedf8752df71f7e586e7ebb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a851ad817fedf8752df71f7e586e7ebb6">&#9670;&#160;</a></span>game_hand_winner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a> game_hand_winner </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o resultado final da última/atual mão. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a> da mão, ou GAME_ERROR se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="ab3d581174ee090b21a99bda9dfd5bca4" name="ab3d581174ee090b21a99bda9dfd5bca4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3d581174ee090b21a99bda9dfd5bca4">&#9670;&#160;</a></span>game_has_pending_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_has_pending_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica se há um pedido de Truco aguardando resposta. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se houver pedido pendente, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="aa55d8cfe7df3fb1bc7080fa351aa9021" name="aa55d8cfe7df3fb1bc7080fa351aa9021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa55d8cfe7df3fb1bc7080fa351aa9021">&#9670;&#160;</a></span>game_history_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_history_size </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de jogadas registradas na pilha de histórico da partida. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de entradas no histórico, ou 0 se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a4adf65a5fcb4155c7b04453af950be12" name="a4adf65a5fcb4155c7b04453af950be12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4adf65a5fcb4155c7b04453af950be12">&#9670;&#160;</a></span>game_is_hand_over()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_is_hand_over </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica se a mão atual já foi encerrada. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se encerrada (ou antes da primeira distribuição), 0 se em andamento ou g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a20918058f49107fb9755f5a4a89fb47e" name="a20918058f49107fb9755f5a4a89fb47e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20918058f49107fb9755f5a4a89fb47e">&#9670;&#160;</a></span>game_is_mao_de_11_pending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_is_mao_de_11_pending </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica se a mão de 11 aguarda decisão do jogador com 11 pontos. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se houver decisão pendente, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a1d4e128f77158aa4d56d97c38fb26a97" name="a1d4e128f77158aa4d56d97c38fb26a97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d4e128f77158aa4d56d97c38fb26a97">&#9670;&#160;</a></span>game_is_over()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_is_over </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se algum jogador atingiu a pontuação vencedora (GAME_WINNING_SCORE). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se a partida terminou, 0 caso contrário ou se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a1c7c8ad324f67f509cfd6bc157604f1d" name="a1c7c8ad324f67f509cfd6bc157604f1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c7c8ad324f67f509cfd6bc157604f1d">&#9670;&#160;</a></span>game_mao_de_11_player()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> game_mao_de_11_player </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna qual jogador está na mão de 11 (com 11 pontos). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> do jogador em mão de 11 (PLAYER_HUMAN por padrão se inválido). </dd></dl>
+
+</div>
+</div>
+<a id="a31ceec8681b625bff2b50ed4317503e0" name="a31ceec8681b625bff2b50ed4317503e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31ceec8681b625bff2b50ed4317503e0">&#9670;&#160;</a></span>game_match_winner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a> game_match_winner </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o vencedor da partida completa, caso já tenha terminado. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>GAME_HUMAN_WIN, GAME_BOT_WIN, GAME_PENDING ou GAME_ERROR se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="aa63a7e0dac3a12218cdbf382d365f14d" name="aa63a7e0dac3a12218cdbf382d365f14d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa63a7e0dac3a12218cdbf382d365f14d">&#9670;&#160;</a></span>game_next_stake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_next_stake </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>current_stake</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula o próximo valor na escada de apostas do Truco (1 -&gt; 3 -&gt; 6 -&gt; 9 -&gt; 12). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">current_stake</td><td>Valor atual da aposta. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Próximo valor da escada, ou 0 se current_stake já for 12 ou inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a8e06464339e01a85883d4213526a3c64" name="a8e06464339e01a85883d4213526a3c64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e06464339e01a85883d4213526a3c64">&#9670;&#160;</a></span>game_pending_stake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_pending_stake </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o valor proposto pelo pedido de Truco atualmente pendente. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Valor proposto (3, 6, 9 ou 12), ou 0 se não houver pedido pendente. </dd></dl>
+
+</div>
+</div>
+<a id="a44a95490e34c1d71c4669cb3cb9a7bef" name="a44a95490e34c1d71c4669cb3cb9a7bef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44a95490e34c1d71c4669cb3cb9a7bef">&#9670;&#160;</a></span>game_play_bot_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_play_bot_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *</td>          <td class="paramname"><span class="paramname"><em>played_out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Executa a jogada do bot usando sua heurística e o estado atual da mesa. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">played_out</td><td>Ponteiro opcional que recebe uma cópia da carta jogada pelo bot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se não for a vez do bot ou a jogada não puder ocorrer. </dd></dl>
+
+</div>
+</div>
+<a id="a839e327f0fc4c1cb556cdac179fae109" name="a839e327f0fc4c1cb556cdac179fae109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a839e327f0fc4c1cb556cdac179fae109">&#9670;&#160;</a></span>game_play_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_play_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Joga a carta no índice informado da mão do jogador da vez para a mesa. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">index</td><td>Índice 0-based da carta na mão do jogador atual. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se jogada inválida ou houver decisão pendente (Truco/mão de 11). </dd></dl>
+
+</div>
+</div>
+<a id="a4ef317423cad1aea75ed754d4ddbb674" name="a4ef317423cad1aea75ed754d4ddbb674"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ef317423cad1aea75ed754d4ddbb674">&#9670;&#160;</a></span>game_player()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> game_player </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o objeto <a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> correspondente ao perfil informado. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">type</td><td>Perfil desejado (PLAYER_HUMAN ou PLAYER_BOT). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro para o <a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a>, ou NULL se g for NULL ou tipo inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a64e611a31dcc7aef5575579d9d19456f" name="a64e611a31dcc7aef5575579d9d19456f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64e611a31dcc7aef5575579d9d19456f">&#9670;&#160;</a></span>game_request_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_request_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a></td>          <td class="paramname"><span class="paramname"><em>requester</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicia um pedido de Truco ou aumento da aposta atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">requester</td><td>Jogador que pede o aumento. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se o pedido não for permitido no estado atual. </dd></dl>
+
+</div>
+</div>
+<a id="ad3b4707dc7d2fe188adf92789533becf" name="ad3b4707dc7d2fe188adf92789533becf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3b4707dc7d2fe188adf92789533becf">&#9670;&#160;</a></span>game_reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reinicia placares, mãos, mesa e histórico para iniciar uma nova partida. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac92fb248acd6fcb3118396dfc8c2b8ae" name="ac92fb248acd6fcb3118396dfc8c2b8ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac92fb248acd6fcb3118396dfc8c2b8ae">&#9670;&#160;</a></span>game_resolve_hand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a> game_resolve_hand </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Avalia se a mão atual terminou e contabiliza os pontos em disputa ao vencedor. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Vencedor da mão (GAME_HUMAN_WIN, GAME_BOT_WIN, GAME_DRAW), GAME_PENDING ou GAME_ERROR. </dd></dl>
+
+</div>
+</div>
+<a id="a715b097a5317d13665ac3ac5216893f2" name="a715b097a5317d13665ac3ac5216893f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a715b097a5317d13665ac3ac5216893f2">&#9670;&#160;</a></span>game_resolve_round()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a41741953d704b743544ce6383c27c7c6">GameResult</a> game_resolve_round </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve a vaza atual quando ambos os jogadores colocaram uma carta na mesa. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>GAME_HUMAN_WIN, GAME_BOT_WIN, GAME_DRAW ou GAME_ERROR se a mesa não tiver 2 cartas. </dd></dl>
+
+</div>
+</div>
+<a id="ac3914a417bb131bdfee4eb3e1a9102c8" name="ac3914a417bb131bdfee4eb3e1a9102c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3914a417bb131bdfee4eb3e1a9102c8">&#9670;&#160;</a></span>game_respond_mao_de_11()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_respond_mao_de_11 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>accept</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra a decisão na mão de 11 (jogar valendo 3 pontos ou correr). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">accept</td><td>Diferente de zero para aceitar jogar valendo 3; 0 para correr (+1 ponto ao oponente). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se não houver decisão de mão de 11 pendente. </dd></dl>
+
+</div>
+</div>
+<a id="a295ac6e1eae583a2229569a77f0728f9" name="a295ac6e1eae583a2229569a77f0728f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a295ac6e1eae583a2229569a77f0728f9">&#9670;&#160;</a></span>game_respond_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int game_respond_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a></td>          <td class="paramname"><span class="paramname"><em>decision</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra a resposta ao pedido de Truco pendente. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">decision</td><td>TRUCO_FOLD (correr), TRUCO_ACCEPT (aceitar) ou TRUCO_RAISE (aumentar). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 se não houver pedido pendente ou aumento inválido (já em 12). </dd></dl>
+
+</div>
+</div>
+<a id="a657ab542fa56248ee3f3bbc334d218c2" name="a657ab542fa56248ee3f3bbc334d218c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a657ab542fa56248ee3f3bbc334d218c2">&#9670;&#160;</a></span>game_stake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_stake </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o valor atualmente aceito em disputa na mão (1, 3, 6, 9 ou 12). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Valor da mão, ou 0 se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="aacd5a02e77014826f6330c775cb951ad" name="aacd5a02e77014826f6330c775cb951ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd5a02e77014826f6330c775cb951ad">&#9670;&#160;</a></span>game_table_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> * game_table_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> *</td>          <td class="paramname"><span class="paramname"><em>owner_out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta uma carta atualmente na mesa pelo índice (0 = primeira, 1 = segunda). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">index</td><td>Índice da carta na mesa (0 ou 1). </td></tr>
+    <tr><td class="paramname">owner_out</td><td>Ponteiro opcional que recebe o jogador dono da carta consultada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro somente leitura para a carta na mesa, ou NULL se inexistente. </dd></dl>
+
+</div>
+</div>
+<a id="abf56424fe2272b96d7ddb215004b39b3" name="abf56424fe2272b96d7ddb215004b39b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf56424fe2272b96d7ddb215004b39b3">&#9670;&#160;</a></span>game_table_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_table_size </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de cartas atualmente sobre a mesa (0, 1 ou 2). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de cartas na mesa, ou 0 se g for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a9f8035d54359195309c125ddda232d1f" name="a9f8035d54359195309c125ddda232d1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f8035d54359195309c125ddda232d1f">&#9670;&#160;</a></span>game_tricks_won()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned game_tricks_won </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna quantas vazas o jogador especificado venceu na mão atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">type</td><td>Perfil do jogador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de vazas vencidas (0 se inválido). </dd></dl>
+
+</div>
+</div>
+<a id="af132cdd5a72f760145b1a2bff4d0037d" name="af132cdd5a72f760145b1a2bff4d0037d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af132cdd5a72f760145b1a2bff4d0037d">&#9670;&#160;</a></span>game_truco_requester()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> game_truco_requester </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o autor do pedido de Truco atualmente pendente. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> do autor do pedido (PLAYER_HUMAN por padrão se inválido). </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="game_8h.html">game.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
