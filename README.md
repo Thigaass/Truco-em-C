@@ -36,7 +36,7 @@ make clean    # Remove build/ e ./truco
 ## Integrantes
 
 - Andre Teixeira Fernandes dos Santos - 858481
-- Davi
+- Davi Gusmão Araújo - 858912
 - Diogo - 858484
 - Lucas Hideki de Freitas Suzuki - 859789
 - Thiago Santos de Andrade - 860127
