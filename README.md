@@ -24,6 +24,6 @@ doxygen docs/Doxyfile
 
 - Andre Teixeira Fernandes dos Santos - 858481
 - Davi
-- Diogo
+- Diogo - 858484
 - Lucas Hideki de Freitas Suzuki - 859789
 - Thiago Santos de Andrade - 860127
