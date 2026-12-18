@@ -25,9 +25,10 @@
 var NAVTREE =
 [
   [ "Truco em C", "index.html", [
-    [ "Estrutura atual", "index.html#autotoc_md1", null ],
-    [ "Documentação", "index.html#autotoc_md2", null ],
-    [ "Integrantes", "index.html#autotoc_md3", null ],
+    [ "Estrutura do projeto", "index.html#autotoc_md1", null ],
+    [ "Compilação e execução", "index.html#autotoc_md2", null ],
+    [ "Documentação", "index.html#autotoc_md3", null ],
+    [ "Integrantes", "index.html#autotoc_md4", null ],
     [ "Estruturas de dados", "annotated.html", [
       [ "Estruturas de Dados", "annotated.html", "annotated_dup" ],
       [ "Índice das Estruturas de Dados", "classes.html", null ],
@@ -39,8 +40,8 @@ var NAVTREE =
     [ "Arquivos", "files.html", [
       [ "Lista de Arquivos", "files.html", "files_dup" ],
       [ "Globais", "globals.html", [
-        [ "Todos", "globals.html", null ],
-        [ "Funções", "globals_func.html", null ],
+        [ "Todos", "globals.html", "globals_dup" ],
+        [ "Funções", "globals_func.html", "globals_func" ],
         [ "Definições de Tipos", "globals_type.html", null ],
         [ "Enumerações", "globals_enum.html", null ],
         [ "Enumeradores", "globals_eval.html", null ],
@@ -52,7 +53,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"annotated.html",
+"list_8c.html#ae2300f3f009c841522aa8ab44e98c573"
 ];
 
 const SYNCONMSG = 'clique para desativar a sincronização do painel';

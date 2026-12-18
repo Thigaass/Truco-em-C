@@ -1,0 +1,777 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência do Arquivo include/bot_ai.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('bot__ai_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo bot_ai.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interface pública da inteligência artificial adaptativa do bot (traduzida de BotAI.gd).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="card_8h_source.html">card.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="player_8h_source.html">player.h</a>&quot;</code><br />
+</div>
+<p><a href="bot__ai_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:bot_5Fai_5Fstate" id="r_bot_5Fai_5Fstate"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structbot__ai__state.html">bot_ai_state</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a7379f367b8d6db1d4ba2067954cb909e" id="r_a7379f367b8d6db1d4ba2067954cb909e"><td class="memItemLeft">typedef struct <a class="el" href="structbot__ai.html">bot_ai</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td></tr>
+<tr class="memitem:ae1bd117ab696eb0b9b9deb50aa841fcb" id="r_ae1bd117ab696eb0b9b9deb50aa841fcb"><td class="memItemLeft">typedef struct <a class="el" href="structbot__ai__state.html">bot_ai_state</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a78d18e7444b03f55a21671972294c09d" id="r_a78d18e7444b03f55a21671972294c09d"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a78d18e7444b03f55a21671972294c09d">BotHandStyle</a> { <a class="el" href="#a78d18e7444b03f55a21671972294c09da950d3fe38cf70a2d1be09c2bf5a3084d">BOT_STYLE_BALANCED</a> = 0
+, <a class="el" href="#a78d18e7444b03f55a21671972294c09da41dbabe78a6fe2206c3ce3bfab284798">BOT_STYLE_AGGRESSIVE</a>
+, <a class="el" href="#a78d18e7444b03f55a21671972294c09da98f9814937b00fa0177319bd8c64d2b0">BOT_STYLE_CAUTIOUS</a>
+, <a class="el" href="#a78d18e7444b03f55a21671972294c09da4d57a413f420f67d86a4fc075b7ed260">BOT_STYLE_TRICKSTER</a>
+ }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a037a7842fb07b2746d2fb0828ae0d10c" id="r_a037a7842fb07b2746d2fb0828ae0d10c"><td class="memItemLeft"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>&#160;</td><td class="memItemRight"><a class="el" href="#a037a7842fb07b2746d2fb0828ae0d10c">bot_ai_create</a> (void)</td></tr>
+<tr class="memdesc:a037a7842fb07b2746d2fb0828ae0d10c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma nova instância de estado/memória da IA do bot.  <br /></td></tr>
+<tr class="memitem:aecffe5d0482df7ffa6687d1fbc3d97e7" id="r_aecffe5d0482df7ffa6687d1fbc3d97e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aecffe5d0482df7ffa6687d1fbc3d97e7">bot_ai_destroy</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai)</td></tr>
+<tr class="memdesc:aecffe5d0482df7ffa6687d1fbc3d97e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera a memória alocada para a IA do bot.  <br /></td></tr>
+<tr class="memitem:aa56e143bf5539ec9188d8d1a484a4094" id="r_aa56e143bf5539ec9188d8d1a484a4094"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa56e143bf5539ec9188d8d1a484a4094">bot_ai_reset_match</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai)</td></tr>
+<tr class="memdesc:aa56e143bf5539ec9188d8d1a484a4094"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reinicia a memória de partida e o estado de mão da IA.  <br /></td></tr>
+<tr class="memitem:adb17ca365cbcbe07cdaf9623f7306e3d" id="r_adb17ca365cbcbe07cdaf9623f7306e3d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adb17ca365cbcbe07cdaf9623f7306e3d">bot_ai_start_new_hand</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai)</td></tr>
+<tr class="memdesc:adb17ca365cbcbe07cdaf9623f7306e3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepara a IA para uma nova mão e sorteia o estilo tático da mão.  <br /></td></tr>
+<tr class="memitem:aa656f9f8cd6429aafef30031a0b572ad" id="r_aa656f9f8cd6429aafef30031a0b572ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa656f9f8cd6429aafef30031a0b572ad">bot_ai_register_player_card</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, int card_value)</td></tr>
+<tr class="memdesc:aa656f9f8cd6429aafef30031a0b572ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra o valor (1..14) de uma carta jogada pelo humano na mão atual.  <br /></td></tr>
+<tr class="memitem:a47d36d7fa5ba3228a5079ea209355ec7" id="r_a47d36d7fa5ba3228a5079ea209355ec7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a47d36d7fa5ba3228a5079ea209355ec7">bot_ai_register_bot_card</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, int card_value)</td></tr>
+<tr class="memdesc:a47d36d7fa5ba3228a5079ea209355ec7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra o valor (1..14) de uma carta jogada pelo bot na mão atual.  <br /></td></tr>
+<tr class="memitem:a771e27c96b89d03e3cde7d06c7a87833" id="r_a771e27c96b89d03e3cde7d06c7a87833"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a771e27c96b89d03e3cde7d06c7a87833">bot_ai_register_player_truco</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai)</td></tr>
+<tr class="memdesc:a771e27c96b89d03e3cde7d06c7a87833"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra que o jogador humano pediu truco/aumento na mão atual.  <br /></td></tr>
+<tr class="memitem:a9fcf9e42c45fb91e03e874844c4152c3" id="r_a9fcf9e42c45fb91e03e874844c4152c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9fcf9e42c45fb91e03e874844c4152c3">bot_ai_register_player_power</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, int power)</td></tr>
+<tr class="memdesc:a9fcf9e42c45fb91e03e874844c4152c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra um poder especial utilizado pelo humano (compatibilidade com BotAI.gd).  <br /></td></tr>
+<tr class="memitem:a55f6a9e22182c98edfab53736295115f" id="r_a55f6a9e22182c98edfab53736295115f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a55f6a9e22182c98edfab53736295115f">bot_ai_register_hand_end</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, int human_won, int was_fold)</td></tr>
+<tr class="memdesc:a55f6a9e22182c98edfab53736295115f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza a memória de blefe do bot ao final de uma mão.  <br /></td></tr>
+<tr class="memitem:a34bbba1f0a11e890add48a9cc13eecd2" id="r_a34bbba1f0a11e890add48a9cc13eecd2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a34bbba1f0a11e890add48a9cc13eecd2">bot_ai_card_value</a> (const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *card)</td></tr>
+<tr class="memdesc:a34bbba1f0a11e890add48a9cc13eecd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte uma carta do baralho para a escala 1..14 usada pelas heurísticas da IA.  <br /></td></tr>
+<tr class="memitem:accc4546a8f7e0870290a40a4099a2a00" id="r_accc4546a8f7e0870290a40a4099a2a00"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#accc4546a8f7e0870290a40a4099a2a00">bot_ai_choose_card_index</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, const int *bot_values, unsigned bot_count, const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *state)</td></tr>
+<tr class="memdesc:accc4546a8f7e0870290a40a4099a2a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escolhe o índice (0-based) da carta que o bot deve jogar na vaza atual.  <br /></td></tr>
+<tr class="memitem:a9541da78dd2828ade4f4fbe7cb29ed9b" id="r_a9541da78dd2828ade4f4fbe7cb29ed9b"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a9541da78dd2828ade4f4fbe7cb29ed9b">bot_ai_evaluate_hand</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, const int *bot_values, unsigned bot_count, const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *state)</td></tr>
+<tr class="memdesc:a9541da78dd2828ade4f4fbe7cb29ed9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula a força estimada da mão atual do bot no intervalo [0.0, 1.0].  <br /></td></tr>
+<tr class="memitem:ae68f9079a89d5b88f5585088df523773" id="r_ae68f9079a89d5b88f5585088df523773"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae68f9079a89d5b88f5585088df523773">bot_ai_bluff_suspicion</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *state)</td></tr>
+<tr class="memdesc:ae68f9079a89d5b88f5585088df523773"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula o nível atual de suspeita de blefe do jogador humano em [-0.25, 0.55].  <br /></td></tr>
+<tr class="memitem:a5ddc1a1b47ab3aa777bf42e4a3e399a1" id="r_a5ddc1a1b47ab3aa777bf42e4a3e399a1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5ddc1a1b47ab3aa777bf42e4a3e399a1">bot_ai_decide_request_truco</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, const int *bot_values, unsigned bot_count, const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *state)</td></tr>
+<tr class="memdesc:a5ddc1a1b47ab3aa777bf42e4a3e399a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide se o bot deve pedir truco ou aumento no momento atual.  <br /></td></tr>
+<tr class="memitem:a45b6f56f4436a218498a01ac60f0a475" id="r_a45b6f56f4436a218498a01ac60f0a475"><td class="memItemLeft"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a>&#160;</td><td class="memItemRight"><a class="el" href="#a45b6f56f4436a218498a01ac60f0a475">bot_ai_decide_truco_response</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, const int *bot_values, unsigned bot_count, const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *state, int next_level)</td></tr>
+<tr class="memdesc:a45b6f56f4436a218498a01ac60f0a475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide a resposta do bot a um pedido de truco/aumento feito pelo humano.  <br /></td></tr>
+<tr class="memitem:a8dfb73eeace09bad275b66ac3ddd9694" id="r_a8dfb73eeace09bad275b66ac3ddd9694"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8dfb73eeace09bad275b66ac3ddd9694">bot_ai_decide_mao_de_11</a> (<a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> ai, const int *bot_values, unsigned bot_count, const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *state)</td></tr>
+<tr class="memdesc:a8dfb73eeace09bad275b66ac3ddd9694"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide se o bot aceita jogar a mão de 11 valendo 3 pontos.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Interface pública da inteligência artificial adaptativa do bot (traduzida de BotAI.gd). </p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Definições dos tipos</h2>
+<a id="a7379f367b8d6db1d4ba2067954cb909e" name="a7379f367b8d6db1d4ba2067954cb909e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7379f367b8d6db1d4ba2067954cb909e">&#9670;&#160;</a></span>BotAI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structbot__ai.html">bot_ai</a>* <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tipo opaco do módulo de IA do bot. </p>
+
+</div>
+</div>
+<a id="ae1bd117ab696eb0b9b9deb50aa841fcb" name="ae1bd117ab696eb0b9b9deb50aa841fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1bd117ab696eb0b9b9deb50aa841fcb">&#9670;&#160;</a></span>BotAIState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structbot__ai__state.html">bot_ai_state</a> <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Snapshot do estado atual da vaza, mão e placar usado nas decisões do bot. </p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumerações</h2>
+<a id="a78d18e7444b03f55a21671972294c09d" name="a78d18e7444b03f55a21671972294c09d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78d18e7444b03f55a21671972294c09d">&#9670;&#160;</a></span>BotHandStyle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a78d18e7444b03f55a21671972294c09d">BotHandStyle</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Perfil tático sorteado para o bot em cada mão. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a78d18e7444b03f55a21671972294c09da950d3fe38cf70a2d1be09c2bf5a3084d" name="a78d18e7444b03f55a21671972294c09da950d3fe38cf70a2d1be09c2bf5a3084d"></a>BOT_STYLE_BALANCED&#160;</td><td class="fielddoc"><p>Estilo equilibrado (padrão) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a78d18e7444b03f55a21671972294c09da41dbabe78a6fe2206c3ce3bfab284798" name="a78d18e7444b03f55a21671972294c09da41dbabe78a6fe2206c3ce3bfab284798"></a>BOT_STYLE_AGGRESSIVE&#160;</td><td class="fielddoc"><p>Estilo agressivo (pressiona com mais frequência) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a78d18e7444b03f55a21671972294c09da98f9814937b00fa0177319bd8c64d2b0" name="a78d18e7444b03f55a21671972294c09da98f9814937b00fa0177319bd8c64d2b0"></a>BOT_STYLE_CAUTIOUS&#160;</td><td class="fielddoc"><p>Estilo cauteloso (exige mão mais forte) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a78d18e7444b03f55a21671972294c09da4d57a413f420f67d86a4fc075b7ed260" name="a78d18e7444b03f55a21671972294c09da4d57a413f420f67d86a4fc075b7ed260"></a>BOT_STYLE_TRICKSTER&#160;</td><td class="fielddoc"><p>Estilo malandro (blefa e arma armadilhas com mais frequência) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ae68f9079a89d5b88f5585088df523773" name="ae68f9079a89d5b88f5585088df523773"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae68f9079a89d5b88f5585088df523773">&#9670;&#160;</a></span>bot_ai_bluff_suspicion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float bot_ai_bluff_suspicion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula o nível atual de suspeita de blefe do jogador humano em [-0.25, 0.55]. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>. </td></tr>
+    <tr><td class="paramname">state</td><td>Estado atual da vaza/mão. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Índice de suspeita de blefe. </dd></dl>
+
+</div>
+</div>
+<a id="a34bbba1f0a11e890add48a9cc13eecd2" name="a34bbba1f0a11e890add48a9cc13eecd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34bbba1f0a11e890add48a9cc13eecd2">&#9670;&#160;</a></span>bot_ai_card_value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_card_value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *</td>          <td class="paramname"><span class="paramname"><em>card</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converte uma carta do baralho para a escala 1..14 usada pelas heurísticas da IA. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">card</td><td>Carta a converter. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Valor entre 1 (4 comum) e 14 (Zap), ou 0 se card for NULL/inválida. </dd></dl>
+
+</div>
+</div>
+<a id="accc4546a8f7e0870290a40a4099a2a00" name="accc4546a8f7e0870290a40a4099a2a00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accc4546a8f7e0870290a40a4099a2a00">&#9670;&#160;</a></span>bot_ai_choose_card_index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_choose_card_index </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>bot_values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>bot_count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escolhe o índice (0-based) da carta que o bot deve jogar na vaza atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>. </td></tr>
+    <tr><td class="paramname">bot_values</td><td>Vetor com os valores (1..14) das cartas atualmente na mão do bot. </td></tr>
+    <tr><td class="paramname">bot_count</td><td>Quantidade de cartas em bot_values. </td></tr>
+    <tr><td class="paramname">state</td><td>Estado atual da vaza/mão. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Índice escolhido em [0, bot_count - 1], ou 0 se parâmetros inválidos. </dd></dl>
+
+</div>
+</div>
+<a id="a037a7842fb07b2746d2fb0828ae0d10c" name="a037a7842fb07b2746d2fb0828ae0d10c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a037a7842fb07b2746d2fb0828ae0d10c">&#9670;&#160;</a></span>bot_ai_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> bot_ai_create </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria uma nova instância de estado/memória da IA do bot. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Novo objeto <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>, ou NULL em caso de falha de alocação. </dd></dl>
+
+</div>
+</div>
+<a id="a8dfb73eeace09bad275b66ac3ddd9694" name="a8dfb73eeace09bad275b66ac3ddd9694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dfb73eeace09bad275b66ac3ddd9694">&#9670;&#160;</a></span>bot_ai_decide_mao_de_11()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_decide_mao_de_11 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>bot_values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>bot_count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decide se o bot aceita jogar a mão de 11 valendo 3 pontos. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>. </td></tr>
+    <tr><td class="paramname">bot_values</td><td>Vetor com os valores (1..14) das cartas na mão do bot. </td></tr>
+    <tr><td class="paramname">bot_count</td><td>Quantidade de cartas em bot_values. </td></tr>
+    <tr><td class="paramname">state</td><td>Estado atual da mão/placar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 para aceitar jogar, 0 para correr. </dd></dl>
+
+</div>
+</div>
+<a id="a5ddc1a1b47ab3aa777bf42e4a3e399a1" name="a5ddc1a1b47ab3aa777bf42e4a3e399a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ddc1a1b47ab3aa777bf42e4a3e399a1">&#9670;&#160;</a></span>bot_ai_decide_request_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_decide_request_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>bot_values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>bot_count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decide se o bot deve pedir truco ou aumento no momento atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>. </td></tr>
+    <tr><td class="paramname">bot_values</td><td>Vetor com os valores (1..14) das cartas na mão do bot. </td></tr>
+    <tr><td class="paramname">bot_count</td><td>Quantidade de cartas em bot_values. </td></tr>
+    <tr><td class="paramname">state</td><td>Estado atual da vaza/mão/placar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 para pedir truco/aumento, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a45b6f56f4436a218498a01ac60f0a475" name="a45b6f56f4436a218498a01ac60f0a475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45b6f56f4436a218498a01ac60f0a475">&#9670;&#160;</a></span>bot_ai_decide_truco_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> bot_ai_decide_truco_response </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>bot_values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>bot_count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>next_level</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decide a resposta do bot a um pedido de truco/aumento feito pelo humano. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>. </td></tr>
+    <tr><td class="paramname">bot_values</td><td>Vetor com os valores (1..14) das cartas na mão do bot. </td></tr>
+    <tr><td class="paramname">bot_count</td><td>Quantidade de cartas em bot_values. </td></tr>
+    <tr><td class="paramname">state</td><td>Estado atual da vaza/mão/placar. </td></tr>
+    <tr><td class="paramname">next_level</td><td>Nível proposto pelo pedido (1 = truco, 2 = 6, 3 = 9, 4 = 12). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>TRUCO_FOLD, TRUCO_ACCEPT ou TRUCO_RAISE. </dd></dl>
+
+</div>
+</div>
+<a id="aecffe5d0482df7ffa6687d1fbc3d97e7" name="aecffe5d0482df7ffa6687d1fbc3d97e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecffe5d0482df7ffa6687d1fbc3d97e7">&#9670;&#160;</a></span>bot_ai_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_destroy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera a memória alocada para a IA do bot. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância a destruir (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9541da78dd2828ade4f4fbe7cb29ed9b" name="a9541da78dd2828ade4f4fbe7cb29ed9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9541da78dd2828ade4f4fbe7cb29ed9b">&#9670;&#160;</a></span>bot_ai_evaluate_hand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float bot_ai_evaluate_hand </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>bot_values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>bot_count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ae1bd117ab696eb0b9b9deb50aa841fcb">BotAIState</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula a força estimada da mão atual do bot no intervalo [0.0, 1.0]. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a>. </td></tr>
+    <tr><td class="paramname">bot_values</td><td>Vetor com os valores (1..14) das cartas na mão do bot. </td></tr>
+    <tr><td class="paramname">bot_count</td><td>Quantidade de cartas em bot_values. </td></tr>
+    <tr><td class="paramname">state</td><td>Estado atual da vaza/mão. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Força normalizada entre 0.0 e 1.0. </dd></dl>
+
+</div>
+</div>
+<a id="a47d36d7fa5ba3228a5079ea209355ec7" name="a47d36d7fa5ba3228a5079ea209355ec7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47d36d7fa5ba3228a5079ea209355ec7">&#9670;&#160;</a></span>bot_ai_register_bot_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_register_bot_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>card_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra o valor (1..14) de uma carta jogada pelo bot na mão atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+    <tr><td class="paramname">card_value</td><td>Valor da carta na escala 1..14. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a55f6a9e22182c98edfab53736295115f" name="a55f6a9e22182c98edfab53736295115f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55f6a9e22182c98edfab53736295115f">&#9670;&#160;</a></span>bot_ai_register_hand_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_register_hand_end </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>human_won</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>was_fold</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atualiza a memória de blefe do bot ao final de uma mão. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+    <tr><td class="paramname">human_won</td><td>Diferente de zero se o jogador humano venceu a mão. </td></tr>
+    <tr><td class="paramname">was_fold</td><td>Diferente de zero se a mão terminou por fuga/desistência. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa656f9f8cd6429aafef30031a0b572ad" name="aa656f9f8cd6429aafef30031a0b572ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa656f9f8cd6429aafef30031a0b572ad">&#9670;&#160;</a></span>bot_ai_register_player_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_register_player_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>card_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra o valor (1..14) de uma carta jogada pelo humano na mão atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+    <tr><td class="paramname">card_value</td><td>Valor da carta na escala 1..14. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9fcf9e42c45fb91e03e874844c4152c3" name="a9fcf9e42c45fb91e03e874844c4152c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fcf9e42c45fb91e03e874844c4152c3">&#9670;&#160;</a></span>bot_ai_register_player_power()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_register_player_power </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>power</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra um poder especial utilizado pelo humano (compatibilidade com BotAI.gd). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+    <tr><td class="paramname">power</td><td>Código do poder utilizado (0 quando não aplicável). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a771e27c96b89d03e3cde7d06c7a87833" name="a771e27c96b89d03e3cde7d06c7a87833"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a771e27c96b89d03e3cde7d06c7a87833">&#9670;&#160;</a></span>bot_ai_register_player_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_register_player_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra que o jogador humano pediu truco/aumento na mão atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa56e143bf5539ec9188d8d1a484a4094" name="aa56e143bf5539ec9188d8d1a484a4094"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa56e143bf5539ec9188d8d1a484a4094">&#9670;&#160;</a></span>bot_ai_reset_match()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_reset_match </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reinicia a memória de partida e o estado de mão da IA. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adb17ca365cbcbe07cdaf9623f7306e3d" name="adb17ca365cbcbe07cdaf9623f7306e3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb17ca365cbcbe07cdaf9623f7306e3d">&#9670;&#160;</a></span>bot_ai_start_new_hand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bot_ai_start_new_hand </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a></td>          <td class="paramname"><span class="paramname"><em>ai</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepara a IA para uma nova mão e sorteia o estilo tático da mão. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ai</td><td>Instância de <a class="el" href="#a7379f367b8d6db1d4ba2067954cb909e">BotAI</a> (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="bot__ai_8h.html">bot_ai.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

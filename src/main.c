@@ -1,199 +1,227 @@
 /**
  * @file main.c
- * @brief Ponto de entrada base da aplicação Truco em C utilizando os TADs do projeto.
+ * @brief Ponto de entrada da aplicação Truco em C integrando os módulos Game e UI.
  */
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 
 #include "card.h"
-#include "deck.h"
+#include "game.h"
 #include "player.h"
+#include "ui.h"
 
-#define HAND_SIZE 3
-#define WINNING_SCORE 12
-#define CARD_BUF_SIZE 32
-#define INPUT_BUF_SIZE 64
+#define HISTORY_DISPLAY_LIMIT 10
 
-/**
- * @brief Lê uma opção inteira da entrada padrão de forma segura.
- * @param option Ponteiro onde a opção lida será armazenada (-1 se a entrada for inválida).
- * @return 1 se uma linha foi lida (válida ou inválida), 0 em caso de EOF/erro de leitura.
- */
-static int read_option(int *option) {
-    char line[INPUT_BUF_SIZE];
-
-    if (option == NULL) {
-        return 0;
-    }
-
-    if (fgets(line, sizeof(line), stdin) == NULL) {
-        return 0;
-    }
-
-    if (strchr(line, '\n') == NULL) {
-        int ch;
-        while ((ch = getchar()) != '\n' && ch != EOF) {
-        }
-    }
-
-    if (sscanf(line, "%d", option) != 1) {
-        *option = -1;
-    }
-
-    return 1;
-}
-
-/**
- * @brief Limpa as mãos, reinicia e embaralha o baralho e distribui HAND_SIZE cartas alternadas.
- * @param deck Baralho da partida.
- * @param p1 Primeiro jogador.
- * @param p2 Segundo jogador.
- * @return 1 em caso de sucesso, 0 em caso de erro.
- */
-static int deal_hands(Deck deck, Player p1, Player p2) {
-    if (deck == NULL || p1 == NULL || p2 == NULL) {
-        return 0;
-    }
-
-    player_clear_hand(p1);
-    player_clear_hand(p2);
-
-    if (!deck_reset(deck) || !deck_shuffle(deck)) {
-        return 0;
-    }
-
-    for (int i = 0; i < HAND_SIZE; i++) {
-        Player targets[2] = {p1, p2};
-        for (int t = 0; t < 2; t++) {
-            Card *card = deck_draw(deck);
-            if (card == NULL) {
-                return 0;
-            }
-            if (!player_receive_card(targets[t], card)) {
-                card_destroy(card);
-                return 0;
-            }
-        }
-    }
-
-    return 1;
-}
-
-/**
- * @brief Exibe as cartas atualmente na mão de um jogador.
- * @param p Jogador cuja mão será exibida.
- */
-static void print_hand(Player p) {
-    char buf[CARD_BUF_SIZE];
-    unsigned count;
-
-    if (p == NULL) {
+static void resolve_truco_negotiation(Game g, PlayerType initial_requester) {
+    if (!game_request_truco(g, initial_requester)) {
+        ui_print_message("Nao e possivel pedir Truco ou aumento neste momento.");
         return;
     }
 
-    count = player_hand_size(p);
-    printf("\nMao de %s (%u cartas):\n", player_name(p), count);
+    if (initial_requester == PLAYER_HUMAN) {
+        char msg[96];
+        snprintf(msg, sizeof(msg), "\nVoce pediu aumento para %u pontos!",
+                 game_pending_stake(g));
+        ui_print_message(msg);
+    }
 
-    for (unsigned i = 0; i < count; i++) {
-        const Card *card = player_get_card(p, i);
-        if (card != NULL && card_to_string(card, buf, sizeof(buf))) {
-            printf("  [%u] %s%s\n", i + 1, buf, card_is_manilha(card) ? " (manilha)" : "");
+    while (game_has_pending_truco(g)) {
+        PlayerType requester = game_truco_requester(g);
+        PlayerType responder = (requester == PLAYER_HUMAN) ? PLAYER_BOT : PLAYER_HUMAN;
+        unsigned proposed = game_pending_stake(g);
+        int can_raise = (proposed < GAME_WINNING_SCORE);
+        TrucoDecision decision;
+
+        if (responder == PLAYER_HUMAN) {
+            decision = ui_prompt_truco_response(g, proposed, can_raise);
         } else {
-            printf("  [%u] ?\n", i + 1);
+            decision = game_bot_respond_truco(g);
+            if (!can_raise && decision == TRUCO_RAISE) {
+                decision = TRUCO_ACCEPT;
+            }
+
+            if (decision == TRUCO_FOLD) {
+                ui_print_message("Bot correu do pedido!");
+            } else if (decision == TRUCO_ACCEPT) {
+                char msg[96];
+                snprintf(msg, sizeof(msg), "Bot aceitou jogar valendo %u pontos!",
+                         proposed);
+                ui_print_message(msg);
+            } else {
+                char msg[96];
+                snprintf(msg, sizeof(msg), "Bot pediu aumento para %u pontos!",
+                         game_next_stake(proposed));
+                ui_print_message(msg);
+            }
+        }
+
+        if (!game_respond_truco(g, decision)) {
+            break;
         }
     }
+
+    if (game_is_hand_over(g)) {
+        ui_print_hand_result(g, game_hand_winner(g), game_stake(g), 1);
+    }
 }
 
-/**
- * @brief Exibe o placar atual da partida entre os dois jogadores.
- * @param p1 Primeiro jogador.
- * @param p2 Segundo jogador.
- */
-static void print_scoreboard(Player p1, Player p2) {
-    if (p1 == NULL || p2 == NULL) {
-        return;
+static int handle_mao_de_11(Game g) {
+    if (!game_is_mao_de_11_pending(g)) {
+        return 1;
     }
 
-    printf("\n=== Placar (ate %d pontos) ===\n", WINNING_SCORE);
-    printf("  %s: %u | %s: %u\n",
-           player_name(p1), player_score(p1),
-           player_name(p2), player_score(p2));
+    PlayerType m11_player = game_mao_de_11_player(g);
+    int accept = 0;
+
+    if (m11_player == PLAYER_HUMAN) {
+        int choice = ui_prompt_mao_de_11(g);
+        if (choice < 0) {
+            return 0;
+        }
+        accept = choice;
+    } else {
+        accept = game_bot_accepts_mao_de_11(g);
+        if (accept) {
+            ui_print_message("\n=== MAO DE 11 ===\nBot decidiu jogar valendo 3 pontos!");
+        } else {
+            ui_print_message("\n=== MAO DE 11 ===\nBot correu da mao de 11!");
+        }
+    }
+
+    if (!game_respond_mao_de_11(g, accept)) {
+        return 0;
+    }
+
+    if (!accept) {
+        ui_print_hand_result(g, game_hand_winner(g), 1, 1);
+    }
+    return 1;
 }
 
-/**
- * @brief Executa a base de inicializacao de uma partida utilizando os TADs Deck e Player.
- * @param deck Baralho da partida.
- * @param human Jogador humano.
- * @param bot Jogador controlado por IA.
- */
-static void run_match_base(Deck deck, Player human, Player bot) {
-    player_reset_score(human);
-    player_reset_score(bot);
+static void run_match(Game g) {
+    game_reset(g);
 
-    if (!deal_hands(deck, human, bot)) {
-        fprintf(stderr, "Erro ao distribuir cartas para a partida.\n");
-        return;
+    while (!game_is_over(g)) {
+        if (!game_deal_cards(g)) {
+            ui_print_message("Erro ao distribuir cartas para a mao.");
+            return;
+        }
+
+        if (!handle_mao_de_11(g)) {
+            return;
+        }
+
+        if (game_is_hand_over(g)) {
+            continue;
+        }
+
+        if (game_hand_mode(g) == HAND_MAO_DE_FERRO) {
+            ui_print_message("\n=== MAO DE FERRO (11 x 11) ===\nCartas ocultas valendo 1 ponto!");
+        }
+
+        while (!game_is_hand_over(g)) {
+            int hidden = (game_hand_mode(g) == HAND_MAO_DE_FERRO);
+
+            if (game_current_turn(g) == PLAYER_HUMAN) {
+                ui_print_hand_state(g);
+
+                int card_index = -1;
+                int can_truco = game_can_request_truco(g, PLAYER_HUMAN);
+                int action = ui_prompt_human_action(g, can_truco, &card_index);
+
+                if (action == 0) {
+                    ui_print_message("Partida encerrada pelo jogador.");
+                    return;
+                }
+                if (action == 3) {
+                    ui_print_history(g, HISTORY_DISPLAY_LIMIT);
+                    continue;
+                }
+                if (action == 2) {
+                    resolve_truco_negotiation(g, PLAYER_HUMAN);
+                    if (feof(stdin)) {
+                        return;
+                    }
+                    continue;
+                }
+
+                const Card *chosen = player_get_card(game_player(g, PLAYER_HUMAN),
+                                                     (unsigned)card_index);
+                Card played_copy;
+                if (chosen != NULL) {
+                    played_copy = *chosen;
+                }
+                if (!game_play_card(g, (unsigned)card_index)) {
+                    ui_print_message("Jogada invalida. Tente novamente.");
+                    continue;
+                }
+                if (chosen != NULL) {
+                    ui_print_card_played(player_name(game_player(g, PLAYER_HUMAN)),
+                                         &played_copy, hidden);
+                }
+            } else {
+                Player bot = game_player(g, PLAYER_BOT);
+                if (game_bot_wants_truco(g)) {
+                    resolve_truco_negotiation(g, PLAYER_BOT);
+                    if (feof(stdin)) {
+                        return;
+                    }
+                    if (game_is_hand_over(g)) {
+                        break;
+                    }
+                }
+
+                Card bot_card;
+                if (!game_play_bot_card(g, &bot_card)) {
+                    ui_print_message("Erro interno: bot nao conseguiu jogar carta.");
+                    return;
+                }
+                ui_print_card_played(player_name(bot), &bot_card, hidden);
+            }
+
+            if (game_table_size(g) == 2) {
+                unsigned trick = game_current_trick(g);
+                GameResult round_res = game_resolve_round(g);
+                ui_print_round_result(g, trick, round_res);
+
+                GameResult hand_res = game_resolve_hand(g);
+                if (game_is_hand_over(g)) {
+                    unsigned awarded = (hand_res == GAME_DRAW) ? 0 : game_stake(g);
+                    ui_print_hand_result(g, hand_res, awarded, 0);
+                }
+            }
+        }
     }
 
-    print_scoreboard(human, bot);
-    print_hand(human);
-    printf("\nCartas na mao de %s: %u\n", player_name(bot), player_hand_size(bot));
-    printf("Cartas restantes no baralho: %u\n", deck_remaining(deck));
-
-    /*
-     * TODO: Integrar os modulos game.h e ui.h para executar o loop completo da partida
-     * (controle de vazas, pedidos de truco/aumentos, cartas na mesa via List e historico via Stack).
-     */
-    printf("\n[Base da partida inicializada via TADs - loop completo pendente de game.h/ui.h]\n");
+    if (game_is_over(g)) {
+        ui_print_match_result(g);
+    }
 }
 
 int main(void) {
-    int exit_code = EXIT_SUCCESS;
-    Deck deck = NULL;
-    Player human = NULL;
-    Player bot = NULL;
-    int option = -1;
-
     srand((unsigned)time(NULL));
 
-    deck = deck_create();
-    human = player_create("Jogador", PLAYER_HUMAN);
-    bot = player_create("Bot", PLAYER_BOT);
-
-    if (deck == NULL || human == NULL || bot == NULL) {
-        fprintf(stderr, "Erro: falha ao inicializar os TADs do jogo.\n");
-        exit_code = EXIT_FAILURE;
-        goto cleanup;
+    Game game = game_create("Jogador");
+    if (game == NULL) {
+        fprintf(stderr, "Erro: falha ao inicializar o motor do jogo.\n");
+        return EXIT_FAILURE;
     }
 
-    printf("=== Truco em C ===\n");
+    ui_print_banner();
 
     for (;;) {
-        printf("\nMenu:\n");
-        printf("  1 - Iniciar nova partida\n");
-        printf("  0 - Sair\n");
-        printf("Escolha uma opcao: ");
-
-        if (!read_option(&option)) {
-            printf("\nEntrada encerrada. Saindo.\n");
-            break;
-        }
-
+        int option = ui_prompt_menu();
         if (option == 1) {
-            run_match_base(deck, human, bot);
-        } else if (option == 0) {
-            printf("Encerrando o jogo.\n");
-            break;
+            run_match(game);
+        } else if (option == 2) {
+            ui_print_rules();
         } else {
-            printf("Opcao invalida. Digite 1 ou 0.\n");
+            ui_print_message("Encerrando o jogo.");
+            break;
         }
     }
 
-cleanup:
-    player_destroy(human);
-    player_destroy(bot);
-    deck_destroy(deck);
-    return exit_code;
+    game_destroy(game);
+    return EXIT_SUCCESS;
 }

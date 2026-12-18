@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['truco_20em_20c_0',['Truco em C',['../index.html',1,'']]],
-  ['truco_5faccept_1',['TRUCO_ACCEPT',['../player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1cabea5bd28cf9e944919c50941f9076797',1,'player.h']]],
-  ['truco_5ffold_2',['TRUCO_FOLD',['../player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1ca360c1e882be6cf8c97b852cca67f9440',1,'player.h']]],
-  ['truco_5fraise_3',['TRUCO_RAISE',['../player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1ca2ec8958177f9e61956112e1eda808cea',1,'player.h']]],
-  ['trucodecision_4',['TrucoDecision',['../player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c',1,'player.h']]]
+  ['name_0',['name',['../structplayer.html#a27bb715521eb5315f3b6238d11061817',1,'player']]],
+  ['next_1',['next',['../structnode.html#aa3e8aa83f864292b5a01210f4453fcc0',1,'node']]],
+  ['node_2',['Node',['../list_8c.html#ac09cf950484bd9550d14d602b0e5e7fb',1,'list.c']]],
+  ['node_3',['node',['../structnode.html',1,'']]],
+  ['num_5fcartas_5fbot_5fvistas_4',['num_cartas_bot_vistas',['../structbot__ai.html#a82bb497df09643288c8b2e9c811a23fd',1,'bot_ai']]],
+  ['num_5fcartas_5fjogador_5fvistas_5',['num_cartas_jogador_vistas',['../structbot__ai.html#aedabefcd52a70bd2e9c439a4839bf3c7',1,'bot_ai']]]
 ];

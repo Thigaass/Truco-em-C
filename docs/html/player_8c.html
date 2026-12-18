@@ -1,0 +1,630 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência do Arquivo src/player.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('player_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo player.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="player_8h_source.html">player.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="list_8h_source.html">list.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:player" id="r_player"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplayer.html">player</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a3553b7276dc36b46144e65286c451bb3" id="r_a3553b7276dc36b46144e65286c451bb3"><td class="memItemLeft"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3553b7276dc36b46144e65286c451bb3">player_create</a> (const char *name, <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> type)</td></tr>
+<tr class="memdesc:a3553b7276dc36b46144e65286c451bb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um jogador com nome, perfil, pontuação zerada e mão inicialmente vazia.  <br /></td></tr>
+<tr class="memitem:a362805ca5fd645f7dbff62f5e9387c12" id="r_a362805ca5fd645f7dbff62f5e9387c12"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a362805ca5fd645f7dbff62f5e9387c12">player_destroy</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:a362805ca5fd645f7dbff62f5e9387c12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera o jogador e todas as cartas restantes em sua mão.  <br /></td></tr>
+<tr class="memitem:a60c58efc1e67958fd416c0962f39313f" id="r_a60c58efc1e67958fd416c0962f39313f"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a60c58efc1e67958fd416c0962f39313f">player_name</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:a60c58efc1e67958fd416c0962f39313f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o nome do jogador.  <br /></td></tr>
+<tr class="memitem:a829c4d4dc502f429586d8fa7e532c444" id="r_a829c4d4dc502f429586d8fa7e532c444"><td class="memItemLeft"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a829c4d4dc502f429586d8fa7e532c444">player_type</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:a829c4d4dc502f429586d8fa7e532c444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o tipo (humano ou bot) do jogador.  <br /></td></tr>
+<tr class="memitem:a713f5a0c474e2e6608468bf58b506b93" id="r_a713f5a0c474e2e6608468bf58b506b93"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a713f5a0c474e2e6608468bf58b506b93">player_receive_card</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p, <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *card)</td></tr>
+<tr class="memdesc:a713f5a0c474e2e6608468bf58b506b93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adiciona uma carta à mão do jogador.  <br /></td></tr>
+<tr class="memitem:a20726660c8c08fc0bf68bb3c7f94b1d3" id="r_a20726660c8c08fc0bf68bb3c7f94b1d3"><td class="memItemLeft"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a20726660c8c08fc0bf68bb3c7f94b1d3">player_play_card</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p, unsigned index)</td></tr>
+<tr class="memdesc:a20726660c8c08fc0bf68bb3c7f94b1d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove e retorna a carta da mão no índice informado (0-based) via iterador.  <br /></td></tr>
+<tr class="memitem:a71ebe9292f994de8b59669bcef4aa897" id="r_a71ebe9292f994de8b59669bcef4aa897"><td class="memItemLeft">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a71ebe9292f994de8b59669bcef4aa897">player_get_card</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p, unsigned index)</td></tr>
+<tr class="memdesc:a71ebe9292f994de8b59669bcef4aa897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta uma carta da mão no índice informado (0-based) sem removê-la.  <br /></td></tr>
+<tr class="memitem:a78074bbcc6feb52d76b4e1619ef47826" id="r_a78074bbcc6feb52d76b4e1619ef47826"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a78074bbcc6feb52d76b4e1619ef47826">player_clear_hand</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:a78074bbcc6feb52d76b4e1619ef47826"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove e libera todas as cartas atualmente na mão do jogador.  <br /></td></tr>
+<tr class="memitem:ae1ebf4de96b1301d0d07a4d591a72576" id="r_ae1ebf4de96b1301d0d07a4d591a72576"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ae1ebf4de96b1301d0d07a4d591a72576">player_hand_size</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:ae1ebf4de96b1301d0d07a4d591a72576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de cartas atualmente na mão do jogador.  <br /></td></tr>
+<tr class="memitem:aa52d4c7c2ef465d4e5497c5a67cd26eb" id="r_aa52d4c7c2ef465d4e5497c5a67cd26eb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa52d4c7c2ef465d4e5497c5a67cd26eb">player_has_cards</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:aa52d4c7c2ef465d4e5497c5a67cd26eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se o jogador ainda possui cartas na mão.  <br /></td></tr>
+<tr class="memitem:a89c2e6753de106f41d19ded79392918d" id="r_a89c2e6753de106f41d19ded79392918d"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a89c2e6753de106f41d19ded79392918d">player_score</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:a89c2e6753de106f41d19ded79392918d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a pontuação atual do jogador na partida.  <br /></td></tr>
+<tr class="memitem:ac3efc30f60b383fb8851f64361b2214b" id="r_ac3efc30f60b383fb8851f64361b2214b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac3efc30f60b383fb8851f64361b2214b">player_add_score</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p, unsigned points)</td></tr>
+<tr class="memdesc:ac3efc30f60b383fb8851f64361b2214b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Soma pontos à pontuação atual do jogador.  <br /></td></tr>
+<tr class="memitem:aac009eb54fef1c431296890fa25d0b7c" id="r_aac009eb54fef1c431296890fa25d0b7c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aac009eb54fef1c431296890fa25d0b7c">player_reset_score</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> p)</td></tr>
+<tr class="memdesc:aac009eb54fef1c431296890fa25d0b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zera a pontuação do jogador.  <br /></td></tr>
+<tr class="memitem:ae4a0e00c2ba5d10986e6807e1f90ffbd" id="r_ae4a0e00c2ba5d10986e6807e1f90ffbd"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ae4a0e00c2ba5d10986e6807e1f90ffbd">player_bot_choose_card</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> bot, const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *opponent_card)</td></tr>
+<tr class="memdesc:ae4a0e00c2ba5d10986e6807e1f90ffbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escolhe o índice (0-based) da carta que o bot deve jogar na vaza atual.  <br /></td></tr>
+<tr class="memitem:a0a263939ae7277375d9914c99281741b" id="r_a0a263939ae7277375d9914c99281741b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0a263939ae7277375d9914c99281741b">player_bot_wants_truco</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> bot, unsigned current_stake)</td></tr>
+<tr class="memdesc:a0a263939ae7277375d9914c99281741b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avalia se o bot deseja pedir truco ou aumento da aposta atual.  <br /></td></tr>
+<tr class="memitem:af4f8bc1fc1fc3a1612cbb29e597f79ad" id="r_af4f8bc1fc1fc3a1612cbb29e597f79ad"><td class="memItemLeft"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4f8bc1fc1fc3a1612cbb29e597f79ad">player_bot_respond_truco</a> (<a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> bot, unsigned proposed_stake)</td></tr>
+<tr class="memdesc:af4f8bc1fc1fc3a1612cbb29e597f79ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide a resposta do bot diante de um pedido de truco ou aumento.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ac3efc30f60b383fb8851f64361b2214b" name="ac3efc30f60b383fb8851f64361b2214b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3efc30f60b383fb8851f64361b2214b">&#9670;&#160;</a></span>player_add_score()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_add_score </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>points</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Soma pontos à pontuação atual do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador (NULL é ignorado). </td></tr>
+    <tr><td class="paramname">points</td><td>Quantidade de pontos a adicionar. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae4a0e00c2ba5d10986e6807e1f90ffbd" name="ae4a0e00c2ba5d10986e6807e1f90ffbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4a0e00c2ba5d10986e6807e1f90ffbd">&#9670;&#160;</a></span>player_bot_choose_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned player_bot_choose_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>bot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *</td>          <td class="paramname"><span class="paramname"><em>opponent_card</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escolhe o índice (0-based) da carta que o bot deve jogar na vaza atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bot</td><td>Jogador bot. </td></tr>
+    <tr><td class="paramname">opponent_card</td><td>Carta já jogada pelo oponente na vaza, ou NULL se o bot abrir a vaza. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Índice da carta escolhida na mão (0 por padrão se parâmetros inválidos). </dd></dl>
+
+</div>
+</div>
+<a id="af4f8bc1fc1fc3a1612cbb29e597f79ad" name="af4f8bc1fc1fc3a1612cbb29e597f79ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4f8bc1fc1fc3a1612cbb29e597f79ad">&#9670;&#160;</a></span>player_bot_respond_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> player_bot_respond_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>bot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>proposed_stake</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decide a resposta do bot diante de um pedido de truco ou aumento. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bot</td><td>Jogador bot. </td></tr>
+    <tr><td class="paramname">proposed_stake</td><td>Valor proposto pela aposta (3, 6, 9 ou 12). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>TRUCO_FOLD, TRUCO_ACCEPT ou TRUCO_RAISE. </dd></dl>
+
+</div>
+</div>
+<a id="a0a263939ae7277375d9914c99281741b" name="a0a263939ae7277375d9914c99281741b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a263939ae7277375d9914c99281741b">&#9670;&#160;</a></span>player_bot_wants_truco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int player_bot_wants_truco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>bot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>current_stake</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Avalia se o bot deseja pedir truco ou aumento da aposta atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bot</td><td>Jogador bot. </td></tr>
+    <tr><td class="paramname">current_stake</td><td>Valor atual em disputa na mão (1, 3, 6, 9 ou 12). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se decidir pedir truco/aumento, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a78074bbcc6feb52d76b4e1619ef47826" name="a78074bbcc6feb52d76b4e1619ef47826"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78074bbcc6feb52d76b4e1619ef47826">&#9670;&#160;</a></span>player_clear_hand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_clear_hand </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove e libera todas as cartas atualmente na mão do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3553b7276dc36b46144e65286c451bb3" name="a3553b7276dc36b46144e65286c451bb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3553b7276dc36b46144e65286c451bb3">&#9670;&#160;</a></span>player_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> player_create </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria um jogador com nome, perfil, pontuação zerada e mão inicialmente vazia. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Nome do jogador. </td></tr>
+    <tr><td class="paramname">type</td><td>Tipo do jogador (humano ou bot). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Novo jogador, ou NULL em caso de parâmetros inválidos ou falha de alocação. </dd></dl>
+
+</div>
+</div>
+<a id="a362805ca5fd645f7dbff62f5e9387c12" name="a362805ca5fd645f7dbff62f5e9387c12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a362805ca5fd645f7dbff62f5e9387c12">&#9670;&#160;</a></span>player_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_destroy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libera o jogador e todas as cartas restantes em sua mão. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador a destruir (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a71ebe9292f994de8b59669bcef4aa897" name="a71ebe9292f994de8b59669bcef4aa897"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71ebe9292f994de8b59669bcef4aa897">&#9670;&#160;</a></span>player_get_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> * player_get_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta uma carta da mão no índice informado (0-based) sem removê-la. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+    <tr><td class="paramname">index</td><td>Índice da carta na mão (0 &lt;= index &lt; player_hand_size(p)). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro somente leitura para a carta, ou NULL se p for NULL ou index inválido. </dd></dl>
+
+</div>
+</div>
+<a id="ae1ebf4de96b1301d0d07a4d591a72576" name="ae1ebf4de96b1301d0d07a4d591a72576"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ebf4de96b1301d0d07a4d591a72576">&#9670;&#160;</a></span>player_hand_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned player_hand_size </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de cartas atualmente na mão do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Número de cartas na mão, ou 0 se p for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="aa52d4c7c2ef465d4e5497c5a67cd26eb" name="aa52d4c7c2ef465d4e5497c5a67cd26eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa52d4c7c2ef465d4e5497c5a67cd26eb">&#9670;&#160;</a></span>player_has_cards()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int player_has_cards </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se o jogador ainda possui cartas na mão. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se a mão não estiver vazia, 0 se estiver vazia ou p for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a60c58efc1e67958fd416c0962f39313f" name="a60c58efc1e67958fd416c0962f39313f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60c58efc1e67958fd416c0962f39313f">&#9670;&#160;</a></span>player_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * player_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o nome do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>String com o nome, ou NULL se p for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a20726660c8c08fc0bf68bb3c7f94b1d3" name="a20726660c8c08fc0bf68bb3c7f94b1d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20726660c8c08fc0bf68bb3c7f94b1d3">&#9670;&#160;</a></span>player_play_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> * player_play_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove e retorna a carta da mão no índice informado (0-based) via iterador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+    <tr><td class="paramname">index</td><td>Índice da carta na mão (0 &lt;= index &lt; player_hand_size(p)). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro para a carta jogada (propriedade transferida ao chamador), ou NULL se inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a713f5a0c474e2e6608468bf58b506b93" name="a713f5a0c474e2e6608468bf58b506b93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a713f5a0c474e2e6608468bf58b506b93">&#9670;&#160;</a></span>player_receive_card()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int player_receive_card </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *</td>          <td class="paramname"><span class="paramname"><em>card</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adiciona uma carta à mão do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+    <tr><td class="paramname">card</td><td>Carta recebida. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 em caso de falha ou parâmetros inválidos. </dd></dl>
+
+</div>
+</div>
+<a id="aac009eb54fef1c431296890fa25d0b7c" name="aac009eb54fef1c431296890fa25d0b7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac009eb54fef1c431296890fa25d0b7c">&#9670;&#160;</a></span>player_reset_score()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_reset_score </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zera a pontuação do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a89c2e6753de106f41d19ded79392918d" name="a89c2e6753de106f41d19ded79392918d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89c2e6753de106f41d19ded79392918d">&#9670;&#160;</a></span>player_score()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned player_score </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a pontuação atual do jogador na partida. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Pontos acumulados, ou 0 se p for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a829c4d4dc502f429586d8fa7e532c444" name="a829c4d4dc502f429586d8fa7e532c444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a829c4d4dc502f429586d8fa7e532c444">&#9670;&#160;</a></span>player_type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> player_type </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o tipo (humano ou bot) do jogador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Jogador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Valor de <a class="el" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> (PLAYER_HUMAN por padrão se p for NULL). </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="player_8c.html">player.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

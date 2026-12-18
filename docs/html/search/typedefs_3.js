@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['node_0',['Node',['../list_8c.html#ac09cf950484bd9550d14d602b0e5e7fb',1,'list.c']]]
+  ['game_0',['Game',['../game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93',1,'game.h']]],
+  ['gamehistoryentry_1',['GameHistoryEntry',['../game_8h.html#a0941298bd0c9661bc53660cb5614c3f0',1,'game.h']]]
 ];

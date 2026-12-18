@@ -1,0 +1,633 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência do Arquivo src/ui.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ui_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo ui.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="ui_8h_source.html">ui.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a4a2ec166a69231d50fabcfa4cebf84c9" id="r_a4a2ec166a69231d50fabcfa4cebf84c9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4a2ec166a69231d50fabcfa4cebf84c9">UI_INPUT_BUF_SIZE</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:a19bbd77f8cf53e522abc00ede987dce3" id="r_a19bbd77f8cf53e522abc00ede987dce3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a19bbd77f8cf53e522abc00ede987dce3">UI_CARD_BUF_SIZE</a>&#160;&#160;&#160;32</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:af30c5d622f1949baf4f802fe22857d89" id="r_af30c5d622f1949baf4f802fe22857d89"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af30c5d622f1949baf4f802fe22857d89">ui_read_int</a> (int *value)</td></tr>
+<tr class="memdesc:af30c5d622f1949baf4f802fe22857d89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê um número inteiro da entrada padrão de forma segura.  <br /></td></tr>
+<tr class="memitem:ad3d785092daa98cfa322b76c3c0a0f8f" id="r_ad3d785092daa98cfa322b76c3c0a0f8f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3d785092daa98cfa322b76c3c0a0f8f">ui_print_banner</a> (void)</td></tr>
+<tr class="memdesc:ad3d785092daa98cfa322b76c3c0a0f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o cabeçalho inicial da aplicação.  <br /></td></tr>
+<tr class="memitem:a40ef8e3435c685f4bd9665ff484ed415" id="r_a40ef8e3435c685f4bd9665ff484ed415"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a40ef8e3435c685f4bd9665ff484ed415">ui_prompt_menu</a> (void)</td></tr>
+<tr class="memdesc:a40ef8e3435c685f4bd9665ff484ed415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o menu principal e lê a opção escolhida pelo usuário.  <br /></td></tr>
+<tr class="memitem:a315c3945a8314ef9c12faebd7293efd1" id="r_a315c3945a8314ef9c12faebd7293efd1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a315c3945a8314ef9c12faebd7293efd1">ui_print_rules</a> (void)</td></tr>
+<tr class="memdesc:a315c3945a8314ef9c12faebd7293efd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe um resumo das regras e manilhas do Truco Mineiro adotadas.  <br /></td></tr>
+<tr class="memitem:a682d57fb0faab19ae3d1523cd88ae212" id="r_a682d57fb0faab19ae3d1523cd88ae212"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a682d57fb0faab19ae3d1523cd88ae212">ui_print_scoreboard</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a682d57fb0faab19ae3d1523cd88ae212"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o placar atual da partida entre humano e bot.  <br /></td></tr>
+<tr class="memitem:a386b4bea6e1b6a77f97c662c6b510248" id="r_a386b4bea6e1b6a77f97c662c6b510248"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a386b4bea6e1b6a77f97c662c6b510248">ui_print_hand_state</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a386b4bea6e1b6a77f97c662c6b510248"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o estado completo da mão atual (placar, vaza, aposta, mesa e cartas).  <br /></td></tr>
+<tr class="memitem:a68c7566051603a4e89c301c352131b85" id="r_a68c7566051603a4e89c301c352131b85"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a68c7566051603a4e89c301c352131b85">ui_prompt_mao_de_11</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a68c7566051603a4e89c301c352131b85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pergunta ao jogador humano se deseja jogar ou correr na mão de 11.  <br /></td></tr>
+<tr class="memitem:ad901b13aa564dc43bac68084c744a216" id="r_ad901b13aa564dc43bac68084c744a216"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad901b13aa564dc43bac68084c744a216">ui_prompt_human_action</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, int can_truco, int *card_index_out)</td></tr>
+<tr class="memdesc:ad901b13aa564dc43bac68084c744a216"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solicita a próxima ação do jogador humano em seu turno.  <br /></td></tr>
+<tr class="memitem:a170fc94613ecde8a685ffd0536c61df4" id="r_a170fc94613ecde8a685ffd0536c61df4"><td class="memItemLeft"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a>&#160;</td><td class="memItemRight"><a class="el" href="#a170fc94613ecde8a685ffd0536c61df4">ui_prompt_truco_response</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, unsigned proposed_stake, int can_raise)</td></tr>
+<tr class="memdesc:a170fc94613ecde8a685ffd0536c61df4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solicita a resposta do jogador humano a um pedido de Truco ou aumento do bot.  <br /></td></tr>
+<tr class="memitem:a48dc9fa67181ab03e1d9fb231a8760e3" id="r_a48dc9fa67181ab03e1d9fb231a8760e3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a48dc9fa67181ab03e1d9fb231a8760e3">ui_print_card_played</a> (const char *player_name_str, const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *card, int hidden)</td></tr>
+<tr class="memdesc:a48dc9fa67181ab03e1d9fb231a8760e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Informa no terminal a carta jogada por um participante.  <br /></td></tr>
+<tr class="memitem:a7f8030b8e23d3815d6659e01b32799a8" id="r_a7f8030b8e23d3815d6659e01b32799a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7f8030b8e23d3815d6659e01b32799a8">ui_print_round_result</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, unsigned trick_num, <a class="el" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> result)</td></tr>
+<tr class="memdesc:a7f8030b8e23d3815d6659e01b32799a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o resultado de uma vaza concluída.  <br /></td></tr>
+<tr class="memitem:ac52a5513d1280cebabd624ea156d3458" id="r_ac52a5513d1280cebabd624ea156d3458"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac52a5513d1280cebabd624ea156d3458">ui_print_hand_result</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="el" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> result, unsigned points_awarded, int by_fold)</td></tr>
+<tr class="memdesc:ac52a5513d1280cebabd624ea156d3458"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o resultado da mão encerrada e os pontos atribuídos.  <br /></td></tr>
+<tr class="memitem:a088cceebdb811c72cadc5b8d869a2984" id="r_a088cceebdb811c72cadc5b8d869a2984"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a088cceebdb811c72cadc5b8d869a2984">ui_print_match_result</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:a088cceebdb811c72cadc5b8d869a2984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o vencedor final da partida e o placar definitivo.  <br /></td></tr>
+<tr class="memitem:ae4b6f0ce8a7356fa1c93bb655b61c961" id="r_ae4b6f0ce8a7356fa1c93bb655b61c961"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae4b6f0ce8a7356fa1c93bb655b61c961">ui_print_history</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, unsigned max_entries)</td></tr>
+<tr class="memdesc:ae4b6f0ce8a7356fa1c93bb655b61c961"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe até max_entries jogadas recentes registradas na pilha de histórico.  <br /></td></tr>
+<tr class="memitem:a1ff2022c730b7d258e61784f1bc78877" id="r_a1ff2022c730b7d258e61784f1bc78877"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1ff2022c730b7d258e61784f1bc78877">ui_print_message</a> (const char *msg)</td></tr>
+<tr class="memdesc:a1ff2022c730b7d258e61784f1bc78877"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe uma mensagem informativa no terminal.  <br /></td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a19bbd77f8cf53e522abc00ede987dce3" name="a19bbd77f8cf53e522abc00ede987dce3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19bbd77f8cf53e522abc00ede987dce3">&#9670;&#160;</a></span>UI_CARD_BUF_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UI_CARD_BUF_SIZE&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4a2ec166a69231d50fabcfa4cebf84c9" name="a4a2ec166a69231d50fabcfa4cebf84c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a2ec166a69231d50fabcfa4cebf84c9">&#9670;&#160;</a></span>UI_INPUT_BUF_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UI_INPUT_BUF_SIZE&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ad3d785092daa98cfa322b76c3c0a0f8f" name="ad3d785092daa98cfa322b76c3c0a0f8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3d785092daa98cfa322b76c3c0a0f8f">&#9670;&#160;</a></span>ui_print_banner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_banner </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o cabeçalho inicial da aplicação. </p>
+
+</div>
+</div>
+<a id="a48dc9fa67181ab03e1d9fb231a8760e3" name="a48dc9fa67181ab03e1d9fb231a8760e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48dc9fa67181ab03e1d9fb231a8760e3">&#9670;&#160;</a></span>ui_print_card_played()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_card_played </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>player_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *</td>          <td class="paramname"><span class="paramname"><em>card</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hidden</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Informa no terminal a carta jogada por um participante. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player_name</td><td>Nome do jogador. </td></tr>
+    <tr><td class="paramname">card</td><td>Carta jogada. </td></tr>
+    <tr><td class="paramname">hidden</td><td>Diferente de zero para ocultar o valor (mão de ferro). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac52a5513d1280cebabd624ea156d3458" name="ac52a5513d1280cebabd624ea156d3458"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac52a5513d1280cebabd624ea156d3458">&#9670;&#160;</a></span>ui_print_hand_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_hand_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a></td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>points_awarded</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>by_fold</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o resultado da mão encerrada e os pontos atribuídos. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">result</td><td>Resultado da mão. </td></tr>
+    <tr><td class="paramname">points_awarded</td><td>Pontos concedidos ao vencedor (0 em caso de empate). </td></tr>
+    <tr><td class="paramname">by_fold</td><td>Diferente de zero se a mão terminou por desistência/correr. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a386b4bea6e1b6a77f97c662c6b510248" name="a386b4bea6e1b6a77f97c662c6b510248"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a386b4bea6e1b6a77f97c662c6b510248">&#9670;&#160;</a></span>ui_print_hand_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_hand_state </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o estado completo da mão atual (placar, vaza, aposta, mesa e cartas). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae4b6f0ce8a7356fa1c93bb655b61c961" name="ae4b6f0ce8a7356fa1c93bb655b61c961"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4b6f0ce8a7356fa1c93bb655b61c961">&#9670;&#160;</a></span>ui_print_history()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_history </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>max_entries</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe até max_entries jogadas recentes registradas na pilha de histórico. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">max_entries</td><td>Limite máximo de jogadas exibidas. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a088cceebdb811c72cadc5b8d869a2984" name="a088cceebdb811c72cadc5b8d869a2984"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a088cceebdb811c72cadc5b8d869a2984">&#9670;&#160;</a></span>ui_print_match_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_match_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o vencedor final da partida e o placar definitivo. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1ff2022c730b7d258e61784f1bc78877" name="a1ff2022c730b7d258e61784f1bc78877"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ff2022c730b7d258e61784f1bc78877">&#9670;&#160;</a></span>ui_print_message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_message </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>msg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe uma mensagem informativa no terminal. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">msg</td><td>Texto da mensagem (NULL é ignorado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7f8030b8e23d3815d6659e01b32799a8" name="a7f8030b8e23d3815d6659e01b32799a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f8030b8e23d3815d6659e01b32799a8">&#9670;&#160;</a></span>ui_print_round_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_round_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>trick_num</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a></td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o resultado de uma vaza concluída. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">trick_num</td><td>Número da vaza (1 a 3). </td></tr>
+    <tr><td class="paramname">result</td><td>Resultado da vaza. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a315c3945a8314ef9c12faebd7293efd1" name="a315c3945a8314ef9c12faebd7293efd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a315c3945a8314ef9c12faebd7293efd1">&#9670;&#160;</a></span>ui_print_rules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_rules </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe um resumo das regras e manilhas do Truco Mineiro adotadas. </p>
+
+</div>
+</div>
+<a id="a682d57fb0faab19ae3d1523cd88ae212" name="a682d57fb0faab19ae3d1523cd88ae212"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a682d57fb0faab19ae3d1523cd88ae212">&#9670;&#160;</a></span>ui_print_scoreboard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_scoreboard </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o placar atual da partida entre humano e bot. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad901b13aa564dc43bac68084c744a216" name="ad901b13aa564dc43bac68084c744a216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad901b13aa564dc43bac68084c744a216">&#9670;&#160;</a></span>ui_prompt_human_action()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ui_prompt_human_action </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>can_truco</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>card_index_out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solicita a próxima ação do jogador humano em seu turno. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">can_truco</td><td>Diferente de zero se o humano puder pedir Truco/aumento agora. </td></tr>
+    <tr><td class="paramname">card_index_out</td><td>Recebe o índice 0-based da carta quando o retorno for 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 (jogar carta), 2 (pedir Truco/aumento), 3 (ver histórico), 0 (sair/EOF). </dd></dl>
+
+</div>
+</div>
+<a id="a68c7566051603a4e89c301c352131b85" name="a68c7566051603a4e89c301c352131b85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68c7566051603a4e89c301c352131b85">&#9670;&#160;</a></span>ui_prompt_mao_de_11()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ui_prompt_mao_de_11 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pergunta ao jogador humano se deseja jogar ou correr na mão de 11. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 para jogar valendo 3 pontos, 0 para correr, -1 em caso de EOF. </dd></dl>
+
+</div>
+</div>
+<a id="a40ef8e3435c685f4bd9665ff484ed415" name="a40ef8e3435c685f4bd9665ff484ed415"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40ef8e3435c685f4bd9665ff484ed415">&#9670;&#160;</a></span>ui_prompt_menu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ui_prompt_menu </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe o menu principal e lê a opção escolhida pelo usuário. </p>
+<dl class="section return"><dt>Retorna</dt><dd>1 (Nova partida), 2 (Ver regras), 0 (Sair ou EOF). </dd></dl>
+
+</div>
+</div>
+<a id="a170fc94613ecde8a685ffd0536c61df4" name="a170fc94613ecde8a685ffd0536c61df4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a170fc94613ecde8a685ffd0536c61df4">&#9670;&#160;</a></span>ui_prompt_truco_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> ui_prompt_truco_response </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>proposed_stake</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>can_raise</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solicita a resposta do jogador humano a um pedido de Truco ou aumento do bot. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+    <tr><td class="paramname">proposed_stake</td><td>Valor proposto pela aposta (3, 6, 9 ou 12). </td></tr>
+    <tr><td class="paramname">can_raise</td><td>Diferente de zero se ainda for possível pedir aumento sobre proposed_stake. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>TRUCO_ACCEPT, TRUCO_FOLD ou TRUCO_RAISE (retorna TRUCO_FOLD em EOF). </dd></dl>
+
+</div>
+</div>
+<a id="af30c5d622f1949baf4f802fe22857d89" name="af30c5d622f1949baf4f802fe22857d89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af30c5d622f1949baf4f802fe22857d89">&#9670;&#160;</a></span>ui_read_int()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ui_read_int </td>
+          <td>(</td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lê um número inteiro da entrada padrão de forma segura. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Ponteiro que recebe o valor lido (-1 se a entrada não for numérica). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se uma linha foi lida, 0 em caso de EOF/erro ou ponteiro nulo. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="ui_8c.html">ui.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

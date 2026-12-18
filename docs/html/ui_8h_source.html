@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Código-Fonte de include/ui.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ui_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ui.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="ui_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef UI_H</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define UI_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="card_8h.html">card.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="game_8h.html">game.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="player_8h.html">player.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keywordtype">int</span> <a class="code hl_function" href="ui_8h.html#af30c5d622f1949baf4f802fe22857d89">ui_read_int</a>(<span class="keywordtype">int</span> *value);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#ad3d785092daa98cfa322b76c3c0a0f8f">ui_print_banner</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keywordtype">int</span> <a class="code hl_function" href="ui_8h.html#a40ef8e3435c685f4bd9665ff484ed415">ui_prompt_menu</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a315c3945a8314ef9c12faebd7293efd1">ui_print_rules</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a682d57fb0faab19ae3d1523cd88ae212">ui_print_scoreboard</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a386b4bea6e1b6a77f97c662c6b510248">ui_print_hand_state</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keywordtype">int</span> <a class="code hl_function" href="ui_8h.html#a68c7566051603a4e89c301c352131b85">ui_prompt_mao_de_11</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keywordtype">int</span> <a class="code hl_function" href="ui_8h.html#ad901b13aa564dc43bac68084c744a216">ui_prompt_human_action</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">int</span> can_truco, <span class="keywordtype">int</span> *card_index_out);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><a class="code hl_enumeration" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> <a class="code hl_function" href="ui_8h.html#a170fc94613ecde8a685ffd0536c61df4">ui_prompt_truco_response</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">unsigned</span> proposed_stake, <span class="keywordtype">int</span> can_raise);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a3a114ca9284b093671fb72fba9b7f5d4">ui_print_card_played</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_function" href="player_8h.html#a60c58efc1e67958fd416c0962f39313f">player_name</a>, <span class="keyword">const</span> <a class="code hl_typedef" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *<a class="code hl_struct" href="structcard.html">card</a>, <span class="keywordtype">int</span> hidden);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a7f8030b8e23d3815d6659e01b32799a8">ui_print_round_result</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">unsigned</span> trick_num, <a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> result);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#ac52a5513d1280cebabd624ea156d3458">ui_print_hand_result</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> result, <span class="keywordtype">unsigned</span> points_awarded, <span class="keywordtype">int</span> by_fold);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a088cceebdb811c72cadc5b8d869a2984">ui_print_match_result</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#ae4b6f0ce8a7356fa1c93bb655b61c961">ui_print_history</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">unsigned</span> max_entries);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keywordtype">void</span> <a class="code hl_function" href="ui_8h.html#a1ff2022c730b7d258e61784f1bc78877">ui_print_message</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *msg);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="acard_8h_html"><div class="ttname"><a href="card_8h.html">card.h</a></div><div class="ttdoc">Representação de cartas, naipes, manilhas fixas e comparação de força no Truco Mineiro.</div></div>
+<div class="ttc" id="acard_8h_html_aacb186b77382a02f7317dc38797f37c2"><div class="ttname"><a href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a></div><div class="ttdeci">struct card Card</div></div>
+<div class="ttc" id="agame_8h_html"><div class="ttname"><a href="game_8h.html">game.h</a></div><div class="ttdoc">Interface pública do TAD motor de jogo do Truco Mineiro.</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a></div><div class="ttdeci">GameResult</div><div class="ttdef"><b>Definição</b> game.h:21</div></div>
+<div class="ttc" id="agame_8h_html_ab8d6f9144e43d806b3c4ed0404a7db93"><div class="ttname"><a href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></div><div class="ttdeci">struct game * Game</div><div class="ttdef"><b>Definição</b> game.h:18</div></div>
+<div class="ttc" id="aplayer_8h_html"><div class="ttname"><a href="player_8h.html">player.h</a></div><div class="ttdoc">Interface pública do TAD jogador (humano ou bot) no Truco.</div></div>
+<div class="ttc" id="aplayer_8h_html_a1f5f35b6c1c735f37ec35cf45dd3ed1c"><div class="ttname"><a href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a></div><div class="ttdeci">TrucoDecision</div><div class="ttdef"><b>Definição</b> player.h:20</div></div>
+<div class="ttc" id="aplayer_8h_html_a60c58efc1e67958fd416c0962f39313f"><div class="ttname"><a href="player_8h.html#a60c58efc1e67958fd416c0962f39313f">player_name</a></div><div class="ttdeci">const char * player_name(Player p)</div><div class="ttdoc">Retorna o nome do jogador.</div><div class="ttdef"><b>Definição</b> player.c:127</div></div>
+<div class="ttc" id="astructcard_html"><div class="ttname"><a href="structcard.html">card</a></div><div class="ttdef"><b>Definição</b> card.h:35</div></div>
+<div class="ttc" id="aui_8h_html_a088cceebdb811c72cadc5b8d869a2984"><div class="ttname"><a href="ui_8h.html#a088cceebdb811c72cadc5b8d869a2984">ui_print_match_result</a></div><div class="ttdeci">void ui_print_match_result(Game g)</div><div class="ttdoc">Exibe o vencedor final da partida e o placar definitivo.</div><div class="ttdef"><b>Definição</b> ui.c:346</div></div>
+<div class="ttc" id="aui_8h_html_a170fc94613ecde8a685ffd0536c61df4"><div class="ttname"><a href="ui_8h.html#a170fc94613ecde8a685ffd0536c61df4">ui_prompt_truco_response</a></div><div class="ttdeci">TrucoDecision ui_prompt_truco_response(Game g, unsigned proposed_stake, int can_raise)</div><div class="ttdoc">Solicita a resposta do jogador humano a um pedido de Truco ou aumento do bot.</div><div class="ttdef"><b>Definição</b> ui.c:250</div></div>
+<div class="ttc" id="aui_8h_html_a1ff2022c730b7d258e61784f1bc78877"><div class="ttname"><a href="ui_8h.html#a1ff2022c730b7d258e61784f1bc78877">ui_print_message</a></div><div class="ttdeci">void ui_print_message(const char *msg)</div><div class="ttdoc">Exibe uma mensagem informativa no terminal.</div><div class="ttdef"><b>Definição</b> ui.c:402</div></div>
+<div class="ttc" id="aui_8h_html_a315c3945a8314ef9c12faebd7293efd1"><div class="ttname"><a href="ui_8h.html#a315c3945a8314ef9c12faebd7293efd1">ui_print_rules</a></div><div class="ttdeci">void ui_print_rules(void)</div><div class="ttdoc">Exibe um resumo das regras e manilhas do Truco Mineiro adotadas.</div><div class="ttdef"><b>Definição</b> ui.c:89</div></div>
+<div class="ttc" id="aui_8h_html_a386b4bea6e1b6a77f97c662c6b510248"><div class="ttname"><a href="ui_8h.html#a386b4bea6e1b6a77f97c662c6b510248">ui_print_hand_state</a></div><div class="ttdeci">void ui_print_hand_state(Game g)</div><div class="ttdoc">Exibe o estado completo da mão atual (placar, vaza, aposta, mesa e cartas).</div><div class="ttdef"><b>Definição</b> ui.c:118</div></div>
+<div class="ttc" id="aui_8h_html_a3a114ca9284b093671fb72fba9b7f5d4"><div class="ttname"><a href="ui_8h.html#a3a114ca9284b093671fb72fba9b7f5d4">ui_print_card_played</a></div><div class="ttdeci">void ui_print_card_played(const char *player_name, const Card *card, int hidden)</div><div class="ttdoc">Informa no terminal a carta jogada por um participante.</div><div class="ttdef"><b>Definição</b> ui.c:292</div></div>
+<div class="ttc" id="aui_8h_html_a40ef8e3435c685f4bd9665ff484ed415"><div class="ttname"><a href="ui_8h.html#a40ef8e3435c685f4bd9665ff484ed415">ui_prompt_menu</a></div><div class="ttdeci">int ui_prompt_menu(void)</div><div class="ttdoc">Exibe o menu principal e lê a opção escolhida pelo usuário.</div><div class="ttdef"><b>Definição</b> ui.c:66</div></div>
+<div class="ttc" id="aui_8h_html_a682d57fb0faab19ae3d1523cd88ae212"><div class="ttname"><a href="ui_8h.html#a682d57fb0faab19ae3d1523cd88ae212">ui_print_scoreboard</a></div><div class="ttdeci">void ui_print_scoreboard(Game g)</div><div class="ttdoc">Exibe o placar atual da partida entre humano e bot.</div><div class="ttdef"><b>Definição</b> ui.c:104</div></div>
+<div class="ttc" id="aui_8h_html_a68c7566051603a4e89c301c352131b85"><div class="ttname"><a href="ui_8h.html#a68c7566051603a4e89c301c352131b85">ui_prompt_mao_de_11</a></div><div class="ttdeci">int ui_prompt_mao_de_11(Game g)</div><div class="ttdoc">Pergunta ao jogador humano se deseja jogar ou correr na mão de 11.</div><div class="ttdef"><b>Definição</b> ui.c:170</div></div>
+<div class="ttc" id="aui_8h_html_a7f8030b8e23d3815d6659e01b32799a8"><div class="ttname"><a href="ui_8h.html#a7f8030b8e23d3815d6659e01b32799a8">ui_print_round_result</a></div><div class="ttdeci">void ui_print_round_result(Game g, unsigned trick_num, GameResult result)</div><div class="ttdoc">Exibe o resultado de uma vaza concluída.</div><div class="ttdef"><b>Definição</b> ui.c:301</div></div>
+<div class="ttc" id="aui_8h_html_ac52a5513d1280cebabd624ea156d3458"><div class="ttname"><a href="ui_8h.html#ac52a5513d1280cebabd624ea156d3458">ui_print_hand_result</a></div><div class="ttdeci">void ui_print_hand_result(Game g, GameResult result, unsigned points_awarded, int by_fold)</div><div class="ttdoc">Exibe o resultado da mão encerrada e os pontos atribuídos.</div><div class="ttdef"><b>Definição</b> ui.c:321</div></div>
+<div class="ttc" id="aui_8h_html_ad3d785092daa98cfa322b76c3c0a0f8f"><div class="ttname"><a href="ui_8h.html#ad3d785092daa98cfa322b76c3c0a0f8f">ui_print_banner</a></div><div class="ttdeci">void ui_print_banner(void)</div><div class="ttdoc">Exibe o cabeçalho inicial da aplicação.</div><div class="ttdef"><b>Definição</b> ui.c:60</div></div>
+<div class="ttc" id="aui_8h_html_ad901b13aa564dc43bac68084c744a216"><div class="ttname"><a href="ui_8h.html#ad901b13aa564dc43bac68084c744a216">ui_prompt_human_action</a></div><div class="ttdeci">int ui_prompt_human_action(Game g, int can_truco, int *card_index_out)</div><div class="ttdoc">Solicita a próxima ação do jogador humano em seu turno.</div><div class="ttdef"><b>Definição</b> ui.c:206</div></div>
+<div class="ttc" id="aui_8h_html_ae4b6f0ce8a7356fa1c93bb655b61c961"><div class="ttname"><a href="ui_8h.html#ae4b6f0ce8a7356fa1c93bb655b61c961">ui_print_history</a></div><div class="ttdeci">void ui_print_history(Game g, unsigned max_entries)</div><div class="ttdoc">Exibe até max_entries jogadas recentes registradas na pilha de histórico.</div><div class="ttdef"><b>Definição</b> ui.c:368</div></div>
+<div class="ttc" id="aui_8h_html_af30c5d622f1949baf4f802fe22857d89"><div class="ttname"><a href="ui_8h.html#af30c5d622f1949baf4f802fe22857d89">ui_read_int</a></div><div class="ttdeci">int ui_read_int(int *value)</div><div class="ttdoc">Lê um número inteiro da entrada padrão de forma segura.</div><div class="ttdef"><b>Definição</b> ui.c:36</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="ui_8h.html">ui.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

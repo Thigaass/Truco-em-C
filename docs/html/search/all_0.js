@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['atual_0',['Estrutura atual',['../index.html#autotoc_md1',1,'']]]
+  ['autor_5ftruco_5fpendente_0',['autor_truco_pendente',['../structgame.html#af2083fb6952dbb34971b2dea442603cd',1,'game']]]
 ];

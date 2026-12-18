@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['next_0',['next',['../structnode.html#aa3e8aa83f864292b5a01210f4453fcc0',1,'node']]]
+  ['draw_5ftricks_0',['draw_tricks',['../structbot__ai__state.html#ac6bffbe0e4846606585a79f56d24f57b',1,'bot_ai_state']]]
 ];

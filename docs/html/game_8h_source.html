@@ -1,0 +1,294 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Código-Fonte de include/game.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('game_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">game.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="game_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef GAME_H</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define GAME_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="card_8h.html">card.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="player_8h.html">player.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="game_8h.html#ada86c854d45a377cc782fe796401e4db">   12</a></span><span class="preprocessor">#define GAME_WINNING_SCORE 12</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="game_8h.html#a4eacd92024fd2cd9aff4bec4d10616c4">   15</a></span><span class="preprocessor">#define GAME_HAND_SIZE 3</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">   18</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structgame.html">game</a> *<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">   21</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3">   22</a></span>    <a class="code hl_enumvalue" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3">GAME_ERROR</a> = -1, </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac">   23</a></span>    <a class="code hl_enumvalue" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac">GAME_DRAW</a>,       </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4">   24</a></span>    <a class="code hl_enumvalue" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4">GAME_HUMAN_WIN</a>,  </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd">   25</a></span>    <a class="code hl_enumvalue" href="game_8h.html#a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd">GAME_BOT_WIN</a>,    </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="game_8h.html#a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c">   26</a></span>    <a class="code hl_enumvalue" href="game_8h.html#a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c">GAME_PENDING</a>     </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>} <a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a>;</div>
+</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="game_8h.html#ad199ca302dbaf44158839b49d693d52c">   30</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="game_8h.html#ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1">   31</a></span>    <a class="code hl_enumvalue" href="game_8h.html#ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1">HAND_NORMAL</a> = 0,   </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="game_8h.html#ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63">   32</a></span>    <a class="code hl_enumvalue" href="game_8h.html#ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63">HAND_MAO_DE_11</a>,    </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="game_8h.html#ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b">   33</a></span>    <a class="code hl_enumvalue" href="game_8h.html#ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b">HAND_MAO_DE_FERRO</a>  </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>} <a class="code hl_enumeration" href="game_8h.html#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a>;</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structgame__history__entry.html">   37</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structgame__history__entry.html">game_history_entry</a> {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structgame__history__entry.html#a0df06aca0bbe2fdcf93919a5fa38abdf">   38</a></span>    <a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> <a class="code hl_variable" href="structgame__history__entry.html#a0df06aca0bbe2fdcf93919a5fa38abdf">player</a>; </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structgame__history__entry.html#a6586f560f103e0c5950dcd3556030267">   39</a></span>    <a class="code hl_typedef" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> <a class="code hl_variable" href="structgame__history__entry.html#a6586f560f103e0c5950dcd3556030267">card</a>;         </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structgame__history__entry.html#a9d58453cb8e8efb55f0fd3bcfd00c003">   40</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_variable" href="structgame__history__entry.html#a9d58453cb8e8efb55f0fd3bcfd00c003">trick</a>;    </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="game_8h.html#a0941298bd0c9661bc53660cb5614c3f0">   41</a></span>} <a class="code hl_typedef" href="game_8h.html#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a>;</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> <a class="code hl_function" href="game_8h.html#a4abcfc0d4b5fdd07ebd80659cbc202df">game_create</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *human_name);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keywordtype">void</span> <a class="code hl_function" href="game_8h.html#a9ddbd3a986ee176d8feed4610b72f552">game_destroy</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> <a class="code hl_function" href="game_8h.html#ad3b4707dc7d2fe188adf92789533becf">game_reset</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a1d72f6b666ca8830edcaa4e13bdca7f6">game_deal_cards</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a839e327f0fc4c1cb556cdac179fae109">game_play_card</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">unsigned</span> index);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a44a95490e34c1d71c4669cb3cb9a7bef">game_play_bot_card</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_typedef" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *played_out);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> <a class="code hl_function" href="game_8h.html#a715b097a5317d13665ac3ac5216893f2">game_resolve_round</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> <a class="code hl_function" href="game_8h.html#ac92fb248acd6fcb3118396dfc8c2b8ae">game_resolve_hand</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a1d4e128f77158aa4d56d97c38fb26a97">game_is_over</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#aa63a7e0dac3a12218cdbf382d365f14d">game_next_stake</a>(<span class="keywordtype">unsigned</span> current_stake);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a72203cd391a2fe64988ed304be36571d">game_can_request_truco</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> requester);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a64e611a31dcc7aef5575579d9d19456f">game_request_truco</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> requester);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a295ac6e1eae583a2229569a77f0728f9">game_respond_truco</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_enumeration" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> decision);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#ab3d581174ee090b21a99bda9dfd5bca4">game_has_pending_truco</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> <a class="code hl_function" href="game_8h.html#af132cdd5a72f760145b1a2bff4d0037d">game_truco_requester</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#a8e06464339e01a85883d4213526a3c64">game_pending_stake</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><a class="code hl_enumeration" href="game_8h.html#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a> <a class="code hl_function" href="game_8h.html#a6b1a27a8ec1cb150408653a8b326a97b">game_hand_mode</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a20918058f49107fb9755f5a4a89fb47e">game_is_mao_de_11_pending</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> <a class="code hl_function" href="game_8h.html#a1c7c8ad324f67f509cfd6bc157604f1d">game_mao_de_11_player</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#ac3914a417bb131bdfee4eb3e1a9102c8">game_respond_mao_de_11</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">int</span> accept);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><a class="code hl_typedef" href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a> <a class="code hl_function" href="game_8h.html#a4ef317423cad1aea75ed754d4ddbb674">game_player</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> type);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> <a class="code hl_function" href="game_8h.html#a2ee37d3990c5976792ed2ad2f4461e75">game_current_turn</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#a6a328868e844616a2d3ef0ca207e3564">game_current_trick</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#a657ab542fa56248ee3f3bbc334d218c2">game_stake</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#a9f8035d54359195309c125ddda232d1f">game_tricks_won</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> type);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a4adf65a5fcb4155c7b04453af950be12">game_is_hand_over</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> <a class="code hl_function" href="game_8h.html#a851ad817fedf8752df71f7e586e7ebb6">game_hand_winner</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><a class="code hl_enumeration" href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a> <a class="code hl_function" href="game_8h.html#a31ceec8681b625bff2b50ed4317503e0">game_match_winner</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#abf56424fe2272b96d7ddb215004b39b3">game_table_size</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><span class="keyword">const</span> <a class="code hl_typedef" href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a> *<a class="code hl_function" href="game_8h.html#aacd5a02e77014826f6330c775cb951ad">game_table_card</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <span class="keywordtype">unsigned</span> index, <a class="code hl_enumeration" href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a> *owner_out);</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#aa55d8cfe7df3fb1bc7080fa351aa9021">game_history_size</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="game_8h.html#a1491b68364f9701cfa4f6cb02fd11ca3">game_get_recent_history</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g, <a class="code hl_typedef" href="game_8h.html#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a> *out, <span class="keywordtype">unsigned</span> max_entries);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#ad01c59e3bf8e0bc3d01f8dba4eda7240">game_bot_wants_truco</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><a class="code hl_enumeration" href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a> <a class="code hl_function" href="game_8h.html#a1b9ab3ebe556039dd26483240b0b2028">game_bot_respond_truco</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="keywordtype">int</span> <a class="code hl_function" href="game_8h.html#a8a0b491c3968f429d05fa13c4259c58b">game_bot_accepts_mao_de_11</a>(<a class="code hl_typedef" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g);</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="acard_8h_html"><div class="ttname"><a href="card_8h.html">card.h</a></div><div class="ttdoc">Representação de cartas, naipes, manilhas fixas e comparação de força no Truco Mineiro.</div></div>
+<div class="ttc" id="acard_8h_html_aacb186b77382a02f7317dc38797f37c2"><div class="ttname"><a href="card_8h.html#aacb186b77382a02f7317dc38797f37c2">Card</a></div><div class="ttdeci">struct card Card</div></div>
+<div class="ttc" id="agame_8h_html_a0941298bd0c9661bc53660cb5614c3f0"><div class="ttname"><a href="game_8h.html#a0941298bd0c9661bc53660cb5614c3f0">GameHistoryEntry</a></div><div class="ttdeci">struct game_history_entry GameHistoryEntry</div></div>
+<div class="ttc" id="agame_8h_html_a1491b68364f9701cfa4f6cb02fd11ca3"><div class="ttname"><a href="game_8h.html#a1491b68364f9701cfa4f6cb02fd11ca3">game_get_recent_history</a></div><div class="ttdeci">unsigned game_get_recent_history(Game g, GameHistoryEntry *out, unsigned max_entries)</div><div class="ttdoc">Copia até max_entries jogadas mais recentes do histórico sem alterar a pilha.</div><div class="ttdef"><b>Definição</b> game.c:764</div></div>
+<div class="ttc" id="agame_8h_html_a1b9ab3ebe556039dd26483240b0b2028"><div class="ttname"><a href="game_8h.html#a1b9ab3ebe556039dd26483240b0b2028">game_bot_respond_truco</a></div><div class="ttdeci">TrucoDecision game_bot_respond_truco(Game g)</div><div class="ttdoc">Consulta a IA adaptativa do bot para responder a um pedido de Truco pendente.</div><div class="ttdef"><b>Definição</b> game.c:814</div></div>
+<div class="ttc" id="agame_8h_html_a1c7c8ad324f67f509cfd6bc157604f1d"><div class="ttname"><a href="game_8h.html#a1c7c8ad324f67f509cfd6bc157604f1d">game_mao_de_11_player</a></div><div class="ttdeci">PlayerType game_mao_de_11_player(Game g)</div><div class="ttdoc">Retorna qual jogador está na mão de 11 (com 11 pontos).</div><div class="ttdef"><b>Definição</b> game.c:619</div></div>
+<div class="ttc" id="agame_8h_html_a1d4e128f77158aa4d56d97c38fb26a97"><div class="ttname"><a href="game_8h.html#a1d4e128f77158aa4d56d97c38fb26a97">game_is_over</a></div><div class="ttdeci">int game_is_over(Game g)</div><div class="ttdoc">Verifica se algum jogador atingiu a pontuação vencedora (GAME_WINNING_SCORE).</div><div class="ttdef"><b>Definição</b> game.c:487</div></div>
+<div class="ttc" id="agame_8h_html_a1d72f6b666ca8830edcaa4e13bdca7f6"><div class="ttname"><a href="game_8h.html#a1d72f6b666ca8830edcaa4e13bdca7f6">game_deal_cards</a></div><div class="ttdeci">int game_deal_cards(Game g)</div><div class="ttdoc">Embaralha e distribui 3 cartas para cada jogador para iniciar uma nova mão.</div><div class="ttdef"><b>Definição</b> game.c:245</div></div>
+<div class="ttc" id="agame_8h_html_a20918058f49107fb9755f5a4a89fb47e"><div class="ttname"><a href="game_8h.html#a20918058f49107fb9755f5a4a89fb47e">game_is_mao_de_11_pending</a></div><div class="ttdeci">int game_is_mao_de_11_pending(Game g)</div><div class="ttdoc">Indica se a mão de 11 aguarda decisão do jogador com 11 pontos.</div><div class="ttdef"><b>Definição</b> game.c:615</div></div>
+<div class="ttc" id="agame_8h_html_a295ac6e1eae583a2229569a77f0728f9"><div class="ttname"><a href="game_8h.html#a295ac6e1eae583a2229569a77f0728f9">game_respond_truco</a></div><div class="ttdeci">int game_respond_truco(Game g, TrucoDecision decision)</div><div class="ttdoc">Registra a resposta ao pedido de Truco pendente.</div><div class="ttdef"><b>Definição</b> game.c:543</div></div>
+<div class="ttc" id="agame_8h_html_a2ee37d3990c5976792ed2ad2f4461e75"><div class="ttname"><a href="game_8h.html#a2ee37d3990c5976792ed2ad2f4461e75">game_current_turn</a></div><div class="ttdeci">PlayerType game_current_turn(Game g)</div><div class="ttdoc">Retorna quem deve agir na jogada atual.</div><div class="ttdef"><b>Definição</b> game.c:662</div></div>
+<div class="ttc" id="agame_8h_html_a31ceec8681b625bff2b50ed4317503e0"><div class="ttname"><a href="game_8h.html#a31ceec8681b625bff2b50ed4317503e0">game_match_winner</a></div><div class="ttdeci">GameResult game_match_winner(Game g)</div><div class="ttdoc">Retorna o vencedor da partida completa, caso já tenha terminado.</div><div class="ttdef"><b>Definição</b> game.c:710</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6">GameResult</a></div><div class="ttdeci">GameResult</div><div class="ttdef"><b>Definição</b> game.h:21</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6a133e22da01b07e7ecdbaabebf6e6c3ac">GAME_DRAW</a></div><div class="ttdeci">@ GAME_DRAW</div><div class="ttdef"><b>Definição</b> game.h:23</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3">GAME_ERROR</a></div><div class="ttdeci">@ GAME_ERROR</div><div class="ttdef"><b>Definição</b> game.h:22</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6a932502ea7320c0a2588cb3aad39b51b4">GAME_HUMAN_WIN</a></div><div class="ttdeci">@ GAME_HUMAN_WIN</div><div class="ttdef"><b>Definição</b> game.h:24</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6a9d4ae55de7c68e69507055e370e4c9fd">GAME_BOT_WIN</a></div><div class="ttdeci">@ GAME_BOT_WIN</div><div class="ttdef"><b>Definição</b> game.h:25</div></div>
+<div class="ttc" id="agame_8h_html_a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c"><div class="ttname"><a href="game_8h.html#a41741953d704b743544ce6383c27c7c6af9f817dd7f1442165b5bc537665acc2c">GAME_PENDING</a></div><div class="ttdeci">@ GAME_PENDING</div><div class="ttdef"><b>Definição</b> game.h:26</div></div>
+<div class="ttc" id="agame_8h_html_a44a95490e34c1d71c4669cb3cb9a7bef"><div class="ttname"><a href="game_8h.html#a44a95490e34c1d71c4669cb3cb9a7bef">game_play_bot_card</a></div><div class="ttdeci">int game_play_bot_card(Game g, Card *played_out)</div><div class="ttdoc">Executa a jogada do bot usando sua heurística e o estado atual da mesa.</div><div class="ttdef"><b>Definição</b> game.c:362</div></div>
+<div class="ttc" id="agame_8h_html_a4abcfc0d4b5fdd07ebd80659cbc202df"><div class="ttname"><a href="game_8h.html#a4abcfc0d4b5fdd07ebd80659cbc202df">game_create</a></div><div class="ttdeci">Game game_create(const char *human_name)</div><div class="ttdoc">Cria uma nova instância de jogo com baralho, jogadores, mesa e histórico.</div><div class="ttdef"><b>Definição</b> game.c:146</div></div>
+<div class="ttc" id="agame_8h_html_a4adf65a5fcb4155c7b04453af950be12"><div class="ttname"><a href="game_8h.html#a4adf65a5fcb4155c7b04453af950be12">game_is_hand_over</a></div><div class="ttdeci">int game_is_hand_over(Game g)</div><div class="ttdoc">Indica se a mão atual já foi encerrada.</div><div class="ttdef"><b>Definição</b> game.c:696</div></div>
+<div class="ttc" id="agame_8h_html_a4ef317423cad1aea75ed754d4ddbb674"><div class="ttname"><a href="game_8h.html#a4ef317423cad1aea75ed754d4ddbb674">game_player</a></div><div class="ttdeci">Player game_player(Game g, PlayerType type)</div><div class="ttdoc">Retorna o objeto Player correspondente ao perfil informado.</div><div class="ttdef"><b>Definição</b> game.c:649</div></div>
+<div class="ttc" id="agame_8h_html_a64e611a31dcc7aef5575579d9d19456f"><div class="ttname"><a href="game_8h.html#a64e611a31dcc7aef5575579d9d19456f">game_request_truco</a></div><div class="ttdeci">int game_request_truco(Game g, PlayerType requester)</div><div class="ttdoc">Inicia um pedido de Truco ou aumento da aposta atual.</div><div class="ttdef"><b>Definição</b> game.c:524</div></div>
+<div class="ttc" id="agame_8h_html_a657ab542fa56248ee3f3bbc334d218c2"><div class="ttname"><a href="game_8h.html#a657ab542fa56248ee3f3bbc334d218c2">game_stake</a></div><div class="ttdeci">unsigned game_stake(Game g)</div><div class="ttdoc">Retorna o valor atualmente aceito em disputa na mão (1, 3, 6, 9 ou 12).</div><div class="ttdef"><b>Definição</b> game.c:676</div></div>
+<div class="ttc" id="agame_8h_html_a6a328868e844616a2d3ef0ca207e3564"><div class="ttname"><a href="game_8h.html#a6a328868e844616a2d3ef0ca207e3564">game_current_trick</a></div><div class="ttdeci">unsigned game_current_trick(Game g)</div><div class="ttdoc">Retorna o número da vaza atual (1 a 3).</div><div class="ttdef"><b>Definição</b> game.c:669</div></div>
+<div class="ttc" id="agame_8h_html_a6b1a27a8ec1cb150408653a8b326a97b"><div class="ttname"><a href="game_8h.html#a6b1a27a8ec1cb150408653a8b326a97b">game_hand_mode</a></div><div class="ttdeci">GameHandMode game_hand_mode(Game g)</div><div class="ttdoc">Retorna a modalidade da mão atual (normal, mão de 11 ou mão de ferro).</div><div class="ttdef"><b>Definição</b> game.c:608</div></div>
+<div class="ttc" id="agame_8h_html_a715b097a5317d13665ac3ac5216893f2"><div class="ttname"><a href="game_8h.html#a715b097a5317d13665ac3ac5216893f2">game_resolve_round</a></div><div class="ttdeci">GameResult game_resolve_round(Game g)</div><div class="ttdoc">Resolve a vaza atual quando ambos os jogadores colocaram uma carta na mesa.</div><div class="ttdef"><b>Definição</b> game.c:405</div></div>
+<div class="ttc" id="agame_8h_html_a72203cd391a2fe64988ed304be36571d"><div class="ttname"><a href="game_8h.html#a72203cd391a2fe64988ed304be36571d">game_can_request_truco</a></div><div class="ttdeci">int game_can_request_truco(Game g, PlayerType requester)</div><div class="ttdoc">Verifica se o jogador informado pode pedir Truco ou aumento no estado atual.</div><div class="ttdef"><b>Definição</b> game.c:505</div></div>
+<div class="ttc" id="agame_8h_html_a839e327f0fc4c1cb556cdac179fae109"><div class="ttname"><a href="game_8h.html#a839e327f0fc4c1cb556cdac179fae109">game_play_card</a></div><div class="ttdeci">int game_play_card(Game g, unsigned index)</div><div class="ttdoc">Joga a carta no índice informado da mão do jogador da vez para a mesa.</div><div class="ttdef"><b>Definição</b> game.c:310</div></div>
+<div class="ttc" id="agame_8h_html_a851ad817fedf8752df71f7e586e7ebb6"><div class="ttname"><a href="game_8h.html#a851ad817fedf8752df71f7e586e7ebb6">game_hand_winner</a></div><div class="ttdeci">GameResult game_hand_winner(Game g)</div><div class="ttdoc">Retorna o resultado final da última/atual mão.</div><div class="ttdef"><b>Definição</b> game.c:703</div></div>
+<div class="ttc" id="agame_8h_html_a8a0b491c3968f429d05fa13c4259c58b"><div class="ttname"><a href="game_8h.html#a8a0b491c3968f429d05fa13c4259c58b">game_bot_accepts_mao_de_11</a></div><div class="ttdeci">int game_bot_accepts_mao_de_11(Game g)</div><div class="ttdoc">Consulta a IA adaptativa do bot para decidir se aceita jogar a mão de 11.</div><div class="ttdef"><b>Definição</b> game.c:836</div></div>
+<div class="ttc" id="agame_8h_html_a8e06464339e01a85883d4213526a3c64"><div class="ttname"><a href="game_8h.html#a8e06464339e01a85883d4213526a3c64">game_pending_stake</a></div><div class="ttdeci">unsigned game_pending_stake(Game g)</div><div class="ttdoc">Retorna o valor proposto pelo pedido de Truco atualmente pendente.</div><div class="ttdef"><b>Definição</b> game.c:601</div></div>
+<div class="ttc" id="agame_8h_html_a9ddbd3a986ee176d8feed4610b72f552"><div class="ttname"><a href="game_8h.html#a9ddbd3a986ee176d8feed4610b72f552">game_destroy</a></div><div class="ttdeci">void game_destroy(Game g)</div><div class="ttdoc">Libera todos os recursos associados ao jogo.</div><div class="ttdef"><b>Definição</b> game.c:194</div></div>
+<div class="ttc" id="agame_8h_html_a9f8035d54359195309c125ddda232d1f"><div class="ttname"><a href="game_8h.html#a9f8035d54359195309c125ddda232d1f">game_tricks_won</a></div><div class="ttdeci">unsigned game_tricks_won(Game g, PlayerType type)</div><div class="ttdoc">Retorna quantas vazas o jogador especificado venceu na mão atual.</div><div class="ttdef"><b>Definição</b> game.c:683</div></div>
+<div class="ttc" id="agame_8h_html_aa55d8cfe7df3fb1bc7080fa351aa9021"><div class="ttname"><a href="game_8h.html#aa55d8cfe7df3fb1bc7080fa351aa9021">game_history_size</a></div><div class="ttdeci">unsigned game_history_size(Game g)</div><div class="ttdoc">Retorna a quantidade de jogadas registradas na pilha de histórico da partida.</div><div class="ttdef"><b>Definição</b> game.c:757</div></div>
+<div class="ttc" id="agame_8h_html_aa63a7e0dac3a12218cdbf382d365f14d"><div class="ttname"><a href="game_8h.html#aa63a7e0dac3a12218cdbf382d365f14d">game_next_stake</a></div><div class="ttdeci">unsigned game_next_stake(unsigned current_stake)</div><div class="ttdoc">Calcula o próximo valor na escada de apostas do Truco (1 -&gt; 3 -&gt; 6 -&gt; 9 -&gt; 12).</div><div class="ttdef"><b>Definição</b> game.c:495</div></div>
+<div class="ttc" id="agame_8h_html_aacd5a02e77014826f6330c775cb951ad"><div class="ttname"><a href="game_8h.html#aacd5a02e77014826f6330c775cb951ad">game_table_card</a></div><div class="ttdeci">const Card * game_table_card(Game g, unsigned index, PlayerType *owner_out)</div><div class="ttdoc">Consulta uma carta atualmente na mesa pelo índice (0 = primeira, 1 = segunda).</div><div class="ttdef"><b>Definição</b> game.c:730</div></div>
+<div class="ttc" id="agame_8h_html_ab3d581174ee090b21a99bda9dfd5bca4"><div class="ttname"><a href="game_8h.html#ab3d581174ee090b21a99bda9dfd5bca4">game_has_pending_truco</a></div><div class="ttdeci">int game_has_pending_truco(Game g)</div><div class="ttdoc">Indica se há um pedido de Truco aguardando resposta.</div><div class="ttdef"><b>Definição</b> game.c:590</div></div>
+<div class="ttc" id="agame_8h_html_ab8d6f9144e43d806b3c4ed0404a7db93"><div class="ttname"><a href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></div><div class="ttdeci">struct game * Game</div><div class="ttdef"><b>Definição</b> game.h:18</div></div>
+<div class="ttc" id="agame_8h_html_abf56424fe2272b96d7ddb215004b39b3"><div class="ttname"><a href="game_8h.html#abf56424fe2272b96d7ddb215004b39b3">game_table_size</a></div><div class="ttdeci">unsigned game_table_size(Game g)</div><div class="ttdoc">Retorna a quantidade de cartas atualmente sobre a mesa (0, 1 ou 2).</div><div class="ttdef"><b>Definição</b> game.c:723</div></div>
+<div class="ttc" id="agame_8h_html_ac3914a417bb131bdfee4eb3e1a9102c8"><div class="ttname"><a href="game_8h.html#ac3914a417bb131bdfee4eb3e1a9102c8">game_respond_mao_de_11</a></div><div class="ttdeci">int game_respond_mao_de_11(Game g, int accept)</div><div class="ttdoc">Registra a decisão na mão de 11 (jogar valendo 3 pontos ou correr).</div><div class="ttdef"><b>Definição</b> game.c:626</div></div>
+<div class="ttc" id="agame_8h_html_ac92fb248acd6fcb3118396dfc8c2b8ae"><div class="ttname"><a href="game_8h.html#ac92fb248acd6fcb3118396dfc8c2b8ae">game_resolve_hand</a></div><div class="ttdeci">GameResult game_resolve_hand(Game g)</div><div class="ttdoc">Avalia se a mão atual terminou e contabiliza os pontos em disputa ao vencedor.</div><div class="ttdef"><b>Definição</b> game.c:447</div></div>
+<div class="ttc" id="agame_8h_html_ad01c59e3bf8e0bc3d01f8dba4eda7240"><div class="ttname"><a href="game_8h.html#ad01c59e3bf8e0bc3d01f8dba4eda7240">game_bot_wants_truco</a></div><div class="ttdeci">int game_bot_wants_truco(Game g)</div><div class="ttdoc">Consulta a IA adaptativa do bot para saber se deseja pedir Truco ou aumento.</div><div class="ttdef"><b>Definição</b> game.c:798</div></div>
+<div class="ttc" id="agame_8h_html_ad199ca302dbaf44158839b49d693d52c"><div class="ttname"><a href="game_8h.html#ad199ca302dbaf44158839b49d693d52c">GameHandMode</a></div><div class="ttdeci">GameHandMode</div><div class="ttdef"><b>Definição</b> game.h:30</div></div>
+<div class="ttc" id="agame_8h_html_ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63"><div class="ttname"><a href="game_8h.html#ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63">HAND_MAO_DE_11</a></div><div class="ttdeci">@ HAND_MAO_DE_11</div><div class="ttdef"><b>Definição</b> game.h:32</div></div>
+<div class="ttc" id="agame_8h_html_ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1"><div class="ttname"><a href="game_8h.html#ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1">HAND_NORMAL</a></div><div class="ttdeci">@ HAND_NORMAL</div><div class="ttdef"><b>Definição</b> game.h:31</div></div>
+<div class="ttc" id="agame_8h_html_ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b"><div class="ttname"><a href="game_8h.html#ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b">HAND_MAO_DE_FERRO</a></div><div class="ttdeci">@ HAND_MAO_DE_FERRO</div><div class="ttdef"><b>Definição</b> game.h:33</div></div>
+<div class="ttc" id="agame_8h_html_ad3b4707dc7d2fe188adf92789533becf"><div class="ttname"><a href="game_8h.html#ad3b4707dc7d2fe188adf92789533becf">game_reset</a></div><div class="ttdeci">void game_reset(Game g)</div><div class="ttdoc">Reinicia placares, mãos, mesa e histórico para iniciar uma nova partida.</div><div class="ttdef"><b>Definição</b> game.c:210</div></div>
+<div class="ttc" id="agame_8h_html_af132cdd5a72f760145b1a2bff4d0037d"><div class="ttname"><a href="game_8h.html#af132cdd5a72f760145b1a2bff4d0037d">game_truco_requester</a></div><div class="ttdeci">PlayerType game_truco_requester(Game g)</div><div class="ttdoc">Retorna o autor do pedido de Truco atualmente pendente.</div><div class="ttdef"><b>Definição</b> game.c:594</div></div>
+<div class="ttc" id="aplayer_8h_html"><div class="ttname"><a href="player_8h.html">player.h</a></div><div class="ttdoc">Interface pública do TAD jogador (humano ou bot) no Truco.</div></div>
+<div class="ttc" id="aplayer_8h_html_a1f5f35b6c1c735f37ec35cf45dd3ed1c"><div class="ttname"><a href="player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c">TrucoDecision</a></div><div class="ttdeci">TrucoDecision</div><div class="ttdef"><b>Definição</b> player.h:20</div></div>
+<div class="ttc" id="aplayer_8h_html_aaa2c80b041c267ad5d031a4e1ae566a0"><div class="ttname"><a href="player_8h.html#aaa2c80b041c267ad5d031a4e1ae566a0">Player</a></div><div class="ttdeci">struct player * Player</div><div class="ttdef"><b>Definição</b> player.h:11</div></div>
+<div class="ttc" id="aplayer_8h_html_abe590f3c9109f404f003d5d7e4f0fccf"><div class="ttname"><a href="player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf">PlayerType</a></div><div class="ttdeci">PlayerType</div><div class="ttdef"><b>Definição</b> player.h:14</div></div>
+<div class="ttc" id="astructgame__history__entry_html"><div class="ttname"><a href="structgame__history__entry.html">game_history_entry</a></div><div class="ttdef"><b>Definição</b> game.h:37</div></div>
+<div class="ttc" id="astructgame__history__entry_html_a0df06aca0bbe2fdcf93919a5fa38abdf"><div class="ttname"><a href="structgame__history__entry.html#a0df06aca0bbe2fdcf93919a5fa38abdf">game_history_entry::player</a></div><div class="ttdeci">PlayerType player</div><div class="ttdef"><b>Definição</b> game.h:38</div></div>
+<div class="ttc" id="astructgame__history__entry_html_a6586f560f103e0c5950dcd3556030267"><div class="ttname"><a href="structgame__history__entry.html#a6586f560f103e0c5950dcd3556030267">game_history_entry::card</a></div><div class="ttdeci">Card card</div><div class="ttdef"><b>Definição</b> game.h:39</div></div>
+<div class="ttc" id="astructgame__history__entry_html_a9d58453cb8e8efb55f0fd3bcfd00c003"><div class="ttname"><a href="structgame__history__entry.html#a9d58453cb8e8efb55f0fd3bcfd00c003">game_history_entry::trick</a></div><div class="ttdeci">unsigned trick</div><div class="ttdef"><b>Definição</b> game.h:40</div></div>
+<div class="ttc" id="astructgame_html"><div class="ttname"><a href="structgame.html">game</a></div><div class="ttdef"><b>Definição</b> game.c:9</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="game_8h.html">game.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

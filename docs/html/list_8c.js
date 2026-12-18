@@ -2,9 +2,26 @@ var list_8c =
 [
     [ "node", "structnode.html", "structnode" ],
     [ "list", "structlist.html", "structlist" ],
+    [ "list_iter", "structlist__iter.html", "structlist__iter" ],
     [ "Node", "list_8c.html#ac09cf950484bd9550d14d602b0e5e7fb", null ],
+    [ "list_back", "list_8c.html#a6b31c21c4c82fc02dec33002d0dc64fc", null ],
     [ "list_create", "list_8c.html#a92bbfe84653d1fedb6e463414d7bb109", null ],
     [ "list_destroy", "list_8c.html#afb09d6d07cbb6e7ae2318a0aa4f6e875", null ],
+    [ "list_front", "list_8c.html#ae2300f3f009c841522aa8ab44e98c573", null ],
     [ "list_insert_begin", "list_8c.html#a05843a448edf2c8454dfdeda9542b847", null ],
-    [ "list_insert_end", "list_8c.html#a619923419ab426db37055e6105899eec", null ]
+    [ "list_insert_end", "list_8c.html#a619923419ab426db37055e6105899eec", null ],
+    [ "list_is_empty", "list_8c.html#a55c813ad270868da20c87d04e245d060", null ],
+    [ "list_iter_begin", "list_8c.html#a27b93c3178b7db90a5c247efe1d555c1", null ],
+    [ "list_iter_destroy", "list_8c.html#a652389f19bd182025555c4bb4b0f2c4a", null ],
+    [ "list_iter_end", "list_8c.html#adb51cb3be91e7a707a110e7b31e3b5e7", null ],
+    [ "list_iter_get", "list_8c.html#a9719fdae027381bf99ac9c7835ce8104", null ],
+    [ "list_iter_insert_after", "list_8c.html#aec2312907de9587903a456978cf959e0", null ],
+    [ "list_iter_insert_before", "list_8c.html#abeed873fd07265800d8aa965365e7986", null ],
+    [ "list_iter_is_valid", "list_8c.html#a0dd4f28be14f04d1802af5846cc5469b", null ],
+    [ "list_iter_next", "list_8c.html#a4be97ce576e6ef9d89fc6b41a5e324f9", null ],
+    [ "list_iter_prev", "list_8c.html#af4c2a8e73c31e610bd91f894c760f05d", null ],
+    [ "list_iter_remove", "list_8c.html#ac5184da61a29ab6645d7551d864a2e70", null ],
+    [ "list_remove_begin", "list_8c.html#a9d5189b7de702d4b939030d391e27879", null ],
+    [ "list_remove_end", "list_8c.html#a13f69d79db32fc3f67cc8e105fb5e88a", null ],
+    [ "list_size", "list_8c.html#acdc34d765f6aea486f2a81a314e640d8", null ]
 ];

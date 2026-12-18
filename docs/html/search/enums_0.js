@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['playertype_0',['PlayerType',['../player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf',1,'player.h']]]
+  ['bothandstyle_0',['BotHandStyle',['../bot__ai_8h.html#a78d18e7444b03f55a21671972294c09d',1,'bot_ai.h']]]
 ];

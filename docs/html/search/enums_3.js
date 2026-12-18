@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['trucodecision_0',['TrucoDecision',['../player_8h.html#a1f5f35b6c1c735f37ec35cf45dd3ed1c',1,'player.h']]]
+  ['rank_0',['Rank',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbed',1,'card.h']]]
 ];

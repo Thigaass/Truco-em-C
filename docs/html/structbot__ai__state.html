@@ -1,0 +1,369 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Truco em C: Referência da Estrutura bot_ai_state</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Truco em C
+   </div>
+   <div id="projectbrief">Jogo de Truco em C usando TADs Pilha e Lista Circular com Sentinela</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structbot__ai__state.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência da Estrutura bot_ai_state</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="bot__ai_8h_source.html">bot_ai.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de Dados</h2></td></tr>
+<tr class="memitem:a838dcf1afb9a6553c4d3eb84d94b62ec" id="r_a838dcf1afb9a6553c4d3eb84d94b62ec"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a838dcf1afb9a6553c4d3eb84d94b62ec">trick_index</a></td></tr>
+<tr class="memitem:ad32baa1a6dc29e3b97a557f72f6c1eac" id="r_ad32baa1a6dc29e3b97a557f72f6c1eac"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ad32baa1a6dc29e3b97a557f72f6c1eac">cards_on_table</a></td></tr>
+<tr class="memitem:a09c1986d2c2391976ae81630f765fff1" id="r_a09c1986d2c2391976ae81630f765fff1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a09c1986d2c2391976ae81630f765fff1">human_started_trick</a></td></tr>
+<tr class="memitem:aaf91f51a6c783b763c7dbb6ffe3b090c" id="r_aaf91f51a6c783b763c7dbb6ffe3b090c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aaf91f51a6c783b763c7dbb6ffe3b090c">table_card_value</a></td></tr>
+<tr class="memitem:a46a3b20855e230c7808b1263351670af" id="r_a46a3b20855e230c7808b1263351670af"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a46a3b20855e230c7808b1263351670af">bot_table_card_value</a></td></tr>
+<tr class="memitem:a3a38bf2d6f5845add23b0abaecdaa610" id="r_a3a38bf2d6f5845add23b0abaecdaa610"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a3a38bf2d6f5845add23b0abaecdaa610">human_tricks</a></td></tr>
+<tr class="memitem:ab76bc13b6388b12235987c51561f0080" id="r_ab76bc13b6388b12235987c51561f0080"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ab76bc13b6388b12235987c51561f0080">bot_tricks</a></td></tr>
+<tr class="memitem:ac6bffbe0e4846606585a79f56d24f57b" id="r_ac6bffbe0e4846606585a79f56d24f57b"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ac6bffbe0e4846606585a79f56d24f57b">draw_tricks</a></td></tr>
+<tr class="memitem:ad17f5a9ede22710f6c141aa1096b24a7" id="r_ad17f5a9ede22710f6c141aa1096b24a7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad17f5a9ede22710f6c141aa1096b24a7">first_trick_winner</a></td></tr>
+<tr class="memitem:aae99419bcc71649cecceb6f4c8e7dc09" id="r_aae99419bcc71649cecceb6f4c8e7dc09"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#aae99419bcc71649cecceb6f4c8e7dc09">human_score</a></td></tr>
+<tr class="memitem:ad8e2a5fda6e496e9095683630a2f6e6f" id="r_ad8e2a5fda6e496e9095683630a2f6e6f"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ad8e2a5fda6e496e9095683630a2f6e6f">bot_score</a></td></tr>
+<tr class="memitem:ac8f479ba94c70b17b85bb56caf94490e" id="r_ac8f479ba94c70b17b85bb56caf94490e"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ac8f479ba94c70b17b85bb56caf94490e">current_stake</a></td></tr>
+<tr class="memitem:a4b11ba5e14b0bf2369e1176f0a336fcb" id="r_a4b11ba5e14b0bf2369e1176f0a336fcb"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a4b11ba5e14b0bf2369e1176f0a336fcb">truco_level</a></td></tr>
+<tr class="memitem:a38a96ebde6f09908d289e9cd9db437c3" id="r_a38a96ebde6f09908d289e9cd9db437c3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a38a96ebde6f09908d289e9cd9db437c3">last_truco_caller</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Snapshot do estado atual da vaza, mão e placar usado nas decisões do bot. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Campos</h2>
+<a id="ad8e2a5fda6e496e9095683630a2f6e6f" name="ad8e2a5fda6e496e9095683630a2f6e6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8e2a5fda6e496e9095683630a2f6e6f">&#9670;&#160;</a></span>bot_score</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::bot_score</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pontuação atual do bot na partida </p>
+
+</div>
+</div>
+<a id="a46a3b20855e230c7808b1263351670af" name="a46a3b20855e230c7808b1263351670af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46a3b20855e230c7808b1263351670af">&#9670;&#160;</a></span>bot_table_card_value</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::bot_table_card_value</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Valor (1..14) da carta do bot na mesa, ou 0 </p>
+
+</div>
+</div>
+<a id="ab76bc13b6388b12235987c51561f0080" name="ab76bc13b6388b12235987c51561f0080"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab76bc13b6388b12235987c51561f0080">&#9670;&#160;</a></span>bot_tricks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::bot_tricks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Vazas vencidas pelo bot na mão atual </p>
+
+</div>
+</div>
+<a id="ad32baa1a6dc29e3b97a557f72f6c1eac" name="ad32baa1a6dc29e3b97a557f72f6c1eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad32baa1a6dc29e3b97a557f72f6c1eac">&#9670;&#160;</a></span>cards_on_table</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::cards_on_table</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Quantidade de cartas na mesa nesta vaza (0, 1 ou 2) </p>
+
+</div>
+</div>
+<a id="ac8f479ba94c70b17b85bb56caf94490e" name="ac8f479ba94c70b17b85bb56caf94490e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8f479ba94c70b17b85bb56caf94490e">&#9670;&#160;</a></span>current_stake</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::current_stake</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pontos em disputa na mão (1, 3, 6, 9 ou 12) </p>
+
+</div>
+</div>
+<a id="ac6bffbe0e4846606585a79f56d24f57b" name="ac6bffbe0e4846606585a79f56d24f57b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6bffbe0e4846606585a79f56d24f57b">&#9670;&#160;</a></span>draw_tricks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::draw_tricks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Vazas empatadas na mão atual </p>
+
+</div>
+</div>
+<a id="ad17f5a9ede22710f6c141aa1096b24a7" name="ad17f5a9ede22710f6c141aa1096b24a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad17f5a9ede22710f6c141aa1096b24a7">&#9670;&#160;</a></span>first_trick_winner</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::first_trick_winner</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Vencedor da 1ª vaza: 0 = empate/indefinido, 1 = humano, 2 = bot </p>
+
+</div>
+</div>
+<a id="aae99419bcc71649cecceb6f4c8e7dc09" name="aae99419bcc71649cecceb6f4c8e7dc09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae99419bcc71649cecceb6f4c8e7dc09">&#9670;&#160;</a></span>human_score</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::human_score</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pontuação atual do humano na partida </p>
+
+</div>
+</div>
+<a id="a09c1986d2c2391976ae81630f765fff1" name="a09c1986d2c2391976ae81630f765fff1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09c1986d2c2391976ae81630f765fff1">&#9670;&#160;</a></span>human_started_trick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::human_started_trick</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 se o humano abriu a vaza atual, 0 caso contrário </p>
+
+</div>
+</div>
+<a id="a3a38bf2d6f5845add23b0abaecdaa610" name="a3a38bf2d6f5845add23b0abaecdaa610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a38bf2d6f5845add23b0abaecdaa610">&#9670;&#160;</a></span>human_tricks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::human_tricks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Vazas vencidas pelo humano na mão atual </p>
+
+</div>
+</div>
+<a id="a38a96ebde6f09908d289e9cd9db437c3" name="a38a96ebde6f09908d289e9cd9db437c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38a96ebde6f09908d289e9cd9db437c3">&#9670;&#160;</a></span>last_truco_caller</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::last_truco_caller</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Último autor de pedido de truco: 0 = ninguém, 1 = humano, 2 = bot </p>
+
+</div>
+</div>
+<a id="aaf91f51a6c783b763c7dbb6ffe3b090c" name="aaf91f51a6c783b763c7dbb6ffe3b090c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf91f51a6c783b763c7dbb6ffe3b090c">&#9670;&#160;</a></span>table_card_value</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::table_card_value</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Valor (1..14) da carta do humano na mesa, ou 0 </p>
+
+</div>
+</div>
+<a id="a838dcf1afb9a6553c4d3eb84d94b62ec" name="a838dcf1afb9a6553c4d3eb84d94b62ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a838dcf1afb9a6553c4d3eb84d94b62ec">&#9670;&#160;</a></span>trick_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::trick_index</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Índice 0-based da vaza atual (0, 1 ou 2) </p>
+
+</div>
+</div>
+<a id="a4b11ba5e14b0bf2369e1176f0a336fcb" name="a4b11ba5e14b0bf2369e1176f0a336fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b11ba5e14b0bf2369e1176f0a336fcb">&#9670;&#160;</a></span>truco_level</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned bot_ai_state::truco_level</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Nível atual de truco (0 = normal, 1 = truco, 2 = 6, 3 = 9, 4 = 12) </p>
+
+</div>
+</div>
+<hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>include/<a class="el" href="bot__ai_8h_source.html">bot_ai.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structbot__ai__state.html">bot_ai_state</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

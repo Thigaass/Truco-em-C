@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['rank_0',['Rank',['../card_8h.html#adf74d53cd68bbef55ba510b266ecbbed',1,'card.h']]]
+  ['gamehandmode_0',['GameHandMode',['../game_8h.html#ad199ca302dbaf44158839b49d693d52c',1,'game.h']]],
+  ['gameresult_1',['GameResult',['../game_8h.html#a41741953d704b743544ce6383c27c7c6',1,'game.h']]]
 ];

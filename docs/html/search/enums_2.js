@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['suit_0',['Suit',['../card_8h.html#af78e1c8ea5e6837b6ab9452a1e435e4e',1,'card.h']]]
+  ['playertype_0',['PlayerType',['../player_8h.html#abe590f3c9109f404f003d5d7e4f0fccf',1,'player.h']]]
 ];

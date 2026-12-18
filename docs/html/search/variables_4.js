@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rank_0',['rank',['../structcard.html#a80af118cafe3bbdc3b03ab3bd48f300f',1,'card']]]
+  ['estilo_5fmao_0',['estilo_mao',['../structbot__ai.html#a0cf3687bcde8943331740429bdd1c816',1,'bot_ai']]]
 ];

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Truco em C: Referência do Arquivo stack.c</title>
+<title>Truco em C: Referência do Arquivo src/stack.c</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -137,6 +137,8 @@ Funções</h2></td></tr>
 <tr class="memdesc:a0d12098ff854049f280247a10c9fc25c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta o topo sem removê-lo.  <br /></td></tr>
 <tr class="memitem:ae94c69505d8f2f9131a7b2f4f8a3b92a" id="r_ae94c69505d8f2f9131a7b2f4f8a3b92a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae94c69505d8f2f9131a7b2f4f8a3b92a">stack_is_empty</a> (<a class="el" href="stack_8h.html#a4f124c8a71aa1a23888b94247f1a7190">Stack</a> s)</td></tr>
 <tr class="memdesc:ae94c69505d8f2f9131a7b2f4f8a3b92a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se a pilha está vazia.  <br /></td></tr>
+<tr class="memitem:a4163cce6ca6afe557d3fdacb03328bec" id="r_a4163cce6ca6afe557d3fdacb03328bec"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a4163cce6ca6afe557d3fdacb03328bec">stack_size</a> (<a class="el" href="stack_8h.html#a4f124c8a71aa1a23888b94247f1a7190">Stack</a> s)</td></tr>
+<tr class="memdesc:a4163cce6ca6afe557d3fdacb03328bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de elementos atualmente na pilha.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
 <a id="a770d308c31934341c11fa05f4549e1ce" name="a770d308c31934341c11fa05f4549e1ce"></a>
@@ -287,6 +289,32 @@ Funções</h2></td></tr>
 
 </div>
 </div>
+<a id="a4163cce6ca6afe557d3fdacb03328bec" name="a4163cce6ca6afe557d3fdacb03328bec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4163cce6ca6afe557d3fdacb03328bec">&#9670;&#160;</a></span>stack_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned stack_size </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="stack_8h.html#a4f124c8a71aa1a23888b94247f1a7190">Stack</a></td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de elementos atualmente na pilha. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>Pilha. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Número de elementos, ou 0 se s for NULL. </dd></dl>
+
+</div>
+</div>
 <a id="a0d12098ff854049f280247a10c9fc25c" name="a0d12098ff854049f280247a10c9fc25c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d12098ff854049f280247a10c9fc25c">&#9670;&#160;</a></span>stack_top()</h2>
 
@@ -331,7 +359,7 @@ Funções</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="stack_8c.html">stack.c</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="stack_8c.html">stack.c</a></li>
     <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

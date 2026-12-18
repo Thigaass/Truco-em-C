@@ -1,0 +1,28 @@
+var structgame =
+[
+    [ "autor_truco_pendente", "structgame.html#af2083fb6952dbb34971b2dea442603cd", null ],
+    [ "baralho", "structgame.html#a8e055b8bb9ca7ae7f5c2f9981fc93029", null ],
+    [ "cartas_na_mesa", "structgame.html#a9e80545fbed6388dbf65b072fd2c6908", null ],
+    [ "computador", "structgame.html#a50e6da5a108e05248bea27cc2d9c6ce7", null ],
+    [ "historico_de_jogadas", "structgame.html#aedaa936aedcc15bc7ed1ebeeaf96c76b", null ],
+    [ "ia_bot", "structgame.html#a76c1081f51880e0b124b8099d61acb7d", null ],
+    [ "jogador_humano", "structgame.html#a69332b0f372afa820b8c3bb8650e6ca2", null ],
+    [ "jogador_mao_de_11", "structgame.html#a7499eb5cd0e8839f33a7b37617682028", null ],
+    [ "mao_de_11_pendente", "structgame.html#acfdfdbee3b239dda2b88eb319bb2026a", null ],
+    [ "mao_finalizada", "structgame.html#a90cdc03f606c5d0545f981c4f7cb5d32", null ],
+    [ "modo_mao", "structgame.html#a4563b66d3f17fe5974a12fd2de0500d7", null ],
+    [ "possui_ultimo_truco", "structgame.html#a8a8af6753cac24c99a92140b23c13dc4", null ],
+    [ "primeiro_na_mesa", "structgame.html#a53a61892a084581696ca7e0c7916b62e", null ],
+    [ "proximo_a_abrir_mao", "structgame.html#af0dec193141dabfab0e2b6ccf78cd049", null ],
+    [ "quem_joga", "structgame.html#a1af15ac29f4ea58c3f0afe033374016c", null ],
+    [ "truco_pendente", "structgame.html#aeb8a06772f13654075a98d53854afadb", null ],
+    [ "ultimo_que_trucou", "structgame.html#a95117dccf43fff24bc973304ab50b5e1", null ],
+    [ "valor_mao", "structgame.html#aaada33981e685aab88dcb605c197fc37", null ],
+    [ "valor_truco_pendente", "structgame.html#af71fdd42d0d73c8dd84b8b773ab7f4e4", null ],
+    [ "vaza_atual", "structgame.html#adba30fc18ae0e9ccebc8697642bcd88f", null ],
+    [ "vazas_empatadas", "structgame.html#a30d8d172fce21e0f89a23d0a2d839dbc", null ],
+    [ "vazas_vencidas_computador", "structgame.html#a9026635fa959b9008b12379ff47cc433", null ],
+    [ "vazas_vencidas_humano", "structgame.html#aa5d798afd693bacef101af6c8c977cec", null ],
+    [ "vencedor_mao", "structgame.html#a1011d0b423170e9f74ba9a40126aaafa", null ],
+    [ "vencedor_primeira_vaza", "structgame.html#a06c6d9c3cd1efa5b50854c501a583020", null ]
+];
