@@ -35,6 +35,9 @@ typedef struct bot_ai_state {
     unsigned current_stake;   /**< Pontos em disputa na mão (1, 3, 6, 9 ou 12) */
     unsigned truco_level;     /**< Nível atual de truco (0 = normal, 1 = truco, 2 = 6, 3 = 9, 4 = 12) */
     int last_truco_caller;    /**< Último autor de pedido de truco: 0 = ninguém, 1 = humano, 2 = bot */
+    int bot_already_played;   /**< 1 se este bot já jogou carta na vaza atual, 0 caso contrário */
+    int has_pending_opponents; /**< 1 se ainda há adversário por jogar nesta vaza (modo 4J) */
+    int has_pending_ally;     /**< 1 se o parceiro ainda vai jogar nesta vaza (modo 4J) */
 } BotAIState;
 
 /**

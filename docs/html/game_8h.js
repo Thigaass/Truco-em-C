@@ -2,6 +2,7 @@ var game_8h =
 [
     [ "game_history_entry", "structgame__history__entry.html", "structgame__history__entry" ],
     [ "GAME_HAND_SIZE", "game_8h.html#a4eacd92024fd2cd9aff4bec4d10616c4", null ],
+    [ "GAME_MAX_PLAYERS", "game_8h.html#a52b08d4bb72d9eb21423bd1bb636f167", null ],
     [ "GAME_WINNING_SCORE", "game_8h.html#ada86c854d45a377cc782fe796401e4db", null ],
     [ "Game", "game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93", null ],
     [ "GameHistoryEntry", "game_8h.html#a0941298bd0c9661bc53660cb5614c3f0", null ],
@@ -9,6 +10,10 @@ var game_8h =
       [ "HAND_NORMAL", "game_8h.html#ad199ca302dbaf44158839b49d693d52ca3d386ad9b79141dd498519766f796ce1", null ],
       [ "HAND_MAO_DE_11", "game_8h.html#ad199ca302dbaf44158839b49d693d52ca079cc75b59c0124e2e463a602bca4a63", null ],
       [ "HAND_MAO_DE_FERRO", "game_8h.html#ad199ca302dbaf44158839b49d693d52cace11d1cd32b6e64e0a5038a3f9e5687b", null ]
+    ] ],
+    [ "GameMode", "game_8h.html#aaf5ef5a17b53e9997c837b07015589de", [
+      [ "GAME_MODE_2P", "game_8h.html#aaf5ef5a17b53e9997c837b07015589deaabd569d6c4d82afeecc8a337466d42c1", null ],
+      [ "GAME_MODE_4P", "game_8h.html#aaf5ef5a17b53e9997c837b07015589dea8ad847b608ab604dba36d5c744831c51", null ]
     ] ],
     [ "GameResult", "game_8h.html#a41741953d704b743544ce6383c27c7c6", [
       [ "GAME_ERROR", "game_8h.html#a41741953d704b743544ce6383c27c7c6a1bf8501eb33c51cd95628210eb7b43e3", null ],
@@ -22,6 +27,8 @@ var game_8h =
     [ "game_bot_wants_truco", "game_8h.html#ad01c59e3bf8e0bc3d01f8dba4eda7240", null ],
     [ "game_can_request_truco", "game_8h.html#a72203cd391a2fe64988ed304be36571d", null ],
     [ "game_create", "game_8h.html#a4abcfc0d4b5fdd07ebd80659cbc202df", null ],
+    [ "game_create_with_mode", "game_8h.html#abcc80457c32a2a998f5b5845dcd12c3d", null ],
+    [ "game_current_seat", "game_8h.html#a873c39cf016fe6f4967ab89c45252c29", null ],
     [ "game_current_trick", "game_8h.html#a6a328868e844616a2d3ef0ca207e3564", null ],
     [ "game_current_turn", "game_8h.html#a2ee37d3990c5976792ed2ad2f4461e75", null ],
     [ "game_deal_cards", "game_8h.html#a1d72f6b666ca8830edcaa4e13bdca7f6", null ],
@@ -34,13 +41,18 @@ var game_8h =
     [ "game_is_hand_over", "game_8h.html#a4adf65a5fcb4155c7b04453af950be12", null ],
     [ "game_is_mao_de_11_pending", "game_8h.html#a20918058f49107fb9755f5a4a89fb47e", null ],
     [ "game_is_over", "game_8h.html#a1d4e128f77158aa4d56d97c38fb26a97", null ],
+    [ "game_is_seat_human", "game_8h.html#ae68c9d7c50d75fca8936c956699a8c0a", null ],
     [ "game_mao_de_11_player", "game_8h.html#a1c7c8ad324f67f509cfd6bc157604f1d", null ],
     [ "game_match_winner", "game_8h.html#a31ceec8681b625bff2b50ed4317503e0", null ],
+    [ "game_mode", "game_8h.html#a39eb36515a1bcf6ac9d399f031c706c1", null ],
     [ "game_next_stake", "game_8h.html#aa63a7e0dac3a12218cdbf382d365f14d", null ],
+    [ "game_num_players", "game_8h.html#a5894235b2cf57d7d00159f9e71423cf8", null ],
     [ "game_pending_stake", "game_8h.html#a8e06464339e01a85883d4213526a3c64", null ],
     [ "game_play_bot_card", "game_8h.html#a44a95490e34c1d71c4669cb3cb9a7bef", null ],
     [ "game_play_card", "game_8h.html#a839e327f0fc4c1cb556cdac179fae109", null ],
     [ "game_player", "game_8h.html#a4ef317423cad1aea75ed754d4ddbb674", null ],
+    [ "game_player_at", "game_8h.html#a7a70879edbeeec7ff20cb729119e1c67", null ],
+    [ "game_player_team", "game_8h.html#a23231596268226ee5476d4dfe5818da1", null ],
     [ "game_request_truco", "game_8h.html#a64e611a31dcc7aef5575579d9d19456f", null ],
     [ "game_reset", "game_8h.html#ad3b4707dc7d2fe188adf92789533becf", null ],
     [ "game_resolve_hand", "game_8h.html#ac92fb248acd6fcb3118396dfc8c2b8ae", null ],
@@ -49,7 +61,10 @@ var game_8h =
     [ "game_respond_truco", "game_8h.html#a295ac6e1eae583a2229569a77f0728f9", null ],
     [ "game_stake", "game_8h.html#a657ab542fa56248ee3f3bbc334d218c2", null ],
     [ "game_table_card", "game_8h.html#aacd5a02e77014826f6330c775cb951ad", null ],
+    [ "game_table_card_at", "game_8h.html#aa5d73f98cf69fefca904d30fa1cc61ea", null ],
     [ "game_table_size", "game_8h.html#abf56424fe2272b96d7ddb215004b39b3", null ],
+    [ "game_team_score", "game_8h.html#a6d296dbf9641f36349c8c4ef1cb108e2", null ],
     [ "game_tricks_won", "game_8h.html#a9f8035d54359195309c125ddda232d1f", null ],
-    [ "game_truco_requester", "game_8h.html#af132cdd5a72f760145b1a2bff4d0037d", null ]
+    [ "game_truco_requester", "game_8h.html#af132cdd5a72f760145b1a2bff4d0037d", null ],
+    [ "game_truco_requester_seat", "game_8h.html#a3d673b7665ce4d281bedd0eafa3d3a48", null ]
 ];

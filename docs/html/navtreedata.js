@@ -27,8 +27,13 @@ var NAVTREE =
   [ "Truco em C", "index.html", [
     [ "Estrutura do projeto", "index.html#autotoc_md1", null ],
     [ "Compilação e execução", "index.html#autotoc_md2", null ],
-    [ "Documentação", "index.html#autotoc_md3", null ],
-    [ "Integrantes", "index.html#autotoc_md4", null ],
+    [ "Como utilizar / Jogar", "index.html#autotoc_md3", [
+      [ "Menu principal", "index.html#autotoc_md4", null ],
+      [ "Controles durante a partida", "index.html#autotoc_md5", null ],
+      [ "Regras resumidas", "index.html#autotoc_md6", null ]
+    ] ],
+    [ "Documentação", "index.html#autotoc_md7", null ],
+    [ "Integrantes", "index.html#autotoc_md8", null ],
     [ "Estruturas de dados", "annotated.html", [
       [ "Estruturas de Dados", "annotated.html", "annotated_dup" ],
       [ "Índice das Estruturas de Dados", "classes.html", null ],
@@ -54,7 +59,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"list_8c.html#ae2300f3f009c841522aa8ab44e98c573"
+"globals_type.html",
+"ui_8h.html#a170fc94613ecde8a685ffd0536c61df4"
 ];
 
 const SYNCONMSG = 'clique para desativar a sincronização do painel';

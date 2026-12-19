@@ -32,6 +32,7 @@ struct game {
     unsigned valor_truco_pendente;
     int possui_ultimo_truco;
     PlayerType ultimo_que_trucou;
+    unsigned ultimo_bot_respondedor_seat;
     GameHandMode modo_mao;
     int mao_de_11_pendente;
     PlayerType jogador_mao_de_11;
@@ -177,6 +178,30 @@ static void fill_bot_ai_state(Game g, unsigned bot_seat, BotAIState *st,
     st->table_card_value = table_val;
     st->bot_table_card_value = bot_table_val;
 
+    int played_mask[GAME_MAX_PLAYERS] = {0};
+    for (unsigned i = 0; i < table_size && i < g->num_jogadores; i++) {
+        unsigned owner_seat = g->mesa_donos[i];
+        if (owner_seat < g->num_jogadores) {
+            played_mask[owner_seat] = 1;
+        }
+    }
+
+    int has_pending_opponents = 0;
+    int has_pending_ally = 0;
+    for (unsigned s = 0; s < g->num_jogadores; s++) {
+        if (s == bot_seat || played_mask[s]) {
+            continue;
+        }
+        if (seat_team(s) == bot_team) {
+            has_pending_ally = 1;
+        } else {
+            has_pending_opponents = 1;
+        }
+    }
+    st->bot_already_played = (bot_seat < g->num_jogadores) ? played_mask[bot_seat] : 0;
+    st->has_pending_opponents = has_pending_opponents;
+    st->has_pending_ally = has_pending_ally;
+
     if (bot_team == 1u) {
         st->human_tricks = g->vazas_vencidas_humano;
         st->bot_tricks = g->vazas_vencidas_computador;
@@ -310,6 +335,7 @@ Game game_create_with_mode(const char *human_name, GameMode mode) {
     g->valor_truco_pendente = 0;
     g->possui_ultimo_truco = 0;
     g->ultimo_que_trucou = PLAYER_HUMAN;
+    g->ultimo_bot_respondedor_seat = 1u;
     g->modo_mao = HAND_NORMAL;
     g->mao_de_11_pendente = 0;
     g->jogador_mao_de_11 = PLAYER_HUMAN;
@@ -375,6 +401,7 @@ void game_reset(Game g) {
     g->valor_truco_pendente = 0;
     g->possui_ultimo_truco = 0;
     g->ultimo_que_trucou = PLAYER_HUMAN;
+    g->ultimo_bot_respondedor_seat = 1u;
     g->modo_mao = HAND_NORMAL;
     g->mao_de_11_pendente = 0;
     g->jogador_mao_de_11 = PLAYER_HUMAN;
@@ -418,6 +445,7 @@ int game_deal_cards(Game g) {
     g->truco_pendente = 0;
     g->valor_truco_pendente = 0;
     g->possui_ultimo_truco = 0;
+    g->ultimo_bot_respondedor_seat = 1u;
 
     for (unsigned b = 1; b < g->num_jogadores; b++) {
         bot_ai_start_new_hand(g->ias_bots[b]);
@@ -537,7 +565,7 @@ int game_play_bot_card(Game g, Card *played_out) {
 
         if (g->num_jogadores == GAME_MODE_4P &&
             max_ally > 0 && max_ally > max_opp &&
-            (table_size == g->num_jogadores - 1u || max_ally >= 11)) {
+            (table_size == g->num_jogadores - 1u || max_ally >= 10)) {
             int min_val = bot_values[0];
             index = 0;
             for (unsigned i = 1; i < count; i++) {
@@ -547,6 +575,9 @@ int game_play_bot_card(Game g, Card *played_out) {
                 }
             }
         } else {
+            if (g->num_jogadores == GAME_MODE_4P && max_ally > max_opp) {
+                st.table_card_value = max_ally;
+            }
             index = bot_ai_choose_card_index(g->ias_bots[bot_seat], bot_values, count, &st);
         }
     }
@@ -777,7 +808,14 @@ int game_respond_truco(Game g, TrucoDecision decision) {
         g->possui_ultimo_truco = 1;
         g->ultimo_que_trucou = g->autor_truco_pendente;
         g->autor_truco_pendente = other_player(g->autor_truco_pendente);
-        g->autor_truco_seat = (g->autor_truco_pendente == PLAYER_HUMAN) ? 0u : 1u;
+        if (g->autor_truco_pendente == PLAYER_HUMAN) {
+            g->autor_truco_seat = 0u;
+        } else if (g->ultimo_bot_respondedor_seat < g->num_jogadores &&
+                   seat_team(g->ultimo_bot_respondedor_seat) == 1u) {
+            g->autor_truco_seat = g->ultimo_bot_respondedor_seat;
+        } else {
+            g->autor_truco_seat = 1u;
+        }
         g->valor_truco_pendente = next;
         notify_opposing_bots_truco(g, g->autor_truco_pendente);
         return 1;
@@ -1102,12 +1140,13 @@ TrucoDecision game_bot_respond_truco(Game g) {
         int bot_values[GAME_HAND_SIZE];
         unsigned count = 0;
         fill_bot_ai_state(g, b, &st, bot_values, &count, NULL, NULL);
-        if (count == 0) {
+        if (count == 0 && st.bot_table_card_value <= 0) {
             continue;
         }
         TrucoDecision dec = bot_ai_decide_truco_response(
             g->ias_bots[b], bot_values, count, &st, next_level);
         if (dec == TRUCO_RAISE && can_raise) {
+            g->ultimo_bot_respondedor_seat = b;
             return TRUCO_RAISE;
         }
         if (dec == TRUCO_ACCEPT || dec == TRUCO_RAISE) {

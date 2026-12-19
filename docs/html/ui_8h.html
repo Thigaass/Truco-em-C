@@ -133,6 +133,8 @@ Funções</h2></td></tr>
 <tr class="memdesc:a315c3945a8314ef9c12faebd7293efd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe um resumo das regras e manilhas do Truco Mineiro adotadas.  <br /></td></tr>
 <tr class="memitem:a682d57fb0faab19ae3d1523cd88ae212" id="r_a682d57fb0faab19ae3d1523cd88ae212"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a682d57fb0faab19ae3d1523cd88ae212">ui_print_scoreboard</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
 <tr class="memdesc:a682d57fb0faab19ae3d1523cd88ae212"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o placar atual da partida entre humano e bot.  <br /></td></tr>
+<tr class="memitem:ae94a78c02109a5bc55b1f7589c1d2b8a" id="r_ae94a78c02109a5bc55b1f7589c1d2b8a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae94a78c02109a5bc55b1f7589c1d2b8a">ui_print_table</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:ae94a78c02109a5bc55b1f7589c1d2b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe a mesa visual com todas as cartas jogadas na vaza atual.  <br /></td></tr>
 <tr class="memitem:a386b4bea6e1b6a77f97c662c6b510248" id="r_a386b4bea6e1b6a77f97c662c6b510248"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a386b4bea6e1b6a77f97c662c6b510248">ui_print_hand_state</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
 <tr class="memdesc:a386b4bea6e1b6a77f97c662c6b510248"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o estado completo da mão atual (placar, vaza, aposta, mesa e cartas).  <br /></td></tr>
 <tr class="memitem:a68c7566051603a4e89c301c352131b85" id="r_a68c7566051603a4e89c301c352131b85"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a68c7566051603a4e89c301c352131b85">ui_prompt_mao_de_11</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
@@ -439,6 +441,31 @@ Funções</h2></td></tr>
 
 </div>
 </div>
+<a id="ae94a78c02109a5bc55b1f7589c1d2b8a" name="ae94a78c02109a5bc55b1f7589c1d2b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae94a78c02109a5bc55b1f7589c1d2b8a">&#9670;&#160;</a></span>ui_print_table()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_table </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe a mesa visual com todas as cartas jogadas na vaza atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ad901b13aa564dc43bac68084c744a216" name="ad901b13aa564dc43bac68084c744a216"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad901b13aa564dc43bac68084c744a216">&#9670;&#160;</a></span>ui_prompt_human_action()</h2>
 
@@ -518,7 +545,7 @@ Funções</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Exibe o menu principal e lê a opção escolhida pelo usuário. </p>
-<dl class="section return"><dt>Retorna</dt><dd>1 (Nova partida), 2 (Ver regras), 0 (Sair ou EOF). </dd></dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 (Mesa 2 jogadores), 2 (Mesa 4 jogadores), 3 (Ver regras), 0 (Sair ou EOF). </dd></dl>
 
 </div>
 </div>

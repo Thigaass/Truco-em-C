@@ -689,6 +689,141 @@ static int test_game_4p_mao_de_11_and_ferro(void) {
     return 1;
 }
 
+static int test_game_vaza3_truco_after_bot_played(void) {
+    srand(21);
+    Game g = game_create("Jogador");
+    TEST_ASSERT(g != NULL);
+
+    /* 2P forte: Vaza 3 com Zap ja na mesa e mao do bot vazia -> deve aumentar */
+    TEST_ASSERT(setup_fixed_hand(g,
+                                 RANK_3, SUIT_CLUBS,    RANK_4, SUIT_HEARTS,   RANK_4, SUIT_DIAMONDS,
+                                 RANK_4, SUIT_SPADES,   RANK_2, SUIT_CLUBS,    RANK_4, SUIT_CLUBS));
+    TEST_ASSERT(play_trick_human_first(g, 0, 0, GAME_HUMAN_WIN));
+    TEST_ASSERT(game_resolve_hand(g) == GAME_PENDING);
+    TEST_ASSERT(play_trick_human_first(g, 0, 0, GAME_BOT_WIN));
+    TEST_ASSERT(game_resolve_hand(g) == GAME_PENDING);
+    TEST_ASSERT(game_current_turn(g) == PLAYER_BOT);
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* Bot abre Vaza 3 com Zap (fica com 0 cartas) */
+    TEST_ASSERT(player_hand_size(game_player(g, PLAYER_BOT)) == 0);
+    TEST_ASSERT(game_request_truco(g, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_bot_respond_truco(g) == TRUCO_RAISE);
+
+    /* 2P fraca: Vaza 3 com 4 de Ouros na mesa e mao vazia -> deve correr (0x0) */
+    game_reset(g);
+    TEST_ASSERT(setup_fixed_hand(g,
+                                 RANK_3, SUIT_CLUBS,    RANK_4, SUIT_HEARTS,   RANK_7, SUIT_HEARTS,
+                                 RANK_4, SUIT_SPADES,   RANK_2, SUIT_CLUBS,    RANK_4, SUIT_DIAMONDS));
+    TEST_ASSERT(play_trick_human_first(g, 0, 0, GAME_HUMAN_WIN));
+    TEST_ASSERT(game_resolve_hand(g) == GAME_PENDING);
+    TEST_ASSERT(play_trick_human_first(g, 0, 0, GAME_BOT_WIN));
+    TEST_ASSERT(game_resolve_hand(g) == GAME_PENDING);
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* Bot abre Vaza 3 com 4 de Ouros */
+    TEST_ASSERT(player_hand_size(game_player(g, PLAYER_BOT)) == 0);
+    TEST_ASSERT(game_request_truco(g, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_bot_respond_truco(g) == TRUCO_FOLD);
+    game_destroy(g);
+
+    /* 4P Vaza 3: todos os bots ja jogaram (mao vazia), Dupla 2 tem Zap na mesa */
+    Game g4 = game_create_with_mode("Jogador", GAME_MODE_4P);
+    TEST_ASSERT(g4 != NULL);
+    TEST_ASSERT(game_deal_cards(g4) == 1);
+    TEST_ASSERT(set_seat_hand(g4, 0, RANK_3, SUIT_CLUBS,    RANK_4, SUIT_HEARTS,   RANK_4, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g4, 1, RANK_4, SUIT_SPADES,   RANK_2, SUIT_CLUBS,    RANK_4, SUIT_CLUBS));
+    TEST_ASSERT(set_seat_hand(g4, 2, RANK_5, SUIT_DIAMONDS, RANK_5, SUIT_HEARTS,   RANK_7, SUIT_HEARTS));
+    TEST_ASSERT(set_seat_hand(g4, 3, RANK_6, SUIT_DIAMONDS, RANK_6, SUIT_HEARTS,   RANK_5, SUIT_SPADES));
+
+    /* Vaza 1: Dupla 1 vence (seat 0: 3C) */
+    for (int s = 0; s < 4; s++) {
+        TEST_ASSERT(game_play_card(g4, 0) == 1);
+    }
+    TEST_ASSERT(game_resolve_round(g4) == GAME_HUMAN_WIN);
+    TEST_ASSERT(game_resolve_hand(g4) == GAME_PENDING);
+
+    /* Vaza 2: Dupla 2 vence (seat 1: 2C), seat 1 abre a Vaza 3 */
+    for (int s = 0; s < 4; s++) {
+        TEST_ASSERT(game_play_card(g4, 0) == 1);
+    }
+    TEST_ASSERT(game_resolve_round(g4) == GAME_BOT_WIN);
+    TEST_ASSERT(game_resolve_hand(g4) == GAME_PENDING);
+    TEST_ASSERT(game_current_seat(g4) == 1);
+
+    /* Vaza 3: seat 1 (Zap), seat 2 (7H), seat 3 (5S) jogam; humano (seat 0) truca por ultimo */
+    TEST_ASSERT(game_play_card(g4, 0) == 1);
+    TEST_ASSERT(game_play_card(g4, 0) == 1);
+    TEST_ASSERT(game_play_card(g4, 0) == 1);
+    TEST_ASSERT(game_current_seat(g4) == 0);
+    TEST_ASSERT(player_hand_size(game_player_at(g4, 1)) == 0);
+    TEST_ASSERT(player_hand_size(game_player_at(g4, 3)) == 0);
+    TEST_ASSERT(game_request_truco(g4, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_bot_respond_truco(g4) == TRUCO_RAISE);
+
+    game_destroy(g4);
+    return 1;
+}
+
+static int test_game_4p_ai_edge_cases(void) {
+    srand(22);
+
+    /* Nao deve reportar vitoria garantida se ainda ha adversario por jogar */
+    BotAI ai = bot_ai_create();
+    TEST_ASSERT(ai != NULL);
+    bot_ai_start_new_hand(ai);
+    BotAIState st = {
+        .trick_index = 1,
+        .cards_on_table = 1,
+        .human_started_trick = 1,
+        .table_card_value = 1,
+        .bot_table_card_value = 0,
+        .human_tricks = 0,
+        .bot_tricks = 1,
+        .draw_tricks = 0,
+        .first_trick_winner = 2,
+        .human_score = 0,
+        .bot_score = 0,
+        .current_stake = 1,
+        .truco_level = 0,
+        .last_truco_caller = 0,
+        .bot_already_played = 0,
+        .has_pending_opponents = 1,
+        .has_pending_ally = 0
+    };
+    int bot_vals[2] = {2, 3};
+    TEST_ASSERT(bot_ai_evaluate_hand(ai, bot_vals, 2, &st) < 0.90f);
+    bot_ai_destroy(ai);
+
+    /* Parceiro descarta carta mais fraca quando aliado ja lidera com um 3 */
+    Game g = game_create_with_mode("Jogador", GAME_MODE_4P);
+    TEST_ASSERT(g != NULL);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_3, SUIT_CLUBS,    RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_4, SUIT_DIAMONDS, RANK_5, SUIT_HEARTS,   RANK_6, SUIT_HEARTS));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_7, SUIT_HEARTS,   RANK_4, SUIT_HEARTS,   RANK_A, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_3, SUIT_DIAMONDS, RANK_2, SUIT_CLUBS,    RANK_K, SUIT_CLUBS));
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0: 3C */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 1: 4D */
+    TEST_ASSERT(game_current_seat(g) == 2);
+    Card partner_card;
+    TEST_ASSERT(game_play_bot_card(g, &partner_card) == 1);
+    TEST_ASSERT(partner_card.rank == RANK_4 && partner_card.suit == SUIT_HEARTS);
+
+    /* Atribuicao exata do seat quando Bot 2 (seat 3) aumenta o Truco */
+    game_reset(g);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_DIAMONDS, RANK_7, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_4, SUIT_DIAMONDS, RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_HEARTS));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_4, SUIT_HEARTS,   RANK_5, SUIT_HEARTS,   RANK_6, SUIT_CLUBS));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_4, SUIT_CLUBS,    RANK_7, SUIT_HEARTS,   RANK_3, SUIT_CLUBS));
+
+    TEST_ASSERT(game_request_truco(g, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_bot_respond_truco(g) == TRUCO_RAISE);
+    TEST_ASSERT(game_respond_truco(g, TRUCO_RAISE) == 1);
+    TEST_ASSERT(game_truco_requester_seat(g) == 3);
+
+    game_destroy(g);
+    return 1;
+}
+
 int main(void) {
     printf("Executando testes unitarios do motor Game...\n");
     RUN_TEST(test_game_lifecycle_and_reset);
@@ -702,6 +837,8 @@ int main(void) {
     RUN_TEST(test_game_4p_tricks_and_ties);
     RUN_TEST(test_game_4p_truco_and_partner_ai);
     RUN_TEST(test_game_4p_mao_de_11_and_ferro);
+    RUN_TEST(test_game_vaza3_truco_after_bot_played);
+    RUN_TEST(test_game_4p_ai_edge_cases);
 
     printf("Resumo test_game: %d/%d passaram.\n",
            g_tests_run - g_tests_failed, g_tests_run);

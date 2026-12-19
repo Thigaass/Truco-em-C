@@ -42,9 +42,22 @@ static int test_stack(void) {
     TEST_ASSERT(stack_size(s) == 0);
 
     void *out = NULL;
+    TEST_ASSERT(stack_pop(NULL, &out) == 0);
+    TEST_ASSERT(stack_top(NULL, &out) == 0);
     TEST_ASSERT(stack_top(s, &out) == 0);
     TEST_ASSERT(stack_pop(s, &out) == 0);
     TEST_ASSERT(stack_top(s, NULL) == 0);
+
+    /* NULL pode ser armazenado como elemento valido */
+    TEST_ASSERT(stack_push(s, NULL) == 1);
+    TEST_ASSERT(stack_size(s) == 1);
+    out = (void *)1;
+    TEST_ASSERT(stack_pop(s, NULL) == 0);
+    TEST_ASSERT(stack_size(s) == 1);
+    TEST_ASSERT(stack_top(s, &out) == 1 && out == NULL);
+    out = (void *)1;
+    TEST_ASSERT(stack_pop(s, &out) == 1 && out == NULL);
+    TEST_ASSERT(stack_is_empty(s) == 1);
 
     int values[40];
     for (int i = 0; i < 40; i++) {
@@ -61,6 +74,15 @@ static int test_stack(void) {
         TEST_ASSERT(stack_pop(s, &out) == 1);
         TEST_ASSERT(*(int *)out == i * 10);
         TEST_ASSERT(stack_size(s) == (unsigned)i);
+    }
+
+    /* Re-push apos encolhimento */
+    for (int i = 0; i < 16; i++) {
+        TEST_ASSERT(stack_push(s, &values[i]) == 1);
+    }
+    TEST_ASSERT(stack_size(s) == 16);
+    for (int i = 15; i >= 0; i--) {
+        TEST_ASSERT(stack_pop(s, &out) == 1 && *(int *)out == i * 10);
     }
 
     TEST_ASSERT(stack_is_empty(s) == 1);
@@ -157,6 +179,31 @@ static int test_list_and_iter(void) {
     TEST_ASSERT(list_iter_is_valid(it) == 0);
     TEST_ASSERT(list_is_empty(l) == 1);
     list_iter_destroy(it);
+
+    /* Consultas com NULL, remocoes com element NULL e limites do iterador */
+    TEST_ASSERT(list_insert_end(l, &b) == 1);
+    TEST_ASSERT(list_front(l, NULL) == 0);
+    TEST_ASSERT(list_back(l, NULL) == 0);
+
+    it = list_iter_begin(l);
+    TEST_ASSERT(list_iter_get(it, NULL) == 0);
+    TEST_ASSERT(list_iter_insert_before(it, &a) == 1); /* [1, 2] */
+    TEST_ASSERT(list_iter_insert_after(it, &c) == 1);  /* [1, 2, 3] */
+    TEST_ASSERT(list_iter_prev(it) == 1 && list_iter_get(it, &out) == 1 && *(int *)out == 1);
+    TEST_ASSERT(list_iter_prev(it) == 0 && list_iter_is_valid(it) == 0);
+    list_iter_destroy(it);
+
+    it = list_iter_end(l);
+    TEST_ASSERT(list_iter_get(it, &out) == 1 && *(int *)out == 3);
+    TEST_ASSERT(list_iter_next(it) == 0 && list_iter_is_valid(it) == 0);
+    list_iter_destroy(it);
+
+    it = list_iter_begin(l);
+    TEST_ASSERT(list_iter_remove(it, NULL) == 1); /* remove 1 */
+    list_iter_destroy(it);
+    TEST_ASSERT(list_remove_begin(l, NULL) == 1); /* remove 2 */
+    TEST_ASSERT(list_remove_end(l, NULL) == 1);   /* remove 3 */
+    TEST_ASSERT(list_is_empty(l) == 1);
 
     list_destroy(l);
     return 1;

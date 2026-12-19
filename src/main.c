@@ -39,6 +39,9 @@ static void resolve_truco_negotiation(Game g, PlayerType initial_requester,
         ui_print_message(msg);
     }
 
+    unsigned s0_before = game_team_score(g, 0u);
+    unsigned s1_before = game_team_score(g, 1u);
+
     while (game_has_pending_truco(g)) {
         PlayerType requester = game_truco_requester(g);
         PlayerType responder = (requester == PLAYER_HUMAN) ? PLAYER_BOT : PLAYER_HUMAN;
@@ -64,11 +67,6 @@ static void resolve_truco_negotiation(Game g, PlayerType initial_requester,
                 snprintf(msg, sizeof(msg), "%s aceitou jogar valendo %u pontos!",
                          opp_name, proposed);
                 ui_print_message(msg);
-            } else {
-                char msg[96];
-                snprintf(msg, sizeof(msg), "%s pediu aumento para %u pontos!",
-                         opp_name, game_next_stake(proposed));
-                ui_print_message(msg);
             }
         }
 
@@ -78,7 +76,13 @@ static void resolve_truco_negotiation(Game g, PlayerType initial_requester,
     }
 
     if (game_is_hand_over(g)) {
-        ui_print_hand_result(g, game_hand_winner(g), game_stake(g), 1);
+        GameResult w = game_hand_winner(g);
+        unsigned awarded = (w == GAME_HUMAN_WIN)
+                               ? (game_team_score(g, 0u) - s0_before)
+                               : ((w == GAME_BOT_WIN)
+                                      ? (game_team_score(g, 1u) - s1_before)
+                                      : 0u);
+        ui_print_hand_result(g, w, awarded, 1);
     }
 }
 
@@ -140,12 +144,10 @@ static void run_match(Game g) {
         }
 
         if (game_hand_mode(g) == HAND_MAO_DE_FERRO) {
-            ui_print_message("\n=== MAO DE FERRO (11 x 11) ===\nCartas ocultas valendo 1 ponto!");
+            ui_print_message("\n=== MAO DE FERRO (11 x 11) ===\nMao oculta valendo 1 ponto!");
         }
 
         while (!game_is_hand_over(g)) {
-            int hidden = (game_hand_mode(g) == HAND_MAO_DE_FERRO);
-
             if (game_current_turn(g) == PLAYER_HUMAN) {
                 ui_print_hand_state(g);
 
@@ -181,7 +183,7 @@ static void run_match(Game g) {
                 }
                 if (chosen != NULL) {
                     ui_print_card_played(player_name(game_player_at(g, 0u)),
-                                         &played_copy, hidden);
+                                         &played_copy, 0);
                 }
             } else {
                 unsigned bot_seat = game_current_seat(g);
@@ -205,7 +207,7 @@ static void run_match(Game g) {
                     ui_print_message("Erro interno: bot nao conseguiu jogar carta.");
                     return;
                 }
-                ui_print_card_played(player_name(bot), &bot_card, hidden);
+                ui_print_card_played(player_name(bot), &bot_card, 0);
             }
 
             if (game_table_size(g) == game_num_players(g)) {
@@ -214,9 +216,15 @@ static void run_match(Game g) {
                 GameResult round_res = game_resolve_round(g);
                 ui_print_round_result(g, trick, round_res);
 
+                unsigned s0_before = game_team_score(g, 0u);
+                unsigned s1_before = game_team_score(g, 1u);
                 GameResult hand_res = game_resolve_hand(g);
                 if (game_is_hand_over(g)) {
-                    unsigned awarded = (hand_res == GAME_DRAW) ? 0 : game_stake(g);
+                    unsigned awarded = (hand_res == GAME_HUMAN_WIN)
+                                           ? (game_team_score(g, 0u) - s0_before)
+                                           : ((hand_res == GAME_BOT_WIN)
+                                                  ? (game_team_score(g, 1u) - s1_before)
+                                                  : 0u);
                     ui_print_hand_result(g, hand_res, awarded, 0);
                 }
             }

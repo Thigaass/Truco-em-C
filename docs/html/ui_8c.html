@@ -112,7 +112,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ui_8c.html',''
   <div class="headertitle"><div class="title">Referência do Arquivo ui.c</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;ctype.h&gt;</code><br />
+<code>#include &lt;errno.h&gt;</code><br />
+<code>#include &lt;limits.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="ui_8h_source.html">ui.h</a>&quot;</code><br />
 </div><table class="memberdecls">
@@ -120,6 +124,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ui_8c.html',''
 Definições e Macros</h2></td></tr>
 <tr class="memitem:a4a2ec166a69231d50fabcfa4cebf84c9" id="r_a4a2ec166a69231d50fabcfa4cebf84c9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4a2ec166a69231d50fabcfa4cebf84c9">UI_INPUT_BUF_SIZE</a>&#160;&#160;&#160;64</td></tr>
 <tr class="memitem:a19bbd77f8cf53e522abc00ede987dce3" id="r_a19bbd77f8cf53e522abc00ede987dce3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a19bbd77f8cf53e522abc00ede987dce3">UI_CARD_BUF_SIZE</a>&#160;&#160;&#160;32</td></tr>
+<tr class="memitem:a8f54e241ad47cecd3c7e11705d6ebd39" id="r_a8f54e241ad47cecd3c7e11705d6ebd39"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8f54e241ad47cecd3c7e11705d6ebd39">TABLE_INNER_W</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:a660f050f96321ac0a4f562b2a7e2c4bd" id="r_a660f050f96321ac0a4f562b2a7e2c4bd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a660f050f96321ac0a4f562b2a7e2c4bd">UI_CARD_W</a>&#160;&#160;&#160;9</td></tr>
+<tr class="memitem:aeae4b5b6ece84e59c7532263c234132a" id="r_aeae4b5b6ece84e59c7532263c234132a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aeae4b5b6ece84e59c7532263c234132a">UI_CARD_H</a>&#160;&#160;&#160;5</td></tr>
+<tr class="memitem:a61de7610284070a0497c8e1b91a4dda1" id="r_a61de7610284070a0497c8e1b91a4dda1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a61de7610284070a0497c8e1b91a4dda1">HAND_CARD_GAP</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memitem:a0c2cd61f3960cfcc78aefc82167952e2" id="r_a0c2cd61f3960cfcc78aefc82167952e2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0c2cd61f3960cfcc78aefc82167952e2">MENU_INNER_W</a>&#160;&#160;&#160;56</td></tr>
+<tr class="memitem:af77a445894f2f750d43cf2182cd29e55" id="r_af77a445894f2f750d43cf2182cd29e55"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af77a445894f2f750d43cf2182cd29e55">ANSI_RESET</a>&#160;&#160;&#160;&quot;\033[0m&quot;</td></tr>
+<tr class="memitem:a46587b83544b8e9be045bb93f644ac82" id="r_a46587b83544b8e9be045bb93f644ac82"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a46587b83544b8e9be045bb93f644ac82">ANSI_BOLD</a>&#160;&#160;&#160;&quot;\033[1m&quot;</td></tr>
+<tr class="memitem:a51fea81bd0f75dcc2fc1b341d9cc7958" id="r_a51fea81bd0f75dcc2fc1b341d9cc7958"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a51fea81bd0f75dcc2fc1b341d9cc7958">ANSI_DIM</a>&#160;&#160;&#160;&quot;\033[2m&quot;</td></tr>
+<tr class="memitem:a7f026776e12ac1b5e7736c24b756085d" id="r_a7f026776e12ac1b5e7736c24b756085d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7f026776e12ac1b5e7736c24b756085d">ANSI_RED</a>&#160;&#160;&#160;&quot;\033[1;31m&quot;</td></tr>
+<tr class="memitem:a141dae929732a29e6654ebc4741d6c93" id="r_a141dae929732a29e6654ebc4741d6c93"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a141dae929732a29e6654ebc4741d6c93">ANSI_WHITE</a>&#160;&#160;&#160;&quot;\033[1;37m&quot;</td></tr>
+<tr class="memitem:af6e8b5c7b35e8bff4c581efd8019c798" id="r_af6e8b5c7b35e8bff4c581efd8019c798"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af6e8b5c7b35e8bff4c581efd8019c798">ANSI_YELLOW</a>&#160;&#160;&#160;&quot;\033[1;33m&quot;</td></tr>
+<tr class="memitem:ad050fd71ced44460a0c723a1715c40e5" id="r_ad050fd71ced44460a0c723a1715c40e5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad050fd71ced44460a0c723a1715c40e5">ANSI_GREEN</a>&#160;&#160;&#160;&quot;\033[32m&quot;</td></tr>
+<tr class="memitem:a23898193215b1238d7c91c7b83bd61bc" id="r_a23898193215b1238d7c91c7b83bd61bc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a23898193215b1238d7c91c7b83bd61bc">ANSI_BGREEN</a>&#160;&#160;&#160;&quot;\033[1;32m&quot;</td></tr>
+<tr class="memitem:a8e74e295b54795a32a16ea744f6aed5e" id="r_a8e74e295b54795a32a16ea744f6aed5e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8e74e295b54795a32a16ea744f6aed5e">ANSI_CYAN</a>&#160;&#160;&#160;&quot;\033[1;36m&quot;</td></tr>
+<tr class="memitem:a8a9c0853e05b02c03acdfaab90f534c8" id="r_a8a9c0853e05b02c03acdfaab90f534c8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8a9c0853e05b02c03acdfaab90f534c8">ANSI_MAGENTA</a>&#160;&#160;&#160;&quot;\033[1;35m&quot;</td></tr>
+<tr class="memitem:a81a44be9e5e45edcb6be0d83133c1aa0" id="r_a81a44be9e5e45edcb6be0d83133c1aa0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a81a44be9e5e45edcb6be0d83133c1aa0">ANSI_GRAY</a>&#160;&#160;&#160;&quot;\033[90m&quot;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funções</h2></td></tr>
@@ -133,6 +153,8 @@ Funções</h2></td></tr>
 <tr class="memdesc:a315c3945a8314ef9c12faebd7293efd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe um resumo das regras e manilhas do Truco Mineiro adotadas.  <br /></td></tr>
 <tr class="memitem:a682d57fb0faab19ae3d1523cd88ae212" id="r_a682d57fb0faab19ae3d1523cd88ae212"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a682d57fb0faab19ae3d1523cd88ae212">ui_print_scoreboard</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
 <tr class="memdesc:a682d57fb0faab19ae3d1523cd88ae212"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o placar atual da partida entre humano e bot.  <br /></td></tr>
+<tr class="memitem:ae94a78c02109a5bc55b1f7589c1d2b8a" id="r_ae94a78c02109a5bc55b1f7589c1d2b8a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae94a78c02109a5bc55b1f7589c1d2b8a">ui_print_table</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
+<tr class="memdesc:ae94a78c02109a5bc55b1f7589c1d2b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe a mesa visual com todas as cartas jogadas na vaza atual.  <br /></td></tr>
 <tr class="memitem:a386b4bea6e1b6a77f97c662c6b510248" id="r_a386b4bea6e1b6a77f97c662c6b510248"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a386b4bea6e1b6a77f97c662c6b510248">ui_print_hand_state</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
 <tr class="memdesc:a386b4bea6e1b6a77f97c662c6b510248"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe o estado completo da mão atual (placar, vaza, aposta, mesa e cartas).  <br /></td></tr>
 <tr class="memitem:a68c7566051603a4e89c301c352131b85" id="r_a68c7566051603a4e89c301c352131b85"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a68c7566051603a4e89c301c352131b85">ui_prompt_mao_de_11</a> (<a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a> g)</td></tr>
@@ -155,6 +177,202 @@ Funções</h2></td></tr>
 <tr class="memdesc:a1ff2022c730b7d258e61784f1bc78877"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe uma mensagem informativa no terminal.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a23898193215b1238d7c91c7b83bd61bc" name="a23898193215b1238d7c91c7b83bd61bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23898193215b1238d7c91c7b83bd61bc">&#9670;&#160;</a></span>ANSI_BGREEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_BGREEN&#160;&#160;&#160;&quot;\033[1;32m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a46587b83544b8e9be045bb93f644ac82" name="a46587b83544b8e9be045bb93f644ac82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46587b83544b8e9be045bb93f644ac82">&#9670;&#160;</a></span>ANSI_BOLD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_BOLD&#160;&#160;&#160;&quot;\033[1m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e74e295b54795a32a16ea744f6aed5e" name="a8e74e295b54795a32a16ea744f6aed5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e74e295b54795a32a16ea744f6aed5e">&#9670;&#160;</a></span>ANSI_CYAN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_CYAN&#160;&#160;&#160;&quot;\033[1;36m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a51fea81bd0f75dcc2fc1b341d9cc7958" name="a51fea81bd0f75dcc2fc1b341d9cc7958"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51fea81bd0f75dcc2fc1b341d9cc7958">&#9670;&#160;</a></span>ANSI_DIM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_DIM&#160;&#160;&#160;&quot;\033[2m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a81a44be9e5e45edcb6be0d83133c1aa0" name="a81a44be9e5e45edcb6be0d83133c1aa0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81a44be9e5e45edcb6be0d83133c1aa0">&#9670;&#160;</a></span>ANSI_GRAY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_GRAY&#160;&#160;&#160;&quot;\033[90m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad050fd71ced44460a0c723a1715c40e5" name="ad050fd71ced44460a0c723a1715c40e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad050fd71ced44460a0c723a1715c40e5">&#9670;&#160;</a></span>ANSI_GREEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_GREEN&#160;&#160;&#160;&quot;\033[32m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8a9c0853e05b02c03acdfaab90f534c8" name="a8a9c0853e05b02c03acdfaab90f534c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a9c0853e05b02c03acdfaab90f534c8">&#9670;&#160;</a></span>ANSI_MAGENTA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_MAGENTA&#160;&#160;&#160;&quot;\033[1;35m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f026776e12ac1b5e7736c24b756085d" name="a7f026776e12ac1b5e7736c24b756085d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f026776e12ac1b5e7736c24b756085d">&#9670;&#160;</a></span>ANSI_RED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_RED&#160;&#160;&#160;&quot;\033[1;31m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af77a445894f2f750d43cf2182cd29e55" name="af77a445894f2f750d43cf2182cd29e55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af77a445894f2f750d43cf2182cd29e55">&#9670;&#160;</a></span>ANSI_RESET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_RESET&#160;&#160;&#160;&quot;\033[0m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a141dae929732a29e6654ebc4741d6c93" name="a141dae929732a29e6654ebc4741d6c93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a141dae929732a29e6654ebc4741d6c93">&#9670;&#160;</a></span>ANSI_WHITE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_WHITE&#160;&#160;&#160;&quot;\033[1;37m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6e8b5c7b35e8bff4c581efd8019c798" name="af6e8b5c7b35e8bff4c581efd8019c798"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6e8b5c7b35e8bff4c581efd8019c798">&#9670;&#160;</a></span>ANSI_YELLOW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANSI_YELLOW&#160;&#160;&#160;&quot;\033[1;33m&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a61de7610284070a0497c8e1b91a4dda1" name="a61de7610284070a0497c8e1b91a4dda1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61de7610284070a0497c8e1b91a4dda1">&#9670;&#160;</a></span>HAND_CARD_GAP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HAND_CARD_GAP&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0c2cd61f3960cfcc78aefc82167952e2" name="a0c2cd61f3960cfcc78aefc82167952e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c2cd61f3960cfcc78aefc82167952e2">&#9670;&#160;</a></span>MENU_INNER_W</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MENU_INNER_W&#160;&#160;&#160;56</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f54e241ad47cecd3c7e11705d6ebd39" name="a8f54e241ad47cecd3c7e11705d6ebd39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f54e241ad47cecd3c7e11705d6ebd39">&#9670;&#160;</a></span>TABLE_INNER_W</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TABLE_INNER_W&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a19bbd77f8cf53e522abc00ede987dce3" name="a19bbd77f8cf53e522abc00ede987dce3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a19bbd77f8cf53e522abc00ede987dce3">&#9670;&#160;</a></span>UI_CARD_BUF_SIZE</h2>
 
@@ -163,6 +381,34 @@ Funções</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">#define UI_CARD_BUF_SIZE&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeae4b5b6ece84e59c7532263c234132a" name="aeae4b5b6ece84e59c7532263c234132a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeae4b5b6ece84e59c7532263c234132a">&#9670;&#160;</a></span>UI_CARD_H</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UI_CARD_H&#160;&#160;&#160;5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a660f050f96321ac0a4f562b2a7e2c4bd" name="a660f050f96321ac0a4f562b2a7e2c4bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a660f050f96321ac0a4f562b2a7e2c4bd">&#9670;&#160;</a></span>UI_CARD_W</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UI_CARD_W&#160;&#160;&#160;9</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -466,6 +712,31 @@ Funções</h2></td></tr>
 
 </div>
 </div>
+<a id="ae94a78c02109a5bc55b1f7589c1d2b8a" name="ae94a78c02109a5bc55b1f7589c1d2b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae94a78c02109a5bc55b1f7589c1d2b8a">&#9670;&#160;</a></span>ui_print_table()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ui_print_table </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="game_8h.html#ab8d6f9144e43d806b3c4ed0404a7db93">Game</a></td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exibe a mesa visual com todas as cartas jogadas na vaza atual. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Jogo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ad901b13aa564dc43bac68084c744a216" name="ad901b13aa564dc43bac68084c744a216"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad901b13aa564dc43bac68084c744a216">&#9670;&#160;</a></span>ui_prompt_human_action()</h2>
 
@@ -545,7 +816,7 @@ Funções</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Exibe o menu principal e lê a opção escolhida pelo usuário. </p>
-<dl class="section return"><dt>Retorna</dt><dd>1 (Nova partida), 2 (Ver regras), 0 (Sair ou EOF). </dd></dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 (Mesa 2 jogadores), 2 (Mesa 4 jogadores), 3 (Ver regras), 0 (Sair ou EOF). </dd></dl>
 
 </div>
 </div>

@@ -92,16 +92,21 @@ static int max_value_excluding(const int *bot_values, unsigned bot_count,
 static unsigned collect_bot_values(const int *bot_values, unsigned bot_count,
                                    const BotAIState *state, int *valores_out) {
     unsigned count = 0;
-    unsigned limit = (bot_count > MAX_HAND_CARDS - 1) ? (MAX_HAND_CARDS - 1) : bot_count;
+    unsigned limit = (bot_values != NULL)
+                         ? ((bot_count > MAX_HAND_CARDS - 1) ? (MAX_HAND_CARDS - 1) : bot_count)
+                         : 0;
 
     for (unsigned i = 0; i < limit; i++) {
         valores_out[count++] = bot_values[i];
     }
 
-    if (state != NULL && state->cards_on_table == 1 &&
-        !state->human_started_trick && state->bot_table_card_value > 0 &&
-        count < MAX_HAND_CARDS) {
-        valores_out[count++] = state->bot_table_card_value;
+    if (state != NULL && state->bot_table_card_value > 0 && count < MAX_HAND_CARDS) {
+        int open_2p = (state->cards_on_table == 1 && !state->human_started_trick);
+        int live_played = (state->bot_already_played && !state->has_pending_ally &&
+                           state->bot_table_card_value >= state->table_card_value);
+        if (open_2p || live_played) {
+            valores_out[count++] = state->bot_table_card_value;
+        }
     }
 
     return count;
@@ -155,9 +160,16 @@ static int count_unbeatable_cards(const struct bot_ai *ai, const int *valores_bo
 }
 
 static int is_immediate_win(int maior_bruto, const BotAIState *state) {
-    if (state == NULL || state->cards_on_table != 1 || !state->human_started_trick) {
+    if (state == NULL || state->cards_on_table != 1 || state->has_pending_opponents) {
         return 0;
     }
+    if (!state->human_started_trick && !state->bot_already_played) {
+        return 0;
+    }
+
+    int effective_best = state->bot_already_played
+                             ? state->bot_table_card_value
+                             : maxi_local(maior_bruto, state->bot_table_card_value);
 
     unsigned vaza_atual = state->trick_index;
     int valor_mesa = state->table_card_value;
@@ -166,11 +178,11 @@ static int is_immediate_win(int maior_bruto, const BotAIState *state) {
     unsigned e_count = state->draw_tricks;
     int primeiramao = state->first_trick_winner;
 
-    return (l_count == 1 && w_count == 0 && maior_bruto >= valor_mesa) ||
-           (e_count == 1 && maior_bruto > valor_mesa) ||
+    return (l_count == 1 && w_count == 0 && effective_best >= valor_mesa) ||
+           (e_count == 1 && effective_best > valor_mesa) ||
            (vaza_atual == 2 &&
-            (maior_bruto > valor_mesa ||
-             (maior_bruto == valor_mesa && primeiramao == 2)));
+            (effective_best > valor_mesa ||
+             (effective_best == valor_mesa && primeiramao == 2)));
 }
 
 static int has_guaranteed_win(const struct bot_ai *ai, const int *bot_values,
@@ -496,10 +508,6 @@ unsigned bot_ai_choose_card_index(BotAI ai, const int *bot_values, unsigned bot_
 
 float bot_ai_evaluate_hand(BotAI ai, const int *bot_values, unsigned bot_count,
                            const BotAIState *state) {
-    if (bot_values == NULL || bot_count == 0) {
-        return 0.0f;
-    }
-
     int valores[MAX_HAND_CARDS];
     unsigned count = collect_bot_values(bot_values, bot_count, state, valores);
     if (count == 0) {
@@ -514,6 +522,8 @@ float bot_ai_evaluate_hand(BotAI ai, const int *bot_values, unsigned bot_count,
     unsigned l_count = (state != NULL) ? state->bot_tricks : 0;
     unsigned e_count = (state != NULL) ? state->draw_tricks : 0;
     int primeiramao = (state != NULL) ? state->first_trick_winner : 0;
+    int has_pending_ally = (state != NULL) ? state->has_pending_ally : 0;
+    int bot_already_played = (state != NULL) ? state->bot_already_played : 0;
 
     int maior_bruto = max_value_in(valores, count);
 
@@ -522,13 +532,17 @@ float bot_ai_evaluate_hand(BotAI ai, const int *bot_values, unsigned bot_count,
         return 0.98f;
     }
 
-    if (cartas_na_vaza == 1 && jogador_comecou_vaza) {
+    if (cartas_na_vaza == 1 && !has_pending_ally &&
+        (jogador_comecou_vaza || (bot_already_played && valor_mesa > 0))) {
+        int best_for_trick = bot_already_played
+                                 ? state->bot_table_card_value
+                                 : maxi_local(maior_bruto, (state != NULL) ? state->bot_table_card_value : 0);
         int derrota_imediata =
-            (w_count == 1 && l_count == 0 && maior_bruto <= valor_mesa) ||
-            (e_count == 1 && maior_bruto < valor_mesa) ||
+            (w_count == 1 && l_count == 0 && best_for_trick <= valor_mesa) ||
+            (e_count == 1 && best_for_trick < valor_mesa) ||
             (vaza_atual == 2 &&
-             (maior_bruto < valor_mesa ||
-              (maior_bruto == valor_mesa && primeiramao == 1)));
+             (best_for_trick < valor_mesa ||
+              (best_for_trick == valor_mesa && primeiramao == 1)));
         if (derrota_imediata) {
             return 0.02f;
         }
@@ -784,7 +798,7 @@ int bot_ai_decide_request_truco(BotAI ai, const int *bot_values, unsigned bot_co
 
 TrucoDecision bot_ai_decide_truco_response(BotAI ai, const int *bot_values, unsigned bot_count,
                                            const BotAIState *state, int next_level) {
-    if (bot_values == NULL || bot_count == 0 || state == NULL) {
+    if (state == NULL || (bot_count == 0 && state->bot_table_card_value <= 0)) {
         return TRUCO_FOLD;
     }
 

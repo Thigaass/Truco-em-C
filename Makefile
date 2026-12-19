@@ -9,6 +9,7 @@ TARGET := truco
 
 CORE_SRCS := src/stack.c src/list.c src/card.c src/deck.c src/player.c src/bot_ai.c src/game.c
 APP_SRCS := $(CORE_SRCS) src/ui.c src/main.c
+HEADERS := $(wildcard include/*.h)
 
 CORE_OBJS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(CORE_SRCS))
 APP_OBJS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(APP_SRCS))
@@ -24,11 +25,11 @@ all: $(TARGET)
 $(TARGET): $(APP_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
-$(BUILD_DIR)/%.o: src/%.c
+$(BUILD_DIR)/%.o: src/%.c $(HEADERS)
 	@mkdir -p $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(ASAN_BUILD_DIR)/%.o: src/%.c
+$(ASAN_BUILD_DIR)/%.o: src/%.c $(HEADERS)
 	@mkdir -p $(ASAN_BUILD_DIR)
 	$(CC) $(ASAN_CFLAGS) -c $< -o $@
 
