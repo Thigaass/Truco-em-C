@@ -11,17 +11,30 @@
 #include "player.h"
 #include "ui.h"
 
-#define HISTORY_DISPLAY_LIMIT 10
+#define HISTORY_DISPLAY_LIMIT 12
 
-static void resolve_truco_negotiation(Game g, PlayerType initial_requester) {
+static const char *truco_actor_name(Game g, PlayerType team_type, unsigned seat) {
+    if (team_type == PLAYER_HUMAN && seat == 0u) {
+        return "Voce";
+    }
+    Player p = game_player_at(g, seat);
+    if (p != NULL) {
+        return player_name(p);
+    }
+    return (team_type == PLAYER_HUMAN) ? "Dupla 1" : "Bot";
+}
+
+static void resolve_truco_negotiation(Game g, PlayerType initial_requester,
+                                      unsigned initial_seat) {
     if (!game_request_truco(g, initial_requester)) {
         ui_print_message("Nao e possivel pedir Truco ou aumento neste momento.");
         return;
     }
 
     if (initial_requester == PLAYER_HUMAN) {
-        char msg[96];
-        snprintf(msg, sizeof(msg), "\nVoce pediu aumento para %u pontos!",
+        char msg[128];
+        snprintf(msg, sizeof(msg), "\n%s pediu aumento para %u pontos!",
+                 truco_actor_name(g, initial_requester, initial_seat),
                  game_pending_stake(g));
         ui_print_message(msg);
     }
@@ -36,22 +49,25 @@ static void resolve_truco_negotiation(Game g, PlayerType initial_requester) {
         if (responder == PLAYER_HUMAN) {
             decision = ui_prompt_truco_response(g, proposed, can_raise);
         } else {
+            const char *opp_name = (game_mode(g) == GAME_MODE_4P) ? "Dupla 2" : "Bot";
             decision = game_bot_respond_truco(g);
             if (!can_raise && decision == TRUCO_RAISE) {
                 decision = TRUCO_ACCEPT;
             }
 
             if (decision == TRUCO_FOLD) {
-                ui_print_message("Bot correu do pedido!");
+                char msg[96];
+                snprintf(msg, sizeof(msg), "%s correu do pedido!", opp_name);
+                ui_print_message(msg);
             } else if (decision == TRUCO_ACCEPT) {
                 char msg[96];
-                snprintf(msg, sizeof(msg), "Bot aceitou jogar valendo %u pontos!",
-                         proposed);
+                snprintf(msg, sizeof(msg), "%s aceitou jogar valendo %u pontos!",
+                         opp_name, proposed);
                 ui_print_message(msg);
             } else {
                 char msg[96];
-                snprintf(msg, sizeof(msg), "Bot pediu aumento para %u pontos!",
-                         game_next_stake(proposed));
+                snprintf(msg, sizeof(msg), "%s pediu aumento para %u pontos!",
+                         opp_name, game_next_stake(proposed));
                 ui_print_message(msg);
             }
         }
@@ -81,12 +97,19 @@ static int handle_mao_de_11(Game g) {
         }
         accept = choice;
     } else {
+        const char *opp_name = (game_mode(g) == GAME_MODE_4P) ? "Dupla 2" : "Bot";
+        char msg[128];
         accept = game_bot_accepts_mao_de_11(g);
         if (accept) {
-            ui_print_message("\n=== MAO DE 11 ===\nBot decidiu jogar valendo 3 pontos!");
+            snprintf(msg, sizeof(msg),
+                     "\n=== MAO DE 11 ===\n%s decidiu jogar valendo 3 pontos!",
+                     opp_name);
         } else {
-            ui_print_message("\n=== MAO DE 11 ===\nBot correu da mao de 11!");
+            snprintf(msg, sizeof(msg),
+                     "\n=== MAO DE 11 ===\n%s correu da mao de 11!",
+                     opp_name);
         }
+        ui_print_message(msg);
     }
 
     if (!game_respond_mao_de_11(g, accept)) {
@@ -139,14 +162,14 @@ static void run_match(Game g) {
                     continue;
                 }
                 if (action == 2) {
-                    resolve_truco_negotiation(g, PLAYER_HUMAN);
+                    resolve_truco_negotiation(g, PLAYER_HUMAN, 0u);
                     if (feof(stdin)) {
                         return;
                     }
                     continue;
                 }
 
-                const Card *chosen = player_get_card(game_player(g, PLAYER_HUMAN),
+                const Card *chosen = player_get_card(game_player_at(g, 0u),
                                                      (unsigned)card_index);
                 Card played_copy;
                 if (chosen != NULL) {
@@ -157,13 +180,18 @@ static void run_match(Game g) {
                     continue;
                 }
                 if (chosen != NULL) {
-                    ui_print_card_played(player_name(game_player(g, PLAYER_HUMAN)),
+                    ui_print_card_played(player_name(game_player_at(g, 0u)),
                                          &played_copy, hidden);
                 }
             } else {
-                Player bot = game_player(g, PLAYER_BOT);
+                unsigned bot_seat = game_current_seat(g);
+                Player bot = game_player_at(g, bot_seat);
+                PlayerType bot_team = (game_player_team(g, bot_seat) == 0u)
+                                          ? PLAYER_HUMAN
+                                          : PLAYER_BOT;
+
                 if (game_bot_wants_truco(g)) {
-                    resolve_truco_negotiation(g, PLAYER_BOT);
+                    resolve_truco_negotiation(g, bot_team, bot_seat);
                     if (feof(stdin)) {
                         return;
                     }
@@ -180,8 +208,9 @@ static void run_match(Game g) {
                 ui_print_card_played(player_name(bot), &bot_card, hidden);
             }
 
-            if (game_table_size(g) == 2) {
+            if (game_table_size(g) == game_num_players(g)) {
                 unsigned trick = game_current_trick(g);
+                ui_print_table(g);
                 GameResult round_res = game_resolve_round(g);
                 ui_print_round_result(g, trick, round_res);
 
@@ -202,19 +231,20 @@ static void run_match(Game g) {
 int main(void) {
     srand((unsigned)time(NULL));
 
-    Game game = game_create("Jogador");
-    if (game == NULL) {
-        fprintf(stderr, "Erro: falha ao inicializar o motor do jogo.\n");
-        return EXIT_FAILURE;
-    }
-
     ui_print_banner();
 
     for (;;) {
         int option = ui_prompt_menu();
-        if (option == 1) {
+        if (option == 1 || option == 2) {
+            GameMode mode = (option == 2) ? GAME_MODE_4P : GAME_MODE_2P;
+            Game game = game_create_with_mode("Jogador", mode);
+            if (game == NULL) {
+                fprintf(stderr, "Erro: falha ao inicializar o motor do jogo.\n");
+                return EXIT_FAILURE;
+            }
             run_match(game);
-        } else if (option == 2) {
+            game_destroy(game);
+        } else if (option == 3) {
             ui_print_rules();
         } else {
             ui_print_message("Encerrando o jogo.");
@@ -222,6 +252,5 @@ int main(void) {
         }
     }
 
-    game_destroy(game);
     return EXIT_SUCCESS;
 }

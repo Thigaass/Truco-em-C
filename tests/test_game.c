@@ -441,6 +441,254 @@ static int test_bot_ai_integration(void) {
     return 1;
 }
 
+static int set_seat_hand(Game g, unsigned seat,
+                         Rank r0, Suit s0, Rank r1, Suit s1, Rank r2, Suit s2) {
+    Player p = game_player_at(g, seat);
+    if (p == NULL) {
+        return 0;
+    }
+    player_clear_hand(p);
+    Card *cards[3] = {
+        card_create(r0, s0),
+        card_create(r1, s1),
+        card_create(r2, s2)
+    };
+    for (int i = 0; i < 3; i++) {
+        if (cards[i] == NULL || !player_receive_card(p, cards[i])) {
+            card_destroy(cards[i]);
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static int test_game_4p_lifecycle_and_rotation(void) {
+    srand(10);
+    TEST_ASSERT(game_create_with_mode("Jogador", (GameMode)3) == NULL);
+
+    Game g = game_create_with_mode("Jogador", GAME_MODE_4P);
+    TEST_ASSERT(g != NULL);
+    TEST_ASSERT(game_mode(g) == GAME_MODE_4P);
+    TEST_ASSERT(game_num_players(g) == 4);
+    TEST_ASSERT(game_player_team(g, 0) == 0);
+    TEST_ASSERT(game_player_team(g, 1) == 1);
+    TEST_ASSERT(game_player_team(g, 2) == 0);
+    TEST_ASSERT(game_player_team(g, 3) == 1);
+    TEST_ASSERT(game_is_seat_human(g, 0) == 1);
+    TEST_ASSERT(game_is_seat_human(g, 1) == 0);
+    TEST_ASSERT(game_is_seat_human(g, 2) == 0);
+    TEST_ASSERT(game_is_seat_human(g, 3) == 0);
+
+    /* Rotacao de quem abre a mao: 0 -> 1 -> 2 -> 3 -> 0 */
+    unsigned expected_starters[5] = {0, 1, 2, 3, 0};
+    for (unsigned h = 0; h < 5; h++) {
+        TEST_ASSERT(game_deal_cards(g) == 1);
+        TEST_ASSERT(game_current_seat(g) == expected_starters[h]);
+        for (unsigned s = 0; s < 4; s++) {
+            TEST_ASSERT(player_hand_size(game_player_at(g, s)) == GAME_HAND_SIZE);
+        }
+        PlayerType req_team = (game_player_team(g, expected_starters[h]) == 0)
+                                  ? PLAYER_HUMAN : PLAYER_BOT;
+        TEST_ASSERT(game_request_truco(g, req_team) == 1);
+        TEST_ASSERT(game_respond_truco(g, TRUCO_FOLD) == 1);
+    }
+
+    /* Historico registra a cadeira exata */
+    game_reset(g);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+    TEST_ASSERT(game_current_seat(g) == 0);
+    TEST_ASSERT(game_play_card(g, 0) == 1);
+    TEST_ASSERT(game_current_seat(g) == 1);
+    TEST_ASSERT(game_play_card(g, 0) == 1);
+    TEST_ASSERT(game_current_seat(g) == 2);
+    TEST_ASSERT(game_play_card(g, 0) == 1);
+    TEST_ASSERT(game_current_seat(g) == 3);
+    TEST_ASSERT(game_play_card(g, 0) == 1);
+    TEST_ASSERT(game_table_size(g) == 4);
+
+    GameHistoryEntry entries[4];
+    TEST_ASSERT(game_get_recent_history(g, entries, 4) == 4);
+    TEST_ASSERT(entries[0].seat == 3);
+    TEST_ASSERT(entries[1].seat == 2);
+    TEST_ASSERT(entries[2].seat == 1);
+    TEST_ASSERT(entries[3].seat == 0);
+
+    unsigned owner_seat = 99;
+    TEST_ASSERT(game_table_card_at(g, 2, &owner_seat) != NULL);
+    TEST_ASSERT(owner_seat == 2);
+
+    game_destroy(g);
+    return 1;
+}
+
+static int test_game_4p_tricks_and_ties(void) {
+    srand(11);
+    Game g = game_create_with_mode("Jogador", GAME_MODE_4P);
+    TEST_ASSERT(g != NULL);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+
+    /* Vaza 1: empate entre parceiros (seat 0 e seat 2 com 3) -> vitoria da Dupla 1, nao empate!
+     * Vaza 2: empate entre adversarios (seat 0 com A e seat 1 com A) -> GAME_DRAW, abre quem iniciou a vaza
+     * Como Dupla 1 venceu a 1a e empatou a 2a -> Dupla 1 vence a mao! */
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_3, SUIT_CLUBS,    RANK_A, SUIT_CLUBS,    RANK_4, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_5, SUIT_DIAMONDS, RANK_A, SUIT_HEARTS,   RANK_4, SUIT_HEARTS));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_3, SUIT_HEARTS,   RANK_6, SUIT_SPADES,   RANK_4, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_7, SUIT_SPADES,   RANK_5, SUIT_SPADES,   RANK_5, SUIT_CLUBS));
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0: 3C */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 1: 5D */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 2: 3H */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 3: 7S */
+    TEST_ASSERT(game_resolve_round(g) == GAME_HUMAN_WIN);
+    TEST_ASSERT(game_current_seat(g) == 0);
+    TEST_ASSERT(game_resolve_hand(g) == GAME_PENDING);
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0: AC */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 1: AH */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 2: 6S */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 3: 5S */
+    TEST_ASSERT(game_resolve_round(g) == GAME_DRAW);
+    TEST_ASSERT(game_current_seat(g) == 0);
+    TEST_ASSERT(game_resolve_hand(g) == GAME_HUMAN_WIN);
+    TEST_ASSERT(game_team_score(g, 0) == 1);
+    TEST_ASSERT(player_score(game_player_at(g, 0)) == 1);
+    TEST_ASSERT(player_score(game_player_at(g, 2)) == 1);
+    TEST_ASSERT(game_team_score(g, 1) == 0);
+
+    /* Testa que cadeira vencedora (seat 3, Bot 2) abre a proxima vaza */
+    TEST_ASSERT(game_deal_cards(g) == 1); /* seat 1 abre mao 2 */
+    TEST_ASSERT(game_current_seat(g) == 1);
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_4, SUIT_DIAMONDS, RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_5, SUIT_HEARTS,   RANK_6, SUIT_HEARTS,   RANK_7, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_4, SUIT_HEARTS,   RANK_5, SUIT_SPADES,   RANK_6, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_4, SUIT_CLUBS,    RANK_7, SUIT_HEARTS,   RANK_A, SUIT_SPADES));
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 1 */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 2 */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 3: Zap */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0 */
+    TEST_ASSERT(game_resolve_round(g) == GAME_BOT_WIN);
+    TEST_ASSERT(game_current_seat(g) == 3);
+
+    game_destroy(g);
+    return 1;
+}
+
+static int test_game_4p_truco_and_partner_ai(void) {
+    srand(12);
+    Game g = game_create_with_mode("Jogador", GAME_MODE_4P);
+    TEST_ASSERT(g != NULL);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+
+    /* Bloqueio de Truco por dupla */
+    TEST_ASSERT(game_can_request_truco(g, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_request_truco(g, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_truco_requester_seat(g) == 0);
+    TEST_ASSERT(game_respond_truco(g, TRUCO_ACCEPT) == 1);
+    TEST_ASSERT(game_stake(g) == 3);
+    TEST_ASSERT(game_can_request_truco(g, PLAYER_HUMAN) == 0);
+    TEST_ASSERT(game_can_request_truco(g, PLAYER_BOT) == 1);
+
+    /* Parceiro bot (seat 2) descarta carta mais fraca quando humano (seat 0) ja esta vencendo com manilha */
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_4, SUIT_CLUBS,    RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_5, SUIT_HEARTS,   RANK_6, SUIT_HEARTS,   RANK_7, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_7, SUIT_HEARTS,   RANK_4, SUIT_DIAMONDS, RANK_A, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_3, SUIT_CLUBS,    RANK_2, SUIT_CLUBS,    RANK_K, SUIT_CLUBS));
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0 joga Zap (4 de Paus) */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 1 joga 5 de Copas */
+    TEST_ASSERT(game_current_seat(g) == 2);
+
+    Card partner_card;
+    TEST_ASSERT(game_play_bot_card(g, &partner_card) == 1);
+    TEST_ASSERT(partner_card.rank == RANK_4 && partner_card.suit == SUIT_DIAMONDS);
+
+    /* Tambem descarta mais fraca quando e o ultimo a jogar e parceiro ja vence */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 3 joga 3 de Paus */
+    TEST_ASSERT(game_resolve_round(g) == GAME_HUMAN_WIN);
+    TEST_ASSERT(game_current_seat(g) == 0);
+
+    /* Proxima mao (seat 1 abre) -> seat 2 joga por ultimo? Nao, seat 0 abre na vaza 2 */
+    game_reset(g);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+    TEST_ASSERT(game_request_truco(g, PLAYER_HUMAN) == 1);
+    TEST_ASSERT(game_respond_truco(g, TRUCO_FOLD) == 1);
+    TEST_ASSERT(game_deal_cards(g) == 1); /* seat 1 abre */
+    TEST_ASSERT(game_current_seat(g) == 1);
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_5, SUIT_HEARTS,   RANK_6, SUIT_HEARTS,   RANK_7, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_4, SUIT_DIAMONDS, RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_3, SUIT_CLUBS,    RANK_7, SUIT_HEARTS,   RANK_4, SUIT_HEARTS));
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_K, SUIT_CLUBS,    RANK_Q, SUIT_CLUBS,    RANK_J, SUIT_CLUBS));
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 1: 5H */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 2: 4D */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 3: 3C */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0: KC -> seat 3 venceu a vaza */
+    TEST_ASSERT(game_resolve_round(g) == GAME_BOT_WIN);
+    TEST_ASSERT(game_current_seat(g) == 3);
+
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 3: 7H (manilha) */
+    TEST_ASSERT(game_play_card(g, 0) == 1); /* seat 0: QC */
+    TEST_ASSERT(game_current_seat(g) == 1);
+    Card bot1_card;
+    TEST_ASSERT(game_play_bot_card(g, &bot1_card) == 1);
+    TEST_ASSERT(bot1_card.rank == RANK_6 && bot1_card.suit == SUIT_HEARTS);
+
+    game_destroy(g);
+    return 1;
+}
+
+static int test_game_4p_mao_de_11_and_ferro(void) {
+    srand(13);
+    Game g = game_create_with_mode("Jogador", GAME_MODE_4P);
+    TEST_ASSERT(g != NULL);
+
+    /* Dupla 1 com 11 pontos -> Mao de 11 */
+    player_add_score(game_player_at(g, 0), 11);
+    player_add_score(game_player_at(g, 2), 11);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+    TEST_ASSERT(game_hand_mode(g) == HAND_MAO_DE_11);
+    TEST_ASSERT(game_is_mao_de_11_pending(g) == 1);
+    TEST_ASSERT(game_mao_de_11_player(g) == PLAYER_HUMAN);
+    TEST_ASSERT(game_respond_mao_de_11(g, 0) == 1);
+    TEST_ASSERT(game_team_score(g, 1) == 1);
+    TEST_ASSERT(player_score(game_player_at(g, 3)) == 1);
+
+    /* Ambas duplas com 11 -> Mao de Ferro */
+    game_reset(g);
+    player_add_score(game_player_at(g, 0), 11);
+    player_add_score(game_player_at(g, 2), 11);
+    player_add_score(game_player_at(g, 1), 11);
+    player_add_score(game_player_at(g, 3), 11);
+    TEST_ASSERT(game_deal_cards(g) == 1);
+    TEST_ASSERT(game_hand_mode(g) == HAND_MAO_DE_FERRO);
+    TEST_ASSERT(game_is_mao_de_11_pending(g) == 0);
+    TEST_ASSERT(game_stake(g) == 1);
+    TEST_ASSERT(game_can_request_truco(g, PLAYER_HUMAN) == 0);
+    TEST_ASSERT(game_can_request_truco(g, PLAYER_BOT) == 0);
+
+    /* Dupla 1 vence 2 vazas e fecha em 12 pontos */
+    TEST_ASSERT(set_seat_hand(g, 0, RANK_4, SUIT_CLUBS,    RANK_7, SUIT_HEARTS,   RANK_4, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 1, RANK_4, SUIT_SPADES,   RANK_5, SUIT_DIAMONDS, RANK_6, SUIT_DIAMONDS));
+    TEST_ASSERT(set_seat_hand(g, 2, RANK_5, SUIT_CLUBS,    RANK_6, SUIT_CLUBS,    RANK_7, SUIT_SPADES));
+    TEST_ASSERT(set_seat_hand(g, 3, RANK_4, SUIT_HEARTS,   RANK_5, SUIT_HEARTS,   RANK_6, SUIT_HEARTS));
+
+    for (int t = 0; t < 2; t++) {
+        for (int s = 0; s < 4; s++) {
+            TEST_ASSERT(game_play_card(g, 0) == 1);
+        }
+        TEST_ASSERT(game_resolve_round(g) == GAME_HUMAN_WIN);
+    }
+    TEST_ASSERT(game_resolve_hand(g) == GAME_HUMAN_WIN);
+    TEST_ASSERT(game_is_over(g) == 1);
+    TEST_ASSERT(game_match_winner(g) == GAME_HUMAN_WIN);
+    TEST_ASSERT(game_team_score(g, 0) == GAME_WINNING_SCORE);
+    TEST_ASSERT(player_score(game_player_at(g, 2)) == GAME_WINNING_SCORE);
+
+    game_destroy(g);
+    return 1;
+}
+
 int main(void) {
     printf("Executando testes unitarios do motor Game...\n");
     RUN_TEST(test_game_lifecycle_and_reset);
@@ -450,6 +698,10 @@ int main(void) {
     RUN_TEST(test_game_mao_de_11_and_ferro);
     RUN_TEST(test_game_history_and_bot_play);
     RUN_TEST(test_bot_ai_integration);
+    RUN_TEST(test_game_4p_lifecycle_and_rotation);
+    RUN_TEST(test_game_4p_tricks_and_ties);
+    RUN_TEST(test_game_4p_truco_and_partner_ai);
+    RUN_TEST(test_game_4p_mao_de_11_and_ferro);
 
     printf("Resumo test_game: %d/%d passaram.\n",
            g_tests_run - g_tests_failed, g_tests_run);

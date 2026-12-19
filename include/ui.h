@@ -23,7 +23,7 @@ void ui_print_banner(void);
 
 /**
  * @brief Exibe o menu principal e lê a opção escolhida pelo usuário.
- * @return 1 (Nova partida), 2 (Ver regras), 0 (Sair ou EOF).
+ * @return 1 (Mesa 2 jogadores), 2 (Mesa 4 jogadores), 3 (Ver regras), 0 (Sair ou EOF).
  */
 int ui_prompt_menu(void);
 
@@ -37,6 +37,12 @@ void ui_print_rules(void);
  * @param g Jogo.
  */
 void ui_print_scoreboard(Game g);
+
+/**
+ * @brief Exibe a mesa visual com todas as cartas jogadas na vaza atual.
+ * @param g Jogo.
+ */
+void ui_print_table(Game g);
 
 /**
  * @brief Exibe o estado completo da mão atual (placar, vaza, aposta, mesa e cartas).
