@@ -14,8 +14,17 @@
 /** Quantidade de cartas distribuídas para cada jogador em uma mão. */
 #define GAME_HAND_SIZE 3
 
+/** Quantidade máxima de jogadores suportados na mesa. */
+#define GAME_MAX_PLAYERS 4
+
 /** Tipo opaco do controlador de partida. */
 typedef struct game *Game;
+
+/** Modalidade da mesa (2 jogadores 1x1 ou 4 jogadores em duplas 2x2). */
+typedef enum {
+    GAME_MODE_2P = 2, /**< Mesa de 2 jogadores (1 humano vs 1 bot) */
+    GAME_MODE_4P = 4  /**< Mesa de 4 jogadores (1 humano + 3 bots, 2 duplas) */
+} GameMode;
 
 /** Resultado de uma vaza, mão ou partida. */
 typedef enum {
@@ -36,16 +45,94 @@ typedef enum {
 /** Registro de uma jogada armazenada na pilha de histórico. */
 typedef struct game_history_entry {
     PlayerType player; /**< Jogador que efetuou a jogada */
+    unsigned seat;     /**< Índice da cadeira (0..num_players-1) que efetuou a jogada */
     Card card;         /**< Cópia da carta jogada */
     unsigned trick;    /**< Número da vaza (1 a 3) em que a carta foi jogada */
 } GameHistoryEntry;
 
 /**
- * @brief Cria uma nova instância de jogo com baralho, jogadores, mesa e histórico.
+ * @brief Cria uma nova instância de jogo com baralho, jogadores, mesa e histórico (modo 2P).
  * @param human_name Nome do jogador humano.
  * @return Novo objeto Game, ou NULL em caso de falha de alocação ou nome inválido.
  */
 Game game_create(const char *human_name);
+
+/**
+ * @brief Cria uma nova instância de jogo na modalidade informada (2 ou 4 jogadores).
+ * @param human_name Nome do jogador humano.
+ * @param mode GAME_MODE_2P (1x1) ou GAME_MODE_4P (2x2 em duplas).
+ * @return Novo objeto Game, ou NULL em caso de falha de alocação, modo ou nome inválido.
+ */
+Game game_create_with_mode(const char *human_name, GameMode mode);
+
+/**
+ * @brief Retorna a modalidade da mesa (GAME_MODE_2P ou GAME_MODE_4P).
+ * @param g Jogo.
+ * @return Modalidade configurada (GAME_MODE_2P por padrão se g for NULL).
+ */
+GameMode game_mode(Game g);
+
+/**
+ * @brief Retorna a quantidade de jogadores na mesa (2 ou 4).
+ * @param g Jogo.
+ * @return Número de jogadores, ou 0 se g for NULL.
+ */
+unsigned game_num_players(Game g);
+
+/**
+ * @brief Retorna o objeto Player na cadeira informada (0..num_players-1).
+ * @param g Jogo.
+ * @param seat Índice da cadeira.
+ * @return Ponteiro para o Player, ou NULL se inválido.
+ */
+Player game_player_at(Game g, unsigned seat);
+
+/**
+ * @brief Retorna o índice da cadeira que deve jogar na vez atual.
+ * @param g Jogo.
+ * @return Cadeira atual (0..num_players-1), ou 0 se g for NULL.
+ */
+unsigned game_current_seat(Game g);
+
+/**
+ * @brief Retorna o índice da dupla da cadeira informada (0 = dupla do humano, 1 = adversária).
+ * @param g Jogo.
+ * @param seat Índice da cadeira.
+ * @return 0 ou 1 (0 por padrão se g for NULL).
+ */
+unsigned game_player_team(Game g, unsigned seat);
+
+/**
+ * @brief Indica se a cadeira informada é controlada pelo jogador humano.
+ * @param g Jogo.
+ * @param seat Índice da cadeira.
+ * @return 1 se humano, 0 caso contrário.
+ */
+int game_is_seat_human(Game g, unsigned seat);
+
+/**
+ * @brief Retorna a pontuação acumulada da dupla informada (0 ou 1).
+ * @param g Jogo.
+ * @param team Índice da dupla (0 = humana, 1 = adversária).
+ * @return Pontos da dupla, ou 0 se inválido.
+ */
+unsigned game_team_score(Game g, unsigned team);
+
+/**
+ * @brief Consulta uma carta na mesa pelo índice e informa a cadeira dona da carta.
+ * @param g Jogo.
+ * @param index Índice da carta na mesa (0..game_table_size(g)-1).
+ * @param seat_out Ponteiro opcional que recebe o índice da cadeira dona da carta.
+ * @return Ponteiro somente leitura para a carta na mesa, ou NULL se inexistente.
+ */
+const Card *game_table_card_at(Game g, unsigned index, unsigned *seat_out);
+
+/**
+ * @brief Retorna o índice da cadeira autora do pedido de Truco pendente.
+ * @param g Jogo.
+ * @return Índice da cadeira (0 por padrão se inválido ou sem pedido pendente).
+ */
+unsigned game_truco_requester_seat(Game g);
 
 /**
  * @brief Libera todos os recursos associados ao jogo.
