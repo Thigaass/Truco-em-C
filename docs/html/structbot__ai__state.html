@@ -131,10 +131,28 @@ Campos de Dados</h2></td></tr>
 <tr class="memitem:ac8f479ba94c70b17b85bb56caf94490e" id="r_ac8f479ba94c70b17b85bb56caf94490e"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ac8f479ba94c70b17b85bb56caf94490e">current_stake</a></td></tr>
 <tr class="memitem:a4b11ba5e14b0bf2369e1176f0a336fcb" id="r_a4b11ba5e14b0bf2369e1176f0a336fcb"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a4b11ba5e14b0bf2369e1176f0a336fcb">truco_level</a></td></tr>
 <tr class="memitem:a38a96ebde6f09908d289e9cd9db437c3" id="r_a38a96ebde6f09908d289e9cd9db437c3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a38a96ebde6f09908d289e9cd9db437c3">last_truco_caller</a></td></tr>
+<tr class="memitem:abba930ad8fc52f184b51f43e1575bdbb" id="r_abba930ad8fc52f184b51f43e1575bdbb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abba930ad8fc52f184b51f43e1575bdbb">bot_already_played</a></td></tr>
+<tr class="memitem:a6fd13a9aecea913b651bee7fe0890a49" id="r_a6fd13a9aecea913b651bee7fe0890a49"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6fd13a9aecea913b651bee7fe0890a49">has_pending_opponents</a></td></tr>
+<tr class="memitem:a7738198ae5be82c223875dc90d75fe97" id="r_a7738198ae5be82c223875dc90d75fe97"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7738198ae5be82c223875dc90d75fe97">has_pending_ally</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Snapshot do estado atual da vaza, mão e placar usado nas decisões do bot. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Campos</h2>
+<a id="abba930ad8fc52f184b51f43e1575bdbb" name="abba930ad8fc52f184b51f43e1575bdbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abba930ad8fc52f184b51f43e1575bdbb">&#9670;&#160;</a></span>bot_already_played</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::bot_already_played</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 se este bot já jogou carta na vaza atual, 0 caso contrário </p>
+
+</div>
+</div>
 <a id="ad8e2a5fda6e496e9095683630a2f6e6f" name="ad8e2a5fda6e496e9095683630a2f6e6f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad8e2a5fda6e496e9095683630a2f6e6f">&#9670;&#160;</a></span>bot_score</h2>
 
@@ -237,6 +255,36 @@ Campos de Dados</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Vencedor da 1ª vaza: 0 = empate/indefinido, 1 = humano, 2 = bot </p>
+
+</div>
+</div>
+<a id="a7738198ae5be82c223875dc90d75fe97" name="a7738198ae5be82c223875dc90d75fe97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7738198ae5be82c223875dc90d75fe97">&#9670;&#160;</a></span>has_pending_ally</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::has_pending_ally</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 se o parceiro ainda vai jogar nesta vaza (modo 4J) </p>
+
+</div>
+</div>
+<a id="a6fd13a9aecea913b651bee7fe0890a49" name="a6fd13a9aecea913b651bee7fe0890a49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fd13a9aecea913b651bee7fe0890a49">&#9670;&#160;</a></span>has_pending_opponents</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bot_ai_state::has_pending_opponents</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 se ainda há adversário por jogar nesta vaza (modo 4J) </p>
 
 </div>
 </div>

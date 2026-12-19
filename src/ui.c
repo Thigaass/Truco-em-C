@@ -1,4 +1,8 @@
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "ui.h"
 
@@ -462,8 +466,16 @@ int ui_read_int(int *value) {
         }
     }
 
-    if (sscanf(line, "%d", value) != 1) {
+    char *endptr = NULL;
+    errno = 0;
+    long parsed = strtol(line, &endptr, 10);
+    if (errno == ERANGE || parsed < INT_MIN || parsed > INT_MAX || endptr == line) {
         *value = -1;
+    } else {
+        while (isspace((unsigned char)*endptr)) {
+            endptr++;
+        }
+        *value = (*endptr == '\0') ? (int)parsed : -1;
     }
 
     return 1;
@@ -548,7 +560,7 @@ void ui_print_rules(void) {
     snprintf(line, sizeof(line), "  - Melhor de 3 vazas | Partida ate %d pts (1->3->6->9->12).", GAME_WINNING_SCORE);
     print_box_line_left(ANSI_YELLOW, ANSI_WHITE, line, TABLE_INNER_W);
     print_box_line_left(ANSI_YELLOW, ANSI_WHITE, "  - Mao de 11: decide se joga valendo 3 pontos.", TABLE_INNER_W);
-    print_box_line_left(ANSI_YELLOW, ANSI_WHITE, "  - Mao de Ferro (11x11): cartas ocultas, valendo 1 ponto.", TABLE_INNER_W);
+    print_box_line_left(ANSI_YELLOW, ANSI_WHITE, "  - Mao de Ferro (11x11): mao oculta, valendo 1 ponto.", TABLE_INNER_W);
     print_box_border(ANSI_YELLOW, "╰", "─", "╯", TABLE_INNER_W);
 }
 
@@ -608,7 +620,7 @@ void ui_print_table(Game g) {
         return;
     }
 
-    int hidden = (game_hand_mode(g) == HAND_MAO_DE_FERRO);
+    int hidden = 0;
     int is_4p = (game_mode(g) == GAME_MODE_4P);
     const Card *seat_card[GAME_MAX_PLAYERS] = {NULL, NULL, NULL, NULL};
 
@@ -982,7 +994,7 @@ void ui_print_history(Game g, unsigned max_entries) {
     }
 
     unsigned count = game_get_recent_history(g, entries, limit);
-    int hidden = (game_hand_mode(g) == HAND_MAO_DE_FERRO && !game_is_hand_over(g));
+    int hidden = 0;
 
     for (unsigned i = 0; i < count; i++) {
         Player p = game_player_at(g, entries[i].seat);

@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['score_0',['score',['../structplayer.html#aae006b871accd2a0b010783a8f56e9de',1,'player']]],
-  ['sentinel_1',['sentinel',['../structlist.html#a90c618c4e14a13c627988a0bbf763904',1,'list']]],
-  ['size_2',['size',['../structlist.html#a16f120c2034536aeab533d26dac8a119',1,'list::size'],['../structstack.html#a334f1a8fe241e02169d53ee4c13fac1b',1,'stack::size']]],
-  ['suit_3',['suit',['../structcard.html#a3f809473f93b4046f53540be5938d593',1,'card']]],
-  ['suspeita_5fblefe_5fbase_4',['suspeita_blefe_base',['../structbot__ai.html#a9b0f6b9fa6275592bda1c9dfd12e98a9',1,'bot_ai']]]
+  ['table_5fcard_5fvalue_0',['table_card_value',['../structbot__ai__state.html#aaf91f51a6c783b763c7dbb6ffe3b090c',1,'bot_ai_state']]],
+  ['trick_1',['trick',['../structgame__history__entry.html#a9d58453cb8e8efb55f0fd3bcfd00c003',1,'game_history_entry']]],
+  ['trick_5findex_2',['trick_index',['../structbot__ai__state.html#a838dcf1afb9a6553c4d3eb84d94b62ec',1,'bot_ai_state']]],
+  ['truco_5flevel_3',['truco_level',['../structbot__ai__state.html#a4b11ba5e14b0bf2369e1176f0a336fcb',1,'bot_ai_state']]],
+  ['truco_5fpendente_4',['truco_pendente',['../structgame.html#aeb8a06772f13654075a98d53854afadb',1,'game']]],
+  ['type_5',['type',['../structplayer.html#acc7f5d3916623545f4ab86a0344ee858',1,'player']]]
 ];

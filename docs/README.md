@@ -10,9 +10,10 @@ Aplicação de **Truco** em C desenvolvida para demonstrar a implementação, o 
 - **Lista (`List` + `ListIter`)**: utilizada para a mão dos jogadores (remoção de cartas em posições intermediárias via iterador) e para as cartas jogadas na mesa.
 
 ### Regras adotadas
+- **Modalidades:** mesa de 2 jogadores (1x1) ou mesa de 4 jogadores (2x2 em duplas: `Jogador & Parceiro` vs `Bot 1 & Bot 2`, sentido horário).
 - **Baralho:** 40 cartas (`4, 5, 6, 7, Q, J, K, A, 2, 3` nos quatro naipes).
 - **Manilhas fixas (ordem decrescente de força):** `4♣` (Zap) > `7♥` (Copas) > `A♠` (Espadilha) > `7♦` (Ouros).
-- **Pontuação:** partida até 12 pontos; cada mão inicia valendo 1 ponto (`1 → 3 → 6 → 9 → 12`), com mão de 11 quando um dos lados atinge 11 pontos.
+- **Pontuação:** partida até 12 pontos; cada mão inicia valendo 1 ponto (`1 → 3 → 6 → 9 → 12`), com mão de 11 quando um dos lados atinge 11 pontos e mão de ferro em `11 x 11` (mão oculta valendo 1 ponto; cartas já jogadas ficam visíveis na mesa e no histórico).
 
 ---
 
@@ -45,11 +46,11 @@ Aplicação de **Truco** em C desenvolvida para demonstrar a implementação, o 
 | **Lista (TAD)** | `include/list.h`, `src/list.c` | Lista duplamente encadeada circular com sentinela e iterador opaco `ListIter`. | Finalizado (operações de extremidade, consultas e API completa de `ListIter`). |
 | **Cartas** | `include/card.h`, `src/card.c` | Definição de naipes (`Suit`), valores (`Rank`), manilhas fixas, força e comparação de cartas. | Finalizado (`card_create`, `card_destroy`, `card_is_manilha`, `card_strength`, `card_compare`, `card_rank_name`, `card_suit_name`, `card_to_string`). |
 | **Baralho** | `include/deck.h`, `src/deck.c` | Baralho de 40 cartas apoiado exclusivamente em `Stack`. | Finalizado (`DECK_FULL_SIZE`, `deck_create`, `deck_destroy`, `deck_reset`, `deck_shuffle`, `deck_draw`, `deck_peek`, `deck_return_card`, `deck_remaining`, `deck_is_empty`). |
-| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`), pontuação e heurísticas básicas. | Finalizado (manipulação da mão via `ListIter` e pontuação). |
-| **IA Adaptativa (`BotAI`)** | `include/bot_ai.h`, `src/bot_ai.c` | IA do bot traduzida de `BotAI.gd` (estilos por mão, contagem de manilhas vistas, memória de blefe e decisões de jogada/Truco/mão de 11). | Finalizado (integrado em `Game` e `main.c`). |
-| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco, mesa (`List`), histórico (`Stack`), placar, vazas, apostas (`1→3→6→9→12`), mão de 11 e mão de ferro. | Finalizado (`Game` opaco com consultas de estado, negociação de Truco, integração `BotAI` e alternância de quem abre a mão). |
-| **Interface Terminal** | `include/ui.h`, `src/ui.c` | Exibição no terminal, ocultação em mão de ferro e leitura segura de entrada. | Finalizado (`ui_prompt_menu`, `ui_print_hand_state`, prompts de jogada/Truco/mão de 11 e histórico). |
-| **Entrada Principal** | `src/main.c` | Loop principal da partida e negociação de Truco entre humano e bot. | Finalizado (`run_match` integrado a `game.h` e `ui.h`). |
+| **Jogador / Bot** | `include/player.h`, `src/player.c` | Mão do jogador em `List` (descarte via `ListIter`), pontuação e heurísticas básicas. | Finalizado (manipulação da mão via `ListIter` e pontuação; as funções `player_bot_*` permanecem como heurísticas simples/fallback independentes, enquanto o motor `Game` utiliza `BotAI`). |
+| **IA Adaptativa (`BotAI`)** | `include/bot_ai.h`, `src/bot_ai.c` | IA do bot traduzida de `BotAI.gd` (estilos por mão, contagem de manilhas vistas, memória de blefe, avaliação de cartas já na mesa e consciência de jogadores pendentes no 2x2). | Finalizado (integrado em `Game` e `main.c`). |
+| **Motor do Jogo** | `include/game.h`, `src/game.c` | Regras do Truco em 2J (1x1) e 4J (2x2 em duplas), mesa (`List`), histórico (`Stack`), placar, vazas, apostas (`1→3→6→9→12`), mão de 11 e mão de ferro. | Finalizado (`Game` opaco com suporte a `GAME_MODE_2P` e `GAME_MODE_4P`, consultas por cadeira/dupla, negociação de Truco com atribuição exata de cadeira, integração `BotAI` e alternância de quem abre a mão). |
+| **Interface Terminal** | `include/ui.h`, `src/ui.c` | Interface visual em terminal com cartas desenhadas, mesa 2J/4J (`ui_print_table`), barras de placar, ocultação da mão em mão de ferro e leitura segura de entrada com `strtol`. | Finalizado (`ui_prompt_menu`, `ui_print_table`, `ui_print_hand_state`, prompts de jogada/Truco/mão de 11 e histórico). |
+| **Entrada Principal** | `src/main.c` | Loop principal da partida (2J e 4J), exibição de pontos exatos com teto de 12 e negociação de Truco sem avisos duplicados. | Finalizado (`run_match` integrado a `game.h` e `ui.h`). |
 | **Build & Testes** | `Makefile`, `tests/test_adts.c`, `tests/test_game.c` | Automação de build e suítes unitárias em C11 (zero dependências externas, compatível com ASan/UBSan; substituível por `check` se `libcheck` for instalado). | Finalizado (`make`, `make test`, `make test-asan`, `make docs`). |
 
 ---
@@ -101,6 +102,15 @@ O resultado é gerado em `docs/html/` (ponto de entrada: `docs/html/index.html`)
 
 ## 7. Histórico de Alterações (Changelog)
 
+- **Correções de lógica (Vaza 3 / 4J), UI segura, testes de regressão e documentação**
+  - Corrigido exploit da Vaza 3 em `bot_ai.c` e `game.c`: quando a mão do bot fica vazia após jogar sua última carta na mesa, `bot_ai_evaluate_hand`, `bot_ai_decide_truco_response` e `game_bot_respond_truco` agora avaliam a carta já jogada na mesa (`bot_table_card_value`).
+  - Adicionados os campos `bot_already_played`, `has_pending_opponents` e `has_pending_ally` em `BotAIState` (`include/bot_ai.h`) para impedir falsas vitórias/derrotas imediatas no modo 4J quando ainda há jogadores por agir na vaza.
+  - Ajustada a heurística de parceiro no 4J (descarte com `3` ou manilha do aliado), atribuída corretamente a cadeira autora de aumento (`ultimo_bot_respondedor_seat`, diferenciando `Bot 1` e `Bot 2`), e removido aviso duplicado de aumento em `src/main.c`.
+  - Corrigido `ui_read_int` em `src/ui.c` para usar `strtol` com validação completa de faixa/lixo, exibidas as cartas já jogadas na mesa e no histórico durante a mão de ferro (mantendo oculta a mão), e calculados os pontos exibidos no fim da mão pelo delta real respeitando o teto de 12.
+  - Adicionadas dependências de `include/*.h` no `Makefile`, novos testes de borda em `tests/test_adts.c` e testes de regressão em `tests/test_game.c`, além da atualização de `README.md`, `docs/README.md`, docstrings em `include/game.h` e regeneração de `docs/html/`.
+- **Mesa de 4 jogadores (2x2 em duplas) e nova interface visual no terminal**
+  - Adicionado suporte a `GAME_MODE_2P` e `GAME_MODE_4P` em `Game` (`game_create_with_mode`, consultas por cadeira/dupla, rotação de 4 jogadores e pontuação compartilhada por dupla).
+  - Reformulada a interface de terminal em `src/ui.c` com cartas em ASCII/UTF-8, destaque para manilhas, placar com barras de progresso e layout visual de mesa (`ui_print_table`) para 2 e 4 jogadores.
 - **Tradução da IA (`BotAI.gd` → `bot_ai.c`) e correções de fluxo/UX**
   - Criado o módulo `include/bot_ai.h` / `src/bot_ai.c` traduzindo fielmente a lógica de `BotAI.gd` (estilos `EQUILIBRADO`/`AGRESSIVO`/`CAUTELOSO`/`MALANDRO`, memória de blefes entre mãos, contagem de manilhas vistas e avaliação de vitória garantida).
   - Corrigida a exibição da mão/mesa antes de responder a pedidos de Truco do bot (`ui_prompt_truco_response`), adicionado limite de pontuação em `GAME_WINNING_SCORE` (12), jogada cega do bot em mão de ferro e saída segura em EOF durante negociações de Truco.

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['quem_5fjoga_0',['quem_joga',['../structgame.html#a1af15ac29f4ea58c3f0afe033374016c',1,'game']]]
+  ['rank_0',['rank',['../structcard.html#a80af118cafe3bbdc3b03ab3bd48f300f',1,'card']]]
 ];

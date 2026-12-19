@@ -171,9 +171,9 @@ int game_play_card(Game g, unsigned index);
 int game_play_bot_card(Game g, Card *played_out);
 
 /**
- * @brief Resolve a vaza atual quando ambos os jogadores colocaram uma carta na mesa.
+ * @brief Resolve a vaza atual quando todos os jogadores da mesa colocaram uma carta.
  * @param g Jogo.
- * @return GAME_HUMAN_WIN, GAME_BOT_WIN, GAME_DRAW ou GAME_ERROR se a mesa não tiver 2 cartas.
+ * @return GAME_HUMAN_WIN, GAME_BOT_WIN, GAME_DRAW ou GAME_ERROR se a mesa não estiver completa.
  */
 GameResult game_resolve_round(Game g);
 
@@ -185,7 +185,7 @@ GameResult game_resolve_round(Game g);
 GameResult game_resolve_hand(Game g);
 
 /**
- * @brief Verifica se algum jogador atingiu a pontuação vencedora (GAME_WINNING_SCORE).
+ * @brief Verifica se algum jogador ou dupla atingiu a pontuação vencedora (GAME_WINNING_SCORE).
  * @param g Jogo.
  * @return 1 se a partida terminou, 0 caso contrário ou se g for NULL.
  */
@@ -258,9 +258,9 @@ GameHandMode game_hand_mode(Game g);
 int game_is_mao_de_11_pending(Game g);
 
 /**
- * @brief Retorna qual jogador está na mão de 11 (com 11 pontos).
+ * @brief Retorna qual jogador ou dupla está na mão de 11 (com 11 pontos).
  * @param g Jogo.
- * @return PlayerType do jogador em mão de 11 (PLAYER_HUMAN por padrão se inválido).
+ * @return PlayerType correspondente (PLAYER_HUMAN = dupla 0, PLAYER_BOT = dupla 1; PLAYER_HUMAN por padrão se inválido).
  */
 PlayerType game_mao_de_11_player(Game g);
 
@@ -302,9 +302,9 @@ unsigned game_current_trick(Game g);
 unsigned game_stake(Game g);
 
 /**
- * @brief Retorna quantas vazas o jogador especificado venceu na mão atual.
+ * @brief Retorna quantas vazas o jogador ou dupla especificado venceu na mão atual.
  * @param g Jogo.
- * @param type Perfil do jogador.
+ * @param type Perfil da equipe (PLAYER_HUMAN = dupla 0, PLAYER_BOT = dupla 1).
  * @return Quantidade de vazas vencidas (0 se inválido).
  */
 unsigned game_tricks_won(Game g, PlayerType type);
@@ -331,16 +331,16 @@ GameResult game_hand_winner(Game g);
 GameResult game_match_winner(Game g);
 
 /**
- * @brief Retorna a quantidade de cartas atualmente sobre a mesa (0, 1 ou 2).
+ * @brief Retorna a quantidade de cartas atualmente sobre a mesa (0..game_num_players(g)).
  * @param g Jogo.
  * @return Quantidade de cartas na mesa, ou 0 se g for NULL.
  */
 unsigned game_table_size(Game g);
 
 /**
- * @brief Consulta uma carta atualmente na mesa pelo índice (0 = primeira, 1 = segunda).
+ * @brief Consulta uma carta atualmente na mesa pelo índice (0..game_table_size(g)-1).
  * @param g Jogo.
- * @param index Índice da carta na mesa (0 ou 1).
+ * @param index Índice da carta na mesa.
  * @param owner_out Ponteiro opcional que recebe o jogador dono da carta consultada.
  * @return Ponteiro somente leitura para a carta na mesa, ou NULL se inexistente.
  */

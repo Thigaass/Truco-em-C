@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['do_20projeto_0',['Estrutura do projeto',['../index.html#autotoc_md1',1,'']]],
-  ['documentação_1',['Documentação',['../index.html#autotoc_md3',1,'']]]
+  ['c_0',['Truco em C',['../index.html',1,'']]],
+  ['como_20utilizar_20jogar_1',['Como utilizar / Jogar',['../index.html#autotoc_md3',1,'']]],
+  ['compilação_20e_20execução_2',['Compilação e execução',['../index.html#autotoc_md2',1,'']]],
+  ['controles_20durante_20a_20partida_3',['Controles durante a partida',['../index.html#autotoc_md5',1,'']]]
 ];

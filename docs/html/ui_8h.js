@@ -10,6 +10,7 @@ var ui_8h =
     [ "ui_print_round_result", "ui_8h.html#a7f8030b8e23d3815d6659e01b32799a8", null ],
     [ "ui_print_rules", "ui_8h.html#a315c3945a8314ef9c12faebd7293efd1", null ],
     [ "ui_print_scoreboard", "ui_8h.html#a682d57fb0faab19ae3d1523cd88ae212", null ],
+    [ "ui_print_table", "ui_8h.html#ae94a78c02109a5bc55b1f7589c1d2b8a", null ],
     [ "ui_prompt_human_action", "ui_8h.html#ad901b13aa564dc43bac68084c744a216", null ],
     [ "ui_prompt_mao_de_11", "ui_8h.html#a68c7566051603a4e89c301c352131b85", null ],
     [ "ui_prompt_menu", "ui_8h.html#a40ef8e3435c685f4bd9665ff484ed415", null ],

@@ -1,23 +1,12 @@
 var searchData=
 [
-  ['ui_2ec_0',['ui.c',['../ui_8c.html',1,'']]],
-  ['ui_2eh_1',['ui.h',['../ui_8h.html',1,'']]],
-  ['ui_5fcard_5fbuf_5fsize_2',['UI_CARD_BUF_SIZE',['../ui_8c.html#a19bbd77f8cf53e522abc00ede987dce3',1,'ui.c']]],
-  ['ui_5finput_5fbuf_5fsize_3',['UI_INPUT_BUF_SIZE',['../ui_8c.html#a4a2ec166a69231d50fabcfa4cebf84c9',1,'ui.c']]],
-  ['ui_5fprint_5fbanner_4',['ui_print_banner',['../ui_8h.html#ad3d785092daa98cfa322b76c3c0a0f8f',1,'ui_print_banner(void):&#160;ui.c'],['../ui_8c.html#ad3d785092daa98cfa322b76c3c0a0f8f',1,'ui_print_banner(void):&#160;ui.c']]],
-  ['ui_5fprint_5fcard_5fplayed_5',['ui_print_card_played',['../ui_8h.html#a3a114ca9284b093671fb72fba9b7f5d4',1,'ui_print_card_played(const char *player_name, const Card *card, int hidden):&#160;ui.c'],['../ui_8c.html#a48dc9fa67181ab03e1d9fb231a8760e3',1,'ui_print_card_played(const char *player_name_str, const Card *card, int hidden):&#160;ui.c']]],
-  ['ui_5fprint_5fhand_5fresult_6',['ui_print_hand_result',['../ui_8h.html#ac52a5513d1280cebabd624ea156d3458',1,'ui_print_hand_result(Game g, GameResult result, unsigned points_awarded, int by_fold):&#160;ui.c'],['../ui_8c.html#ac52a5513d1280cebabd624ea156d3458',1,'ui_print_hand_result(Game g, GameResult result, unsigned points_awarded, int by_fold):&#160;ui.c']]],
-  ['ui_5fprint_5fhand_5fstate_7',['ui_print_hand_state',['../ui_8h.html#a386b4bea6e1b6a77f97c662c6b510248',1,'ui_print_hand_state(Game g):&#160;ui.c'],['../ui_8c.html#a386b4bea6e1b6a77f97c662c6b510248',1,'ui_print_hand_state(Game g):&#160;ui.c']]],
-  ['ui_5fprint_5fhistory_8',['ui_print_history',['../ui_8h.html#ae4b6f0ce8a7356fa1c93bb655b61c961',1,'ui_print_history(Game g, unsigned max_entries):&#160;ui.c'],['../ui_8c.html#ae4b6f0ce8a7356fa1c93bb655b61c961',1,'ui_print_history(Game g, unsigned max_entries):&#160;ui.c']]],
-  ['ui_5fprint_5fmatch_5fresult_9',['ui_print_match_result',['../ui_8h.html#a088cceebdb811c72cadc5b8d869a2984',1,'ui_print_match_result(Game g):&#160;ui.c'],['../ui_8c.html#a088cceebdb811c72cadc5b8d869a2984',1,'ui_print_match_result(Game g):&#160;ui.c']]],
-  ['ui_5fprint_5fmessage_10',['ui_print_message',['../ui_8h.html#a1ff2022c730b7d258e61784f1bc78877',1,'ui_print_message(const char *msg):&#160;ui.c'],['../ui_8c.html#a1ff2022c730b7d258e61784f1bc78877',1,'ui_print_message(const char *msg):&#160;ui.c']]],
-  ['ui_5fprint_5fround_5fresult_11',['ui_print_round_result',['../ui_8h.html#a7f8030b8e23d3815d6659e01b32799a8',1,'ui_print_round_result(Game g, unsigned trick_num, GameResult result):&#160;ui.c'],['../ui_8c.html#a7f8030b8e23d3815d6659e01b32799a8',1,'ui_print_round_result(Game g, unsigned trick_num, GameResult result):&#160;ui.c']]],
-  ['ui_5fprint_5frules_12',['ui_print_rules',['../ui_8h.html#a315c3945a8314ef9c12faebd7293efd1',1,'ui_print_rules(void):&#160;ui.c'],['../ui_8c.html#a315c3945a8314ef9c12faebd7293efd1',1,'ui_print_rules(void):&#160;ui.c']]],
-  ['ui_5fprint_5fscoreboard_13',['ui_print_scoreboard',['../ui_8h.html#a682d57fb0faab19ae3d1523cd88ae212',1,'ui_print_scoreboard(Game g):&#160;ui.c'],['../ui_8c.html#a682d57fb0faab19ae3d1523cd88ae212',1,'ui_print_scoreboard(Game g):&#160;ui.c']]],
-  ['ui_5fprompt_5fhuman_5faction_14',['ui_prompt_human_action',['../ui_8h.html#ad901b13aa564dc43bac68084c744a216',1,'ui_prompt_human_action(Game g, int can_truco, int *card_index_out):&#160;ui.c'],['../ui_8c.html#ad901b13aa564dc43bac68084c744a216',1,'ui_prompt_human_action(Game g, int can_truco, int *card_index_out):&#160;ui.c']]],
-  ['ui_5fprompt_5fmao_5fde_5f11_15',['ui_prompt_mao_de_11',['../ui_8h.html#a68c7566051603a4e89c301c352131b85',1,'ui_prompt_mao_de_11(Game g):&#160;ui.c'],['../ui_8c.html#a68c7566051603a4e89c301c352131b85',1,'ui_prompt_mao_de_11(Game g):&#160;ui.c']]],
-  ['ui_5fprompt_5fmenu_16',['ui_prompt_menu',['../ui_8h.html#a40ef8e3435c685f4bd9665ff484ed415',1,'ui_prompt_menu(void):&#160;ui.c'],['../ui_8c.html#a40ef8e3435c685f4bd9665ff484ed415',1,'ui_prompt_menu(void):&#160;ui.c']]],
-  ['ui_5fprompt_5ftruco_5fresponse_17',['ui_prompt_truco_response',['../ui_8h.html#a170fc94613ecde8a685ffd0536c61df4',1,'ui_prompt_truco_response(Game g, unsigned proposed_stake, int can_raise):&#160;ui.c'],['../ui_8c.html#a170fc94613ecde8a685ffd0536c61df4',1,'ui_prompt_truco_response(Game g, unsigned proposed_stake, int can_raise):&#160;ui.c']]],
-  ['ui_5fread_5fint_18',['ui_read_int',['../ui_8h.html#af30c5d622f1949baf4f802fe22857d89',1,'ui_read_int(int *value):&#160;ui.c'],['../ui_8c.html#af30c5d622f1949baf4f802fe22857d89',1,'ui_read_int(int *value):&#160;ui.c']]],
-  ['ultimo_5fque_5ftrucou_19',['ultimo_que_trucou',['../structgame.html#a95117dccf43fff24bc973304ab50b5e1',1,'game']]]
+  ['valor_5fmao_0',['valor_mao',['../structgame.html#aaada33981e685aab88dcb605c197fc37',1,'game']]],
+  ['valor_5ftruco_5fpendente_1',['valor_truco_pendente',['../structgame.html#af71fdd42d0d73c8dd84b8b773ab7f4e4',1,'game']]],
+  ['value_2',['value',['../structnode.html#a288a44aecd04d7839824d50a0b65982e',1,'node']]],
+  ['vaza_5fatual_3',['vaza_atual',['../structgame.html#adba30fc18ae0e9ccebc8697642bcd88f',1,'game']]],
+  ['vazas_5fempatadas_4',['vazas_empatadas',['../structgame.html#a30d8d172fce21e0f89a23d0a2d839dbc',1,'game']]],
+  ['vazas_5fvencidas_5fcomputador_5',['vazas_vencidas_computador',['../structgame.html#a9026635fa959b9008b12379ff47cc433',1,'game']]],
+  ['vazas_5fvencidas_5fhumano_6',['vazas_vencidas_humano',['../structgame.html#aa5d798afd693bacef101af6c8c977cec',1,'game']]],
+  ['vencedor_5fmao_7',['vencedor_mao',['../structgame.html#a1011d0b423170e9f74ba9a40126aaafa',1,'game']]],
+  ['vencedor_5fprimeira_5fvaza_8',['vencedor_primeira_vaza',['../structgame.html#a06c6d9c3cd1efa5b50854c501a583020',1,'game']]]
 ];

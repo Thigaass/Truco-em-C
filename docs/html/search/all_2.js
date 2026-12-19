@@ -19,8 +19,9 @@ var searchData=
   ['cartas_5fbot_5fvistas_16',['cartas_bot_vistas',['../structbot__ai.html#acb1f42fbf1d66b0df24c69c373183d91',1,'bot_ai']]],
   ['cartas_5fjogador_5fvistas_17',['cartas_jogador_vistas',['../structbot__ai.html#aac99e31be89bd81e505e187fe34c38b8',1,'bot_ai']]],
   ['cartas_5fna_5fmesa_18',['cartas_na_mesa',['../structgame.html#a9e80545fbed6388dbf65b072fd2c6908',1,'game']]],
-  ['compilação_20e_20execução_19',['Compilação e execução',['../index.html#autotoc_md2',1,'']]],
-  ['computador_20',['computador',['../structgame.html#a50e6da5a108e05248bea27cc2d9c6ce7',1,'game']]],
-  ['current_21',['current',['../structlist__iter.html#a42fa11de27488845fbe4743db7b818ba',1,'list_iter']]],
-  ['current_5fstake_22',['current_stake',['../structbot__ai__state.html#ac8f479ba94c70b17b85bb56caf94490e',1,'bot_ai_state']]]
+  ['como_20utilizar_20jogar_19',['Como utilizar / Jogar',['../index.html#autotoc_md3',1,'']]],
+  ['compilação_20e_20execução_20',['Compilação e execução',['../index.html#autotoc_md2',1,'']]],
+  ['controles_20durante_20a_20partida_21',['Controles durante a partida',['../index.html#autotoc_md5',1,'']]],
+  ['current_22',['current',['../structlist__iter.html#a42fa11de27488845fbe4743db7b818ba',1,'list_iter']]],
+  ['current_5fstake_23',['current_stake',['../structbot__ai__state.html#ac8f479ba94c70b17b85bb56caf94490e',1,'bot_ai_state']]]
 ];

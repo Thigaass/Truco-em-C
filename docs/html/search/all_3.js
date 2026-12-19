@@ -15,6 +15,7 @@ var searchData=
   ['deck_5freturn_5fcard_12',['deck_return_card',['../deck_8h.html#ab3544cf5eac24f6a06754e802a452954',1,'deck_return_card(Deck d, Card *card):&#160;deck.c'],['../deck_8c.html#ab3544cf5eac24f6a06754e802a452954',1,'deck_return_card(Deck d, Card *card):&#160;deck.c']]],
   ['deck_5fshuffle_13',['deck_shuffle',['../deck_8h.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c'],['../deck_8c.html#ab38c76402141add22fe23a162f9c000e',1,'deck_shuffle(Deck d):&#160;deck.c']]],
   ['do_20projeto_14',['Estrutura do projeto',['../index.html#autotoc_md1',1,'']]],
-  ['documentação_15',['Documentação',['../index.html#autotoc_md3',1,'']]],
-  ['draw_5ftricks_16',['draw_tricks',['../structbot__ai__state.html#ac6bffbe0e4846606585a79f56d24f57b',1,'bot_ai_state']]]
+  ['documentação_15',['Documentação',['../index.html#autotoc_md7',1,'']]],
+  ['draw_5ftricks_16',['draw_tricks',['../structbot__ai__state.html#ac6bffbe0e4846606585a79f56d24f57b',1,'bot_ai_state']]],
+  ['durante_20a_20partida_17',['Controles durante a partida',['../index.html#autotoc_md5',1,'']]]
 ];
